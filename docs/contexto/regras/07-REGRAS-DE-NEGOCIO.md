@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4fee7d6f1c` · branch `main` · 2026-12-31 19:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b1feb41476` · branch `main` · 2026-12-31 20:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1172,7 +1172,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `action` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
 | `type` | `activity_spike` | escreve | `supabase/functions/admin-alerts/index.ts` |
 | `type` | `array` | escreve | `supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/churn-prediction/index.ts` |
-| `type` | `attendance` | compara, escreve | `src/lib/warAutoHooks.ts` |
 | `type` | `authentication` | escreve, filtra | `supabase/functions/passkey-auth/index.ts` |
 | `type` | `badge_unlocked` | compara | `src/lib/notificationUrl.ts` |
 | `type` | `bonus` | compara, escreve | `src/lib/boardTrail.ts`<br>`src/lib/boardTrailAuthoring.ts` |
@@ -1215,7 +1214,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `integer` | escreve | `supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/reward-approval-review/index.ts` |
 | `type` | `invalidate` | compara | `src/lib/syncEntreAbas.ts` |
 | `type` | `ip_blocked` | compara, escreve | `src/components/security/SecurityAlertsPanel.tsx`<br>`src/hooks/useSecurityPushNotifications.ts` |
-| `type` | `kudos` | compara, escreve | `src/lib/warAutoHooks.ts`<br>`src/services/autoChallengesService.ts`<br>`src/services/kudosService.ts` |
+| `type` | `kudos` | escreve | `src/services/autoChallengesService.ts`<br>`src/services/kudosService.ts` |
 | `type` | `kudos_given` | compara | `src/pages/SocialFeed.tsx` |
 | `type` | `kudos_received` | compara | `src/pages/SocialFeed.tsx` |
 | `type` | `leaderboard` | escreve | `src/services/notificationsService.ts` |
@@ -1229,7 +1228,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `low_performance` | escreve | `src/hooks/usePDIAlerts.ts` |
 | `type` | `magiclink` | escreve | `src/services/webauthnService.ts`<br>`supabase/functions/passkey-auth/index.ts` |
 | `type` | `mobile` | compara | `src/components/security/DevicesPanel.tsx` |
-| `type` | `module_progress` | compara, escreve | `src/lib/warAutoHooks.ts` |
 | `type` | `neutral` | compara, escreve | `src/lib/boardTrailAuthoring.ts`<br>`src/pages/BoardTrailAdminPage.tsx` |
 | `type` | `new_device` | escreve | `src/hooks/useSecurityPushNotifications.ts` |
 | `type` | `nothing` | compara | `src/pages/ScratchCardPage.tsx` |
@@ -1251,7 +1249,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `quest` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx`<br>`src/services/notificationsService.ts` |
 | `type` | `quest_complete` | escreve | `src/services/questsService.ts` |
 | `type` | `quest_completed` | compara | `src/pages/SocialFeed.tsx` |
-| `type` | `quiz_score` | compara, escreve | `src/lib/warAutoHooks.ts` |
 | `type` | `range` | escreve | `src/stories/components/Progress.stories.tsx` |
 | `type` | `rate_limit_breach` | escreve | `supabase/functions/_shared/contracts/_fixtures/responses.ts` |
 | `type` | `rate_limit_exceeded` | compara | `src/components/security/SecurityAlertsPanel.tsx` |
@@ -1274,12 +1271,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `survey_reminder` | compara | `src/lib/notificationUrl.ts` |
 | `type` | `suspicious_login` | compara | `src/components/security/SecurityAlertsPanel.tsx` |
 | `type` | `tablet` | compara | `src/components/security/DevicesPanel.tsx` |
-| `type` | `task_score` | compara, escreve | `src/lib/warAutoHooks.ts` |
 | `type` | `team_split` | escreve | `src/components/campaigns/CreateCampaignDialog.tsx` |
 | `type` | `text` | compara, escreve | `src/components/PulseSurveyWidget.tsx`<br>`src/components/admin/SurveyCreator.tsx`<br>`src/services/checkinsService.ts`<br>`supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts`<br>`supabase/functions/zapp-mensagens-canal/redact-pii.ts` |
 | `type` | `toggle` | compara, escreve | `src/components/accessibility/AccessibilitySettings.tsx` |
 | `type` | `trail` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx`<br>`src/components/search/searchUtils.ts` |
-| `type` | `trail_enrollment` | compara, escreve | `src/lib/warAutoHooks.ts` |
 | `type` | `trophy` | compara | `src/components/effects/MiniConfetti.tsx` |
 | `type` | `tween` | escreve | `src/components/mobile/PullToRefresh.tsx`<br>`src/components/mobile/SwipeablePage.tsx` |
 | `type` | `updated` | compara | `src/lib/syncEntreAbas.ts` |
@@ -1313,7 +1308,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `TIMED_OUT` | compara | `src/lib/realtimeStatus.ts` |
 | `status` | `absent` | compara, escreve | `src/components/AttendanceCalendar.tsx` |
 | `status` | `accepted` | compara, escreve | `src/components/duels/DuelCard.tsx`<br>`src/hooks/useMentorship.ts`<br>`src/pages/Mentoria.tsx`<br>`src/services/mentorshipService.ts` |
-| `status` | `active` | compara, escreve, filtra | `src/components/ActiveDuelsCard.tsx`<br>`src/components/CertificationsPanel.tsx`<br>`src/components/GoalsWidget.tsx`<br>`src/components/MyDevelopmentPlanWidget.tsx`<br>`src/components/admin/DevelopmentPlanManager.tsx`<br>… +41 |
+| `status` | `active` | compara, escreve, filtra | `src/components/ActiveDuelsCard.tsx`<br>`src/components/CertificationsPanel.tsx`<br>`src/components/GoalsWidget.tsx`<br>`src/components/MyDevelopmentPlanWidget.tsx`<br>`src/components/admin/DevelopmentPlanManager.tsx`<br>… +40 |
 | `status` | `all` | compara | `src/components/PushNotificationHistory.tsx`<br>`src/components/manager/QuestsList.tsx`<br>`src/pages/ActionPlans.tsx`<br>`src/services/actionPlansService.ts` |
 | `status` | `anomaly` | compara | `src/lib/luckyWheelPayout.ts` |
 | `status` | `applied` | compara, filtra | `src/components/campaigns/CampaignImportHistory.tsx`<br>`src/services/campaignImportService.ts` |
@@ -1331,7 +1326,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `critical` | compara | `src/lib/luckyWheelPayoutHistory.ts`<br>`src/pages/ErrorBudget.tsx` |
 | `status` | `decided` | compara | `src/components/tournament/TournamentBracketView.tsx`<br>`src/pages/TournamentsPage.tsx` |
 | `status` | `declined` | compara, escreve | `src/components/duels/DuelCard.tsx`<br>`src/services/duelsService.ts` |
-| `status` | `deferred` | compara, escreve, filtra | `src/components/security/PushOutboxHealthPanel.tsx`<br>`src/lib/pushOutbox.ts`<br>`supabase/functions/push-outbox-dispatcher/index.ts` |
+| `status` | `deferred` | escreve, filtra | `src/components/security/PushOutboxHealthPanel.tsx`<br>`supabase/functions/push-outbox-dispatcher/index.ts` |
 | `status` | `delivered` | compara | `src/components/shop-admin/PurchaseGovernanceDialog.tsx` |
 | `status` | `dismissed` | compara | `src/contexts/OnboardingTourContext.tsx`<br>`src/lib/progressoDoTour.ts` |
 | `status` | `draft` | compara, escreve, filtra | `src/components/admin/FeedbackCycleManager.tsx`<br>`src/components/admin/SurveyCreator.tsx`<br>`src/components/admin/enps/ENPSSubComponents.tsx`<br>`src/components/auction/AuctionAdminForm.tsx`<br>`src/components/boss/BossBattleAdminDialog.tsx`<br>… +31 |
@@ -1340,7 +1335,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `error` | escreve | `supabase/functions/_shared/sentry.ts` |
 | `status` | `expired` | compara, escreve, filtra | `src/lib/bossHistory.ts`<br>`src/services/bossBattleService.ts`<br>`src/services/certificationsService.ts`<br>`supabase/migrations/20251213164818_77e12a61-a727-4556-b33b-03828d080ab1.sql` |
 | `status` | `expiring_soon` | compara | `src/services/certificationsService.ts` |
-| `status` | `failed` | compara, escreve | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`src/services/campaignImportService.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/push-device-revoked/index.ts`<br>… +5 |
+| `status` | `failed` | compara, escreve | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/services/campaignImportService.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/push-device-revoked/index.ts`<br>`supabase/functions/push-outbox-dispatcher/index.ts`<br>… +4 |
 | `status` | `falhou` | compara, escreve | `supabase/functions/zapp-mensagens/index.ts`<br>`supabase/functions/zapp-mensagens/index_test.ts` |
 | `status` | `finished` | compara, filtra | `src/pages/TournamentsPage.tsx`<br>`src/services/lightningQuizService.ts`<br>`src/services/memoryGameService.ts` |
 | `status` | `fulfilled` | compara | `src/hooks/useAdminUsers.utils.ts` |
@@ -1362,14 +1357,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `number` | compara | `src/lib/edgeErrors.ts` |
 | `status` | `offline` | escreve | `src/stories/data-display/StatsAndTables.stories.tsx` |
 | `status` | `ok` | escreve | `supabase/functions/_shared/sentry.ts` |
-| `status` | `on_time` | compara, escreve, filtra | `src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/hooks/usePositions.ts`<br>`src/lib/bossAutoHooks.ts`<br>`src/lib/cardPackTriggers.ts`<br>`src/services/highPotentialService.ts`<br>… +1 |
+| `status` | `on_time` | compara, escreve, filtra | `src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/hooks/usePositions.ts`<br>`src/services/highPotentialService.ts`<br>`src/services/positionsService.ts` |
 | `status` | `on_track` | compara | `src/components/boss/BossExecutiveSummaryCard.tsx`<br>`src/lib/bossExecutiveSummary.ts`<br>`src/services/behavioralBadges/index.ts` |
 | `status` | `online` | escreve | `src/stories/data-display/StatsAndTables.stories.tsx` |
 | `status` | `open` | compara, escreve | `src/components/prediction/PredictionAdminRow.tsx`<br>`src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/goalBetCountdown.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetStakePreview.ts`<br>… +4 |
 | `status` | `opened` | compara | `src/components/cards/PackList.tsx` |
 | `status` | `pendente` | escreve | `supabase/functions/zapp-mensagens/index.ts`<br>`supabase/functions/zapp-mensagens/index_test.ts` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>… +31 |
-| `status` | `processing` | compara, escreve, filtra | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`supabase/functions/_shared/webhookSecurity.ts`<br>`supabase/functions/ai-course-builder/index.ts` |
+| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>… +30 |
+| `status` | `processing` | compara, escreve, filtra | `src/components/trails/AICourseBuilderDialog.tsx`<br>`supabase/functions/_shared/webhookSecurity.ts`<br>`supabase/functions/ai-course-builder/index.ts` |
 | `status` | `published` | compara, filtra | `src/pages/Postmortems.tsx`<br>`src/services/adminContadoresService.ts`<br>`src/services/trailsService.ts`<br>`supabase/functions/trail-recommendations/index.ts` |
 | `status` | `punctual` | compara | `src/components/AttendanceCalendar.tsx` |
 | `status` | `queued` | escreve | `supabase/functions/_shared/contracts/_fixtures/responses.ts` |
@@ -1378,18 +1373,17 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `registration` | compara | `src/pages/TournamentsPage.tsx` |
 | `status` | `rejected` | compara, escreve | `src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/hooks/useAdminUsers.utils.ts`<br>`src/services/mentorshipService.ts` |
 | `status` | `revealed` | compara | `src/pages/ScratchCardPage.tsx` |
-| `status` | `reverted` | compara | `src/lib/campaignTeamSplitRevert.ts` |
 | `status` | `revoked` | compara | `src/components/push/PushDeviceList.tsx`<br>`src/lib/pushDevices.ts`<br>`supabase/migrations/20251213164818_77e12a61-a727-4556-b33b-03828d080ab1.sql` |
 | `status` | `rework` | compara, escreve | `src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/services/positionsService.ts` |
-| `status` | `running` | compara, escreve, filtra | `src/hooks/useBossBattles.ts`<br>`src/hooks/useDepartmentWars.ts`<br>`src/lib/bossAutoHooks.ts`<br>`src/lib/bossExecutiveSummary.ts`<br>`src/pages/BossBattlePage.tsx`<br>… +3 |
+| `status` | `running` | compara, escreve, filtra | `src/hooks/useBossBattles.ts`<br>`src/hooks/useDepartmentWars.ts`<br>`src/lib/bossExecutiveSummary.ts`<br>`src/pages/BossBattlePage.tsx`<br>`src/pages/DepartmentWarPage.tsx`<br>… +2 |
 | `status` | `scheduled` | escreve, filtra | `src/services/checkinsService.ts`<br>`src/services/continuousEngagementService.ts` |
 | `status` | `sealed` | compara, escreve | `src/components/cards/PackList.tsx`<br>`src/pages/CardAlbumPage.tsx`<br>`src/services/tradingCardsService.ts` |
 | `status` | `sem_destino` | compara, escreve | `src/components/admin/MensagensColaboradores.tsx`<br>`supabase/functions/zapp-mensagens/index.ts` |
 | `status` | `sem_premio` | compara | `src/hooks/useCelebrations.ts` |
 | `status` | `sending` | compara, escreve | `supabase/functions/zapp-mensagens-canal/index.ts` |
-| `status` | `sent` | compara, escreve | `src/lib/pushOutbox.ts`<br>`supabase/functions/_shared/contracts/_fixtures/responses.ts`<br>`supabase/functions/push-device-revoked/index.ts`<br>`supabase/functions/push-outbox-dispatcher/index.ts`<br>`supabase/functions/send-campaign-push/index.ts`<br>… +3 |
+| `status` | `sent` | compara, escreve | `supabase/functions/_shared/contracts/_fixtures/responses.ts`<br>`supabase/functions/push-device-revoked/index.ts`<br>`supabase/functions/push-outbox-dispatcher/index.ts`<br>`supabase/functions/send-campaign-push/index.ts`<br>`supabase/functions/zapp-mensagens-canal/index.ts`<br>… +2 |
 | `status` | `settled` | compara | `src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/bossHistory.ts`<br>`src/lib/goalBetExposure.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetHistory.ts`<br>… +3 |
-| `status` | `skipped` | compara, escreve | `src/components/campaigns/CampaignTeamSplitTrail.tsx`<br>`src/lib/pushOutbox.ts` |
+| `status` | `skipped` | compara | `src/components/campaigns/CampaignTeamSplitTrail.tsx` |
 | `status` | `submitted` | escreve, filtra | `src/services/feedbackService.ts`<br>`src/services/highPotentialService.ts` |
 | `status` | `succeeded` | compara, escreve | `src/components/trails/AICourseBuilderDialog.tsx`<br>`supabase/functions/ai-course-builder/index.ts` |
 | `status` | `today-pending` | compara, escreve | `src/components/AttendanceCalendar.tsx` |
@@ -1505,13 +1499,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | IssueLevel | error \| warning | `src/lib/auctionAdmin.ts` |
 | AdminAction | publish \| close \| cancel | `src/lib/auctionAdmin.ts` |
 | AuctionNotificationOutcome | won \| refunded \| stock_unavailable | `src/lib/auctionAdmin.ts` |
-| BidRejection | invalid_amount \| below_minimum \| insufficient_coins | `src/lib/auctionEngine.ts` |
 | ChallengeDifficulty | sem-dados \| muito-facil \| equilibrado \| dificil \| critico | `src/lib/boardStats.ts` |
 | ChallengeFlag | amostra-insuficiente \| revisar-enunciado \| recompensa-baixa-demais \| jogadores-travados | `src/lib/boardStats.ts` |
 | BoardMedal | ouro \| prata \| bronze | `src/lib/boardStats.ts` |
 | BoardTileType | start \| bonus \| penalty \| challenge \| neutral \| checkpoint \| finish | `src/lib/boardTrail.ts` |
-| ALERT_PHASES | "wounded", "enraged", "critical", "defeated" | `src/lib/bossAlerts.ts` |
-| TaskCompletionStatus | pending \| on_time \| late \| rejected \| rework | `src/lib/bossAutoHooks.ts` |
 | BossDamageSource | task_score \| trail_completion \| attendance \| quiz \| manual | `src/lib/bossBattle.ts` |
 | BossPhase | healthy \| wounded \| enraged \| critical \| defeated | `src/lib/bossBattle.ts` |
 | PlanLevel | error \| warning | `src/lib/bossBattlePlanner.ts` |
@@ -1527,9 +1518,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TeamHealthCode | team_without_members \| team_without_target \| team_zero_progress \| duplicate_team_name \| member_in_multiple_teams \| unassigned_participants \| team_already_awarded | `src/lib/campaignTeamHealth.ts` |
 | PeriodPreset | all \| 30d \| 90d \| 180d \| 365d \| year | `src/lib/campaignTeamMetrics.ts` |
 | TeamShareMode | proportional \| equal | `src/lib/campaignTeamSplit.ts` |
-| RevertFailure | batch_not_found \| already_reverted \| nothing_to_revert | `src/lib/campaignTeamSplitRevert.ts` |
-| CardPackSource | task \| training \| quest \| campaign \| manual \| streak | `src/lib/cardPackTriggers.ts` |
-| TaskCompletionStatus | pending \| on_time \| late \| rejected \| rework | `src/lib/cardPackTriggers.ts` |
 | SetClaimRejection | unknown_set \| empty_set \| not_reached \| already_claimed | `src/lib/cardSetRewards.ts` |
 | SET_MILESTONES | 25, 50, 75, 100 | `src/lib/cardSetRewards.ts` |
 | BenchmarkPosition | top_10 \| top_quartile \| above_average \| below_average \| unknown | `src/lib/climateBenchmark.ts` |
@@ -1582,7 +1570,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | RiskLevel | low \| medium \| high \| critical | `src/lib/purchaseRisk.ts` |
 | PushDeviceStatus | current \| active \| idle \| revoked | `src/lib/pushDevices.ts` |
 | PushDeviceKind | mobile \| tablet \| desktop \| unknown | `src/lib/pushDevices.ts` |
-| OutboxStatus | pending \| processing \| deferred \| sent \| failed \| skipped | `src/lib/pushOutbox.ts` |
 | HealthSeverity | ok \| warning \| critical | `src/lib/pushOutboxHealth.ts` |
 | OrigemDoErro | global \| raiz \| secao | `src/lib/reportError.ts` |
 | NivelRota | tab \| section \| detail | `src/lib/routes.ts` |
@@ -1594,7 +1581,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | MODULE_CONTENT_TYPES | "video", "text", "quiz", "flashcard", "infographic", "simulation", "checklist", | `src/lib/trailAuthoring.ts` |
 | WagerAnomalySeverity | critical \| warning \| info | `src/lib/wagerIntegrity.ts` |
 | WagerAnomalyCode | accuracy_outlier \| perfect_streak \| net_drain \| volume_spike \| stale_activity | `src/lib/wagerIntegrity.ts` |
-| AUTO_METRIC_KEYS | "tarefa_concluida", "tarefa_no_prazo", "checkin_pontual", "trilha_concluida", "modulo_concluido", "quiz_acertado", "feedback_enviado", | `src/lib/warAutoHooks.ts` |
 | WarLeadSeverity | critical \| warning \| positive \| info | `src/lib/warLeadership.ts` |
 | NomeDeVital | LCP \| CLS \| INP \| TTFB | `src/lib/webVitals.ts` |
 | ClassificacaoDeVital | bom \| precisa-melhorar \| ruim | `src/lib/webVitals.ts` |
@@ -1786,10 +1772,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **aiCoachMessageSchema** (`src/lib/validations.ts`, z.string, encadeia transform):
   ```ts
   
-  ```
-- **shopRewardSchema** (`src/lib/validations.ts`, z.object):
-  ```ts
-  { name: createStringSchema("Nome do item", 2, 100), description: z.string().max(500, "Descrição muito longa").optional().nullable(), price_coins: z .number() .min(1, "Preço mínimo é 1 moeda") .max(1000000, "Preço máximo é 1.000.000 moedas"), category: z.enum(["product", "benefit", "experience"]), rarity: z.enum(["common", "rare", "epic", "legendary"]), stock: z.number().min(0, "Estoque não pode ser negativo").nullable().optional(), image_url: z.string().url("URL da imagem inválida").max(500).optional().nullable(), is_active: z.boolean().default(true), }
   ```
 - **departmentSchema** (`src/lib/validations.ts`, z.object):
   ```ts
@@ -2447,10 +2429,6 @@ _nenhum item encontrado_
   ```
   const terminal = auction.status === "closed" || auction.status === "cancelled"; if (terminal) return false; switch (action) { case "publish": return auction.status === "draft" && parseTime(auction.endsAt) > now; case "close": return auction.status === "active"; case "cancel": return auction.status === "draft" || auction.status === "active"; default: return false; }
   ```
-- **applyBid(auction: EngineAuction, balance: number, amount: number, now: number, userId: string, current?: EngineBid,)** — `src/lib/auctionEngine.ts`
-  ```
-  if (!Number.isInteger(amount) || amount < 1) { return { accepted: false, reason: "invalid_amount", newBalance: balance }; } if (amount < minNextBid(auction, current)) { return { accepted: false, reason: "below_minimum", newBalance: balance }; } const delta = escrowDelta(amount, current); if (balance < delta) { return { accepted: false, reason: "insufficient_coins", newBalance: balance }; } return { accepted: true, newBalance: balance - delta, bid: { userId, amount, escrow: amount, createdAt: cur …
-  ```
 - **calculateBingoAward(params: { marked: readonly boolean[]; linesAlreadyAwarded: number; fullHouseAlreadyAwarded: boolean; rules: BingoRewardR)** — `src/lib/bingoEngine.ts`
   ```
   const lines = countCompletedLines(params.marked); const already = safeInt(params.linesAlreadyAwarded, BINGO_TOTAL_LINES); const newLines = Math.max(0, lines - already); const full = isFullHouse(params.marked); const grantsFull = full && !params.fullHouseAlreadyAwarded; return { newLines, fullHouse: full, coins: newLines * safeInt(params.rules.coinsPerLine) + (grantsFull ? safeInt(params.rules.coinsFullHouse) : 0), xp: newLines * safeInt(params.rules.xpPerLine) + (grantsFull ? safeInt(params.rule …
@@ -2462,18 +2440,6 @@ _nenhum item encontrado_
 - **validateTrailDraft(trail: TrailDraft, tiles: ReadonlyArray<TileDraft>,)** — `src/lib/boardTrailAuthoring.ts`
   ```
   const issues: BoardIssue[] = []; const title = normalizeText(trail.title); const description = normalizeText(trail.description); if (!title) { issues.push({ scope: "trail", severity: "error", message: "Informe um título para a trilha." }); } else if (title.length > BOARD_TITLE_MAX) { issues.push({ scope: "trail", severity: "error", message: `O título deve ter no máximo ${BOARD_TITLE_MAX} caracteres.`, }); } if (description.length > BOARD_DESCRIPTION_MAX) { issues.push({ scope: "trail", severity: …
-  ```
-- **applyBossAlert(sentKeys: Set<string>, alert: BossAlert | null,)** — `src/lib/bossAlerts.ts`
-  ```
-  sent: boolean; duplicate: boolean
-  ```
-- **isBattleEligible(battle: BossBattleTarget, at: Date)** — `src/lib/bossAutoHooks.ts`
-  ```
-  if (battle.status !== "running") return false; if (!Number.isFinite(battle.currentHp) || battle.currentHp <= 0) return false; const starts = parseTime(battle.startsAt); const ends = parseTime(battle.endsAt); if (Number.isNaN(starts) || Number.isNaN(ends)) return false; const now = at.getTime(); return now >= starts && now <= ends;
-  ```
-- **applyBossEvent(existingKeys: Set<string>, event: BossDamageEvent | null,)** — `src/lib/bossAutoHooks.ts`
-  ```
-  dispatched: boolean; duplicate: boolean
   ```
 - **computeRawDamage(rules: BossDamageRules, req: DamageRequest)** — `src/lib/bossBattle.ts`
   ```
@@ -2506,10 +2472,6 @@ _nenhum item encontrado_
 - **recalcCampaignTeams(state: SimCampaignState)** — `src/lib/campaignTeamSplit.ts`
   ```
   const progressByUser = new Map<string, number>(); state.participants.forEach((p) => progressByUser.set(p.user_id, p.progress)); state.teams.forEach((team) => { const total = team.member_ids.reduce((sum, uid) => sum + (progressByUser.get(uid) ?? 0), 0); team.progress = Math.round(total * 100) / 100; team.members_count = team.member_ids.length; team.progress_percent = team.target_team > 0 ? Math.min(100, Math.round((team.progress / team.target_team) * 100 * 100) / 100) : 0; }); const ranked = [... …
-  ```
-- **applyGrant(existingKeys: Set<string>, candidate: CardPackGrant | null,)** — `src/lib/cardPackTriggers.ts`
-  ```
-  granted: boolean; replayed: boolean
   ```
 - **round1(value: number)** — `src/lib/climateBenchmark.ts`
   ```
@@ -2642,10 +2604,6 @@ _nenhum item encontrado_
 - **canRevokeDevice(entry: PushDeviceEntry | null | undefined, options: { confirmedCurrent?: boolean } = {},)** — `src/lib/pushDevices.ts`
   ```
   allowed: boolean; reason?: "not_found" | "already_revoked" | "needs_confirmation"
-  ```
-- **applyDispatch(item: OutboxItem, result: DispatchResult)** — `src/lib/pushOutbox.ts`
-  ```
-  if (isTerminal(item.status)) return item; const attempts = item.attempts + 1; switch (result.kind) { case "delivered": return { ...item, status: "sent", attempts, lastError: null }; case "no_subscription": return { ...item, status: "skipped", attempts, lastError: "no_active_subscription" }; case "permanent_error": return { ...item, status: "failed", attempts, lastError: result.error }; case "transient_error": return attempts >= MAX_PUSH_ATTEMPTS ? { ...item, status: "failed", attempts, lastError …
   ```
 - **mascararValor(valor: unknown, profundidade = 0)** — `src/lib/sentryPrivacidade.ts`
   ```
@@ -3170,9 +3128,6 @@ _nenhum item encontrado_
 | `coinGain.gain.linearRampToValueAtTime(0.08, now + i * 0.06 + 0.01);` | `src/hooks/useSoundEffects.tsx` |
 | `// estava contado e passaria de 100%.` | `src/hooks/useTrails.ts` |
 | `* (`cancel`) devolve 100%. Nenhuma das duas é possível após estado terminal.` | `src/lib/auctionAdmin.ts` |
-| `/** Cancelamento devolve 100% da caução ativa. */` | `src/lib/auctionEngine.ts` |
-| `* O objetivo é comunicar urgência sem virar spam: um chefão que cai de 100%` | `src/lib/bossAlerts.ts` |
-| `* para 5% em um único golpe deve gerar UM alerta (o da fase final atingida),` | `src/lib/bossAlerts.ts` |
 | `/** Sugere um HP equilibrado (≈70% da capacidade projetada) para a janela. */` | `src/lib/bossBattlePlanner.ts` |
 | `/** totalHp / capacity. 1 = exige 100% da capacidade projetada. */` | `src/lib/bossBattlePlanner.ts` |
 | `return Math.max(50, Math.round((projection.capacity * 0.7) / 50) * 50);` | `src/lib/bossBattlePlanner.ts` |
@@ -3356,16 +3311,6 @@ _nenhum item encontrado_
 | `DAY_MS` | `86` | `src/lib/bossWinRateGoals.ts` |
 | `MAX_IMPORT_ROWS` | `5000` | `src/lib/campaignImport.ts` |
 | `LOTE_DE_VALIDACAO` | `200` | `src/lib/campaignImport.ts` |
-| `PUSH_TYPE_CARD_PACK` | `"card_pack"` | `src/lib/cardPackNotifications.ts` |
-| `PUSH_TITLE_MAX` | `120` | `src/lib/cardPackNotifications.ts` |
-| `PUSH_MESSAGE_MAX` | `400` | `src/lib/cardPackNotifications.ts` |
-| `CARD_PACK_MIN_SIZE` | `1` | `src/lib/cardPackTriggers.ts` |
-| `CARD_PACK_MAX_SIZE` | `20` | `src/lib/cardPackTriggers.ts` |
-| `PACK_SIZE_TASK_ON_TIME` | `3` | `src/lib/cardPackTriggers.ts` |
-| `PACK_SIZE_TRAIL_COMPLETED` | `5` | `src/lib/cardPackTriggers.ts` |
-| `PACK_SIZE_STREAK_MILESTONE` | `4` | `src/lib/cardPackTriggers.ts` |
-| `STREAK_MILESTONE_STEP` | `5` | `src/lib/cardPackTriggers.ts` |
-| `STREAK_MILESTONE_MAX` | `100` | `src/lib/cardPackTriggers.ts` |
 | `COINS_PER_VALUE_POINT` | `5` | `src/lib/cardSetRewards.ts` |
 | `XP_PER_VALUE_POINT` | `3` | `src/lib/cardSetRewards.ts` |
 | `DEFAULT_BENCHMARK_INDUSTRY` | `"geral"` | `src/lib/climateBenchmark.ts` |
@@ -3461,9 +3406,6 @@ _nenhum item encontrado_
 | `MIN_SCORE` | `0` | `src/lib/purchaseRisk.ts` |
 | `DUAL_APPROVAL_THRESHOLD` | `70` | `src/lib/purchaseRisk.ts` |
 | `STALE_DEVICE_DAYS` | `30` | `src/lib/pushDevices.ts` |
-| `MAX_PUSH_ATTEMPTS` | `3` | `src/lib/pushOutbox.ts` |
-| `SAO_PAULO_OFFSET_MS` | `-3` | `src/lib/pushOutbox.ts` |
-| `DAY_MS` | `24` | `src/lib/pushOutbox.ts` |
 | `CHAVE_DESTINO_POS_LOGIN` | `"postLoginRedirect"` | `src/lib/redirecionamentoSeguro.ts` |
 | `VALIDADE_DESTINO_MS` | `10` | `src/lib/redirecionamentoSeguro.ts` |
 | `PROFUNDIDADE_MAXIMA` | `6` | `src/lib/sentryPrivacidade.ts` |
@@ -3509,7 +3451,6 @@ _nenhum item encontrado_
 | `WAGER_MIN_STAKE` | `10` | `src/lib/wagerAuthoring.ts` |
 | `WAGER_MAX_STAKE` | `1000` | `src/lib/wagerAuthoring.ts` |
 | `WAGER_IMPORT_MAX_ROWS` | `200` | `src/lib/wagerBulkImport.ts` |
-| `MAX_CONTRIBUTION_AMOUNT` | `1` | `src/lib/warAutoHooks.ts` |
 | `MAX_ITEMS` | `100` | `src/lib/warFeed.ts` |
 | `THREAT_RATIO` | `0.05` | `src/lib/warLeadership.ts` |
 | `THREAT_MIN_SCORE` | `1` | `src/lib/warLeadership.ts` |
@@ -3541,7 +3482,21 @@ _nenhum item encontrado_
 | `MIN_RESPONDENTS` | `5` | `src/services/engagementDiagnosticsService.ts` |
 | `MINUTOS_PADRAO_POR_MODULO` | `15` | `src/services/engagementReportsService.ts` |
 | `MINIMO_PARA_FUNIL` | `5` | `src/services/flowService.ts` |
-| … +86 linhas — lista completa em `context.json` | | |
+| `CHAVE_DA_SESSAO` | `"ux:flow:session"` | `src/services/flowService.ts` |
+| `PAGINA` | `1000` | `src/services/kudosService.ts` |
+| `LUCKY_DROP_ABERTURAS_POR_DIA` | `3` | `src/services/luckyDropService.ts` |
+| `DECK_COLUMNS` | `"id, title, description, department_id, is_active"` | `src/services/memoryGameService.ts` |
+| `CANDIDATE_COLUMNS` | `"id, display_name, avatar_url, level, xp"` | `src/services/mentorshipService.ts` |
+| `DURACAO_DA_ASSINATURA` | `60` | `src/services/organizationService.ts` |
+| `LIMITE_DE_LISTAGEM` | `1000` | `src/services/profilesService.ts` |
+| `COLUNAS_OPTION` | `'id, question_id, text, order_index'` | `src/services/quizQuestionsService.ts` |
+| `TAMANHO_PAGINA_EXCLUIDOS` | `50` | `src/services/registrosExcluidosService.ts` |
+| `MINIMO_PARA_KPI` | `5` | `src/services/saudeDaNavegacaoService.ts` |
+| `LIMITE_DO_COMENTARIO` | `280` | `src/services/uxFeedbackService.ts` |
+| `DIAS_DE_ESPERA_ENTRE_PROMPTS` | `14` | `src/services/uxFeedbackService.ts` |
+| `DIAS_DE_SILENCIO_NA_MESMA_ROTA` | `30` | `src/services/uxFeedbackService.ts` |
+| `CHAVE_ULTIMO_PROMPT` | `"ux_feedback:ultimo_prompt"` | `src/services/uxFeedbackService.ts` |
+| … +72 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3659,8 +3614,6 @@ _nenhum item encontrado_
 | `export const LOCK_GRACE_MS = 15 * 60 * 1000;` | `src/lib/predictionWatchdog.ts` |
 | `export const SETTLEMENT_GRACE_MS = 24 * 60 * 60 * 1000;` | `src/lib/predictionWatchdog.ts` |
 | `const staleBefore = nowTs - STALE_DEVICE_DAYS * 24 * 60 * 60 * 1000;` | `src/lib/pushDevices.ts` |
-| `const DAY_MS = 24 * 60 * 60 * 1000;` | `src/lib/pushOutbox.ts` |
-| `const SAO_PAULO_OFFSET_MS = -3 * 60 * 60 * 1000;` | `src/lib/pushOutbox.ts` |
 | `const id = janela.requestIdleCallback(rodar, { timeout: 4000 });` | `src/lib/routeChunks.ts` |
 | `const timer = window.setTimeout(rodar, 2000);` | `src/lib/routeChunks.ts` |
 | `return new Date(inicio.getTime() + 7 * 24 * 60 * 60 * 1000);` | `src/lib/semanaLiga.ts` |
@@ -4261,7 +4214,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 | `manager` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 
-## K. Testes como especificação (6907 testes em 781 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6794 testes em 773 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4332,11 +4285,9 @@ _nenhum item encontrado_
 | `src/test/luckyWheelOdds.simulation.test.ts` | 21 | resolvePrizeIndex — paridade com o laço da RPC · cobre exaustivamente todas as faixas de roll do baseline · nunca sorteia prêmio inativo em 200 mil giros · frequência empírica converge para o peso configurado (tolerância 1,5%) … |
 | `src/test/luckyWheelPayoutAlerts.simulation.test.ts` | 21 | chiSquareCritical · df=%s p=%s aproxima o valor tabelado %s · é monótona crescente em df e decrescente em p · devolve Infinity para entrada inválida df=%s p=%s … |
 | `src/test/npsHistory.simulation.test.ts` | 21 | computeNpsScore — simulação combinatória · cobre centenas de combinações de promotores × neutros × detratores · é monotônico ao trocar detratores por promotores · sanitiza entradas corrompidas … |
-| `src/test/pushOutbox.simulation.test.ts` | 21 | fila de push — máquina de estados · entrega no primeiro sucesso · erro permanente não consome retries extras · erro transitório volta para a fila até esgotar tentativas … |
 | `src/test/sentryMascara.test.ts` | 21 | mascararTexto · troca e-mail, CPF, telefone e token por marcadores · esconde o valor da chave em erro do Postgres, qualquer que seja a coluna · bateria de cenários: dado de pessoa nunca passa … |
 | `src/test/tournamentService.test.ts` | 21 | tournamentService — listagem · devolve os torneios · sem dado devolve [] · erro propaga com registro … |
 | `src/test/bingoRpc.simulation.test.ts` | 20 | get_or_create_bingo_card — idempotência · retorna sempre a MESMA cartela em chamadas repetidas · id explícito e id implícito convergem para a mesma cartela · isola cartelas por usuário e por tabuleiro … |
-| `src/test/cardPackTriggers.simulation.test.ts` | 20 | gatilho de tarefa no prazo · cobre todas as transições de status (25 cenários) · insert já concluído paga uma única vez · rejeita entrega com atraso ou retrabalho (200 cenários) … |
 | `src/test/climateSurveyService.test.ts` | 20 | climateSurveyService · submitResponse · envia as respostas pela RPC com score e texto normalizados · traduz a violação de unicidade (23505) em mensagem clara … |
 | `src/test/departmentWarConfig.simulation.test.ts` | 20 | departmentWarConfig — normalizacao · nunca lanca e sempre devolve estrutura valida em 600 cenarios aleatorios · deduplica metricas e departamentos por chave · e idempotente: normalizar duas vezes nao muda nada … |
 | `src/test/engagementInsights.simulation.test.ts` | 20 | engagementInsights — entradas degeneradas · nunca lança e sempre devolve array · engagementInsights — matriz de pilares · cobre score × respondentes sem violar guardas … |
@@ -4370,7 +4321,6 @@ _nenhum item encontrado_
 | `src/test/sequenceGame.simulation.test.ts` | 17 | shuffleSteps · preserva o conjunto de etapas e é determinístico · nunca entrega a ordem correta de saída · tolera listas triviais e posições fora de ordem na origem … |
 | `src/test/sequenceGameService.test.ts` | 17 | sequenceGameService.submit · envia a ordem escolhida e devolve o resultado do servidor · nunca envia duração negativa · arredonda a duração fracionária … |
 | `src/test/unifiedDevices.simulation.test.ts` | 17 | fingerprint — estabilidade e unicidade · é determinística para os mesmos sinais · muda quando qualquer sinal muda · nunca estoura com unicode nem com sinais ausentes … |
-| `src/test/warAutoHooks.simulation.test.ts` | 17 | warAutoHooks — invariantes gerais (900 cenarios) · nunca lanca e sempre devolve intents validos · e deterministico: mesmo evento, mesmo resultado · dedupe keys sao unicas dentro de um mesmo evento … |
 | `src/test/webauthnService.test.ts` | 17 | webauthnService.authenticate — login por passkey verificado no servidor · emite sessão só depois de options → get → verify e confirma o token · restrição de credenciais é repassada ao autenticador · não chama a rede quando a função não está na allowlist de deploy … |
 | `src/test/unit-legado/feedback.test.ts` | 17 | feedbackService · createFeedbackRequest · le a linha inserida com maybeSingle, para nao derrubar a criacao quando a policy esconde a linha · devolve o pedido quando a leitura e permitida … |
 | `src/test/boardStats.simulation.test.ts` | 16 | boardStats — invariantes de acurácia · nunca produz acurácia fora de 0..100 em 500 cenários aleatórios · resiste a NaN, Infinity, negativos e nulos · classifica as cinco faixas de dificuldade … |
@@ -4383,7 +4333,6 @@ _nenhum item encontrado_
 | `src/test/salesCampaignsService.test.ts` | 16 | salesCampaignsService · progresso abaixo da meta não conclui nem premia · notifica o marco devolvido pelo servidor · atingir a meta notifica o prêmio creditado pelo servidor … |
 | `src/test/activityCommentsService.test.ts` | 15 | activityCommentsService — listagem · ordena do mais antigo e anexa o autor · busca os perfis sem repetir ids · sem perfil encontrado apenas deixa o autor vazio … |
 | `src/test/auctionAdmin.simulation.test.ts` | 15 | auctionAdmin — validação de rascunho · aceita um rascunho bem formado · rejeita título curto ou longo demais · rejeita valores econômicos inválidos … |
-| `src/test/bossAutoHooks.simulation.test.ts` | 15 | bossAutoHooks — elegibilidade e seleção de alvo · rejeita batalhas fora da janela, sem HP ou não iniciadas · prioriza batalha do departamento sobre a global · ignora batalha de outro departamento … |
 | `src/test/bossBattle.simulation.test.ts` | 15 | bossBattle — dano · nunca aplica overkill: HP jamais fica negativo (400 cenários) · respeita o cap por usuário e contabiliza o desperdício · bloqueia dano em boss já derrotado … |
 | `src/test/campaignTeamHealth.simulation.test.ts` | 15 | campaignTeamHealth — casos base · retorna relatório vazio sem equipes · bloqueia equipe sem membros · bloqueia meta inválida (zero, negativa e NaN) … |
 | `src/test/climateBenchmarkSegments.simulation.test.ts` | 15 | normalização de segmento · aceita todos os valores do catálogo · é tolerante a caixa e espaços · cai no padrão para lixo de entrada … |
@@ -4410,7 +4359,6 @@ _nenhum item encontrado_
 | `src/test/memoryGame.simulation.test.ts` | 13 | buildMemoryBoard · gera duas cartas por par e limita o tamanho do tabuleiro · é determinístico para o mesmo seed e varia entre seeds · descarta pares com texto vazio e tolera baralhos menores que o limite … |
 | `src/test/nomesAcessiveisDoFront.test.tsx` | 13 | check-ins (etapas 100 e 102) · o grupo de humor tem nome e os dialogos nao avisam descricao ausente · avisos (etapa 102) · o X do aviso e a regiao sao anunciados em portugues … |
 | `src/test/teamChallengesService.test.ts` | 13 | montarDesafios · usa o progresso da equipe e ordena a contribuição dos membros · ignora campanha concluída, pausada ou fora da vigência · não duplica o desafio quando o usuário tem vínculo repetido na campanha … |
-| `src/test/auction.simulation.test.ts` | 12 | auctionEngine — regras de lance · exige o lance inicial no primeiro lance · exige incremento mínimo ao aumentar o próprio lance · retém apenas a diferença ao aumentar (caução incremental) … |
 | `src/test/backLink.test.tsx` | 12 | BackLink · nomeia o destino no rotulo e no aria-label · sem label usa o rotulo do manifesto para o destino · sem destino usa o pai da tela atual segundo o manifesto … |
 | `src/test/bingoService.test.ts` | 12 | bingoService — cartela · board %s vira %s · devolve o resultado do servidor · sem corpo devolve falha segura … |
 | `src/test/bossHistory.simulation.test.ts` | 12 | bossHistory — regras determinísticas · ignora rascunhos e batalhas em andamento · limita HP destruído entre 0 e o total mesmo com dados inconsistentes · descarta duração de abate negativa ou ausente … |
@@ -4435,7 +4383,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAuth.test.tsx` | 11 | useAuth — sessão inicial · sem sessão: user nulo e loading falso depois do flush · sessão válida popula user e session · falha de rede no getSession não deixa o app no spinner eterno … |
 | `src/test/announcementsService.test.ts` | 11 | announcementsService · marca como lida a que o usuário já leu e junta as reações por aviso · sem sessão não consulta leituras e retorna tudo como não lido · propaga a falha ao listar avisos … |
 | `src/test/avisoUnico.test.tsx` | 11 | sistema unico de avisos (etapa 67) · Providers monta um unico Toaster (Sonner) · o Toaster antigo do Radix nao tem mais consumidores · a fachada hooks/use-toast nao existe mais (etapa 77) … |
-| `src/test/bossAlerts.simulation.test.ts` | 11 | bossAlerts — travessia de fases · emite o alerta correto em cada limiar · emite apenas a fase mais grave quando várias são cruzadas de uma vez · não alerta quando o HP sobe ou não muda … |
 | `src/test/chunkComRetry.test.tsx` | 11 | recuperacao de falha de chunk (etapa 58) · reconhece o erro de chunk e ignora erro comum · tenta o import de novo apos 800 ms antes de desistir · a tela de falha de chunk oferece atualizar, sem falar em equipe notificada … |
 | `src/test/diaLocal.test.ts` | 11 | dia local em America/Sao_Paulo · às 22h locais o dia ainda é o dia corrente, não o dia UTC seguinte · à meia-noite e meia local o dia já virou · dia seguinte e anterior cruzam a virada de mês … |
 | `src/test/etiquetasDeOpiniao.test.ts` | 11 | normalização de etiqueta · tira acento, baixa a caixa e troca pontuação por espaço · só espaço ou só símbolo vira vazio · limita a 40 caracteres … |
@@ -4457,7 +4404,6 @@ _nenhum item encontrado_
 | `tests/e2e/smoke.spec.ts` | 11 | Smoke — bootstrap da aplicação · carrega /auth sem erros de console críticos · rota protegida redireciona para /auth quando deslogado · rota /previsoes da gamificacao e protegida e navega de verdade … |
 | `src/hooks/__tests__/useShop.test.tsx` | 10 | useShopRewards · busca a lista de recompensas · useUserPurchases · não busca sem usuário autenticado … |
 | `src/test/boardChallenge.simulation.test.ts` | 10 | resolveChallenge · credita a recompensa integral no acerto de primeira · credita metade na segunda tentativa · mantém travado com tentativa restante … |
-| `src/test/campaignTeamSplitRevert.simulation.test.ts` | 10 | revertCampaignTeamSplit — casos de borda · recusa lote inexistente · é idempotente: segunda reversão não estorna de novo · não reverte lote sem linhas pagas … |
 | `src/test/competencyService.test.ts` | 10 | competencyService.getUserCompetencies · usuário sem histórico recebe as 6 áreas zeradas · conhecimento técnico soma aulas concluídas e nota média · nunca passa de 100 mesmo com muito histórico … |
 | `src/test/dadosReaisDashboard.test.tsx` | 10 | dashboard sem telemetria fabricada · o rodapé não inventa latência, segurança nem versão · o cabeçalho usa o streak do perfil atual · dashboard executivo sem números financeiros inventados … |
 | `src/test/goalBetSettlement.test.ts` | 10 | goalBetSettlement · S1: sem ninguém batendo a meta, vence a opção “ninguém” · S1b: sem opção “ninguém”, sugere reembolso · aponta o líder que bateu a meta … |
@@ -4533,7 +4479,6 @@ _nenhum item encontrado_
 | `src/test/avisoGlobalMutation86.test.ts` | 7 | etapa 86: aviso global de falha de mutation · mutation sem onError recebe mensagem · sessao vencida explica que precisa entrar de novo · RLS negando (42501) vira falta de permissao … |
 | `src/test/bossDepartmentComparison.simulation.test.ts` | 7 | compareDepartments — simulação massiva · mantém invariantes em 800 cenários · normaliza janela invertida · agrupa batalhas sem departamento em bucket explícito … |
 | `src/test/botoesDeIconeNomeados.test.tsx` | 7 | fechar de dialogs e sheets · Dialog expõe botão com nome  · Sheet expõe botão com nome  · sem  … |
-| `src/test/cardPackNotifications.simulation.test.ts` | 7 | notificação de pacote de cartas · gera payload válido para toda origem e tamanho 1..20 (120 cenários) · chave de dedupe é única por pacote (1000 cenários) · mesmo pacote sempre produz a mesma chave (determinismo) … |
 | `src/test/cardsEconomiaEEngajamento.test.tsx` | 7 | SinalDeEngajamento · mostra pontuacao, tendencia e sugestoes do motor puro · nao renderiza lista vazia quando nao ha sugestao · SaudeDaEconomia … |
 | `src/test/cartoesClicaveisComTeclado.test.tsx` | 7 | sucessão: cartão de posição crítica abre pelo teclado · cada posição é um botão com nome acessível próprio · Enter e Espaço abrem o plano — não só o clique · a seta decorativa não é anunciada … |
 | `src/test/celebracoesBannerDismissPersistente.test.tsx` | 7 | CelebrationsBanner - dismiss persistente · some apos o X e nao reaparece num novo mount (reload simulado) · volta a aparecer quando o registro persistido e de outro dia · CelebrationsBanner - resgate do premio … |
@@ -4565,7 +4510,15 @@ _nenhum item encontrado_
 | `src/test/restauracaoRolagem.test.tsx` | 7 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada … |
 | `src/test/rotulosFormularios131.test.tsx` | 7 | Rótulo visível nos formulários (etapa 131) · os quatro arquivos do aceite têm Label ou aria-label(ledby) · o formulário de meta não deixa nenhum campo sem nome · o anúncio novo pede título, categoria e conteúdo por rótulo … |
 | `src/test/scratchCardOdds.simulation.test.ts` | 7 | Raspadinha — grade semeada · soma 100% de probabilidade e não tem prêmio inalcançável · não produz problemas bloqueantes de configuração · mapeia todos os rolls possíveis para um prêmio válido e contíguo … |
-| … +481 linhas — lista completa em `context.json` | | |
+| `src/test/storybookAutodocs.test.ts` | 7 | catalogo visual do Storybook · encontra as stories no disco · a configuracao liga a documentacao por tag · a guarda acusa uma story sem a tag … |
+| `src/test/telasDiarias177.test.tsx` | 7 | Telas diárias renderizam com dados vazios (etapa 177) · Checkins renderiza as seções de check-in mesmo sem dados · Leagues renderiza a página de ligas · Attendance renderiza registro de hoje e recentes … |
+| `src/test/toastSemErroCru.test.tsx` | 7 | getErrorMessage · lê o  · preserva mensagem longa escrita em português de propósito · aviso do hook … |
+| `src/test/useUnsavedChanges.test.tsx` | 7 | useUnsavedChanges · bloqueia beforeunload quando ha alteracoes nao salvas · nao bloqueia beforeunload quando o formulario esta limpo · remove o listener ao desmontar … |
+| `src/test/unit-legado/shop.test.ts` | 7 | shopService · purchaseReward · registra a compra no servidor e não debita moedas pelo cliente · reconhece a repeticao da operacao e nao repete auditoria nem notificacao … |
+| `src/components/gamification/__tests__/ColecaoDeSelos.test.tsx` | 6 | ColecaoDeSelos · mostra esqueleto de carregamento enquanto o catalogo nao chega · mostra o erro quando o catalogo falha · nao ocupa espaco quando nao ha selo nem titulo cadastrado … |
+| `src/pages/__tests__/Auth.test.tsx` | 6 | Auth — login · submit válido chama supabase.auth.signInWithPassword (não o signIn do hook) · credencial inválida mostra erro inline e toast · senha curta é barrada pela validação local, sem chamar o Supabase … |
+| `src/test/actionPlanGeneratorService.test.ts` | 6 | actionPlanGeneratorService · envia os parâmetros e devolve o id do plano · encaminha departamento e janela informados · recusa fator vazio sem chamar a RPC … |
+| … +473 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4771,12 +4724,6 @@ _nenhum item encontrado_
 | * Chave idempotente de uma jogada — deve ser enviada à RPC para garantir que | `src/lib/boardTrail.ts` |
 | * Validação e simulação puras da autoria da "Trilha Tipo Tabuleiro". | `src/lib/boardTrailAuthoring.ts` |
 | * Partidas que alcançaram a Chegada dentro do limite de jogadas. */ | `src/lib/boardTrailAuthoring.ts` |
-| para 5% em um único golpe deve gerar UM alerta (o da fase final atingida), | `src/lib/bossAlerts.ts` |
-| emitimos apenas a mais grave — é a informação que muda o comportamento. | `src/lib/bossAlerts.ts` |
-| tarefa já concluída não pode bater no chefão de novo — por isso cada | `src/lib/bossAutoHooks.ts` |
-| regra observa a transição (estado anterior → novo), nunca o estado | `src/lib/bossAutoHooks.ts` |
-| configuração inválida de combo nunca deve virar dano gigante. | `src/lib/bossAutoHooks.ts` |
-| * Tarefa entregue no prazo e sem retrabalho causa dano uma única vez. */ | `src/lib/bossAutoHooks.ts` |
 | * Dano máximo projetado que o time consegue aplicar na janela. */ | `src/lib/bossBattlePlanner.ts` |
 | * Dias corridos entre início e fim, arredondados para cima, mínimo 0. */ | `src/lib/bossBattlePlanner.ts` |
 | * Valida um rascunho. Erros bloqueiam a publicação; avisos apenas alertam | `src/lib/bossBattlePlanner.ts` |
@@ -4797,10 +4744,6 @@ _nenhum item encontrado_
 | * ISO `YYYY-MM-DD` inclusivo, ou `null` para "sem limite". */ | `src/lib/campaignTeamMetrics.ts` |
 | * Qualquer mudança na função SQL DEVE ser refletida aqui (e vice-versa). | `src/lib/campaignTeamSplit.ts` |
 | * Regra de rateio persistida em `sales_campaigns.split_rule`. */ | `src/lib/campaignTeamSplit.ts` |
-| * Qualquer mudança na RPC SQL DEVE ser refletida aqui (e vice-versa). | `src/lib/campaignTeamSplitRevert.ts` |
-| administrativo inflacionasse o estoque. Por isso cada regra observa a | `src/lib/cardPackTriggers.ts` |
-| nunca deve virar pacote gigante. | `src/lib/cardPackTriggers.ts` |
-| * Tarefa entregue no prazo, sem retrabalho e sem atraso registrado. | `src/lib/cardPackTriggers.ts` |
 | * Identidade pública do certificado: link de validação. | `src/lib/certificatePdf.ts` |
 | * Silencioso por desenho: ambiente sem `window` (SSR/teste de nó) não pode | `src/lib/conexaoOnline.ts` |
 | Aqui apenas saneamos o payload e derivamos números para a interface — | `src/lib/dailyWager.ts` |
@@ -4895,12 +4838,6 @@ _nenhum item encontrado_
 | * Passo em que o tour deve abrir. So retoma o que foi pulado no meio: tour | `src/lib/progressoDoTour.ts` |
 | * A IA nunca decide sozinha: ela apenas ajusta a pontuação heurística dentro | `src/lib/purchaseRisk.ts` |
 | - nunca expõe o endpoint (URL sensível), apenas o apelido/plataforma; | `src/lib/pushDevices.ts` |
-| * Fim da janela de silencio; preenchido apenas com status `deferred`. */ | `src/lib/pushOutbox.ts` |
-| * Reivindicação em lote: apenas itens pendentes entram, respeitando o teto. | `src/lib/pushOutbox.ts` |
-| * Preferencia atual do dono do item; `undefined` = nao modelada (usa o prazo | `src/lib/pushOutbox.ts` |
-| volta: linha adiada sem prazo ficaria presa para sempre. | `src/lib/pushOutbox.ts` |
-| * Com `quietHours`, o prazo e' recalculado a partir da preferencia ATUAL antes de | `src/lib/pushOutbox.ts` |
-| solta o aviso na hora, e estender a janela empurra o prazo em vez de entregar no | `src/lib/pushOutbox.ts` |
 | para esse valor depois do login. Sem validação, qualquer um pode mandar um | `src/lib/redirecionamentoSeguro.ts` |
 | * Nunca lanca: telemetria com erro nao pode quebrar a tela de erro. | `src/lib/reportError.ts` |
 | mostrar e a tela NAO pode prometer notificacao. | `src/lib/reportError.ts` |
@@ -4932,4 +4869,20 @@ _nenhum item encontrado_
 | * Limite inferior: 1 minuto (o CHECK do banco exige > 0 segundos). */ | `src/lib/slaTargets.ts` |
 | * Media da rodada. Abaixo de `minimo` respostas nao ha numero: expor seria enganoso. */ | `src/lib/sus.ts` |
 | nao pode quebrar um resgate que ja deu certo. | `src/lib/syncEntreAbas.ts` |
-| … +359 linhas — lista completa em `context.json` | |
+| * Partida com apenas um lado: avanço automático (bye). */ | `src/lib/tournamentBracket.ts` |
+| * Menor potência de 2 >= n (mínimo 2). */ | `src/lib/tournamentBracket.ts` |
+| `wins` conta apenas vitórias efetivas (byes não pagam), evitando inflação | `src/lib/tournamentBracket.ts` |
+| * Nunca lanca: telemetria com erro nao pode quebrar a navegacao. | `src/lib/trackEventos.ts` |
+| * Limite de memoria para o caso de o destino falhar ou nao existir. */ | `src/lib/trackEventos.ts` |
+| navegador. O .env.example traz "true" apenas como documentacao da flag; os | `src/lib/trackEventos.ts` |
+| Um destino quebrado nao pode derrubar a navegacao nem os outros. | `src/lib/trackEventos.ts` |
+| * Pool sorteável: apenas cartas ativas, em ordem canônica. | `src/lib/tradingCards.ts` |
+| * Regra central: só se troca **duplicata**. Sem isso um colaborador poderia | `src/lib/tradingCards.ts` |
+| uma operacao longa (validacao de planilha, envio em lotes). Usa | `src/lib/utils.ts` |
+| * Centralized Zod validation schemas for the entire application | `src/lib/validations.ts` |
+| nao pode ser recusado como "Email inválido". | `src/lib/validations.ts` |
+| * Validação pura da autoria da "Pergunta do dia com Aposta". | `src/lib/wagerAuthoring.ts` |
+| * Erros estruturais (arquivo vazio, cabeçalho ausente, limite excedido). */ | `src/lib/wagerBulkImport.ts` |
+| apenas observado, nunca sinalizado por acurácia. | `src/lib/wagerIntegrity.ts` |
+| * Mínimo de apostas para avaliar acurácia estatisticamente. */ | `src/lib/wagerIntegrity.ts` |
+| … +337 linhas — lista completa em `context.json` | |

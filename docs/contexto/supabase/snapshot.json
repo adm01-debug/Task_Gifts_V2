@@ -69631,10 +69631,6 @@
         "callers": {
           "code": [
             {
-              "file": "src/lib/pushOutbox.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/functions/push-outbox-dispatcher/index.ts",
               "hits": 1
             },
@@ -69647,7 +69643,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.claim_push_outbox"

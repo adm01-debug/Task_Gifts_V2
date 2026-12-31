@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4fee7d6f1cad9608a345d28bd6560480cc00ddc3",
+  "commit": "b1feb41476112388e62e55a0f5fc886e2d4aa0a4",
   "branch": "main",
-  "data_commit": "2026-12-31T16:32:01-03:00",
+  "data_commit": "2026-12-31T20:47:42Z",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b1feb41",
+    "data": "2026-12-31",
+    "assunto": "refactor(lib): E184 parte 2 - tira copias de regra e esquemas sem uso (#1311)"
+   },
+   {
+    "sha": "f62242d",
+    "data": "2026-12-31",
+    "assunto": "docs(e185): inventarios refletem a E183 (ActiveDuelsCard e useCatalogoDeCompetencias) (#1305)"
+   },
+   {
+    "sha": "60fabce",
+    "data": "2026-12-31",
+    "assunto": "docs(e185): recontagem de rotas (97) e hooks orfaos (42) com matriz atualizada (#1308)"
+   },
+   {
+    "sha": "b46e72d",
+    "data": "2026-12-31",
+    "assunto": "docs(e186): fecha checklist com CI verde e merge na main (#1309)"
+   },
    {
     "sha": "4fee7d6",
     "data": "2026-12-31",
@@ -111,49 +131,29 @@
     "sha": "bb431ed",
     "data": "2026-12-31",
     "assunto": "chore: atualiza o grafo do Graphify [auto] (#1277)"
-   },
-   {
-    "sha": "a83fc84",
-    "data": "2026-12-31",
-    "assunto": "fix(banco): desfazer dos pesos da E456 devolve os valores sem apagar colunas (#1276)"
-   },
-   {
-    "sha": "ed7f414",
-    "data": "2026-12-31",
-    "assunto": "fix(banco): correcao dos pesos da E456 volta a gravar os 88 valores certos (#1275)"
-   },
-   {
-    "sha": "dd7f542",
-    "data": "2026-12-31",
-    "assunto": "docs(branches): registra a auditoria de branches de 31/12 (#1274)"
-   },
-   {
-    "sha": "b68a80a",
-    "data": "2026-12-31",
-    "assunto": "feat(garimpo): carga de pesos, bônus com teto e estorno da E456 (G030) (#1272)"
    }
   ],
-  "arquivos_mudados_7d": 950,
+  "arquivos_mudados_7d": 969,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 163
+    "mudancas": 160
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 140
+    "mudancas": 139
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 80
    },
    {
-    "pasta": "src/components/security",
-    "mudancas": 39
-   },
-   {
     "pasta": "src/components/engagement",
     "mudancas": 38
+   },
+   {
+    "pasta": "src/components/security",
+    "mudancas": 37
    },
    {
     "pasta": "src/components/manager",
@@ -172,11 +172,11 @@
     "mudancas": 32
    },
    {
-    "pasta": "src/components/onboarding",
-    "mudancas": 30
+    "pasta": "src/components/dashboard",
+    "mudancas": 29
    },
    {
-    "pasta": "src/components/dashboard",
+    "pasta": "src/components/onboarding",
     "mudancas": 29
    },
    {
@@ -184,15 +184,15 @@
     "mudancas": 29
    },
    {
+    "pasta": "docs/plano-execucao-2026-12-25/etapas",
+    "mudancas": 26
+   },
+   {
     "pasta": "src/components/mobile",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "pasta": "src/components/shop-admin",
-    "mudancas": 27
-   },
-   {
-    "pasta": "src/components/profile",
     "mudancas": 26
    }
   ],
@@ -211,18 +211,14 @@
    },
    {
     "arquivo": "src/components/goals/GoalCard.tsx",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "src/components/ProfileAvatarSection.tsx",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "src/components/lms/ModuleViewer.tsx",
     "mudancas": 15
    },
    {
@@ -235,6 +231,10 @@
    },
    {
     "arquivo": "src/components/LeagueCard.tsx",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "src/components/lms/ModuleViewer.tsx",
     "mudancas": 14
    },
    {
@@ -263,7 +263,7 @@
    },
    {
     "arquivo": "src/components/profile/ProfileAchievements.tsx",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "src/pages/AdminTelemetria.tsx",
@@ -275,10 +275,6 @@
    },
    {
     "arquivo": "src/components/DepartmentMissions.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/sidebar/SidebarUserStats.tsx",
     "mudancas": 10
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/components/BehavioralBadgesWidget.tsx",
     "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/NotificationCenter.tsx",
+    "mudancas": 9
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2721,
-  "arquivos_codigo": 2024,
-  "linhas_codigo": 340810,
+  "arquivos_total": 2705,
+  "arquivos_codigo": 2008,
+  "linhas_codigo": 337959,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 261,
   "migrations": 425,
   "cron_jobs": 48,
-  "testes": 800,
+  "testes": 792,
   "workflows": 8,
   "scripts": 83,
   "docs_md": 129
@@ -415,8 +415,8 @@
    "linhas": 14093
   },
   "src/lib": {
-   "arquivos": 148,
-   "linhas": 24184
+   "arquivos": 140,
+   "linhas": 22844
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -435,8 +435,8 @@
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 766,
-   "linhas": 86139
+   "arquivos": 758,
+   "linhas": 84628
   },
   "src/types": {
    "arquivos": 2,

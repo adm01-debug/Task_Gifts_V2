@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 20:48 UTC
+
+- **functions** alterado (1): `public.push_quiet_hours_until(_user_id uuid)`
+
 ## 2026-12-31 19:28 UTC
 
 - **edge functions** alterado (7): `admin-alerts`, `ai-coach`, `competency-alerts`, `detect-new-device`, `indicadores-360`, `verify-ip`, `webhook-ping`

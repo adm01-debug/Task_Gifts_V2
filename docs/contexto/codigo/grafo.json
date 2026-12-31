@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1228,
- "arestas": 5997,
+ "nos": 1220,
+ "arestas": 5994,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -231,15 +231,8 @@
   "src/components/shop-admin/index.ts",
   "src/components/ui/toaster.tsx",
   "src/constants/texts.ts",
-  "src/lib/auctionEngine.ts",
-  "src/lib/bossAlerts.ts",
-  "src/lib/bossAutoHooks.ts",
   "src/lib/bossDepartmentComparisonTabela.ts",
   "src/lib/bossHistoryTabela.ts",
-  "src/lib/campaignTeamSplitRevert.ts",
-  "src/lib/cardPackNotifications.ts",
-  "src/lib/pushOutbox.ts",
-  "src/lib/warAutoHooks.ts",
   "src/utils/validators.ts",
   "supabase/functions/indicadores-360/index_test.ts",
   "supabase/functions/tarefa-eventos/index_test.ts",

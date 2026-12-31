@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 800,
+ "total": 792,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 785
+  "unit": 777
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 769
+   "arquivos": 761
   },
   {
    "padrao": "outro",
@@ -604,15 +604,6 @@
    "casos": 6
   },
   {
-   "arquivo": "src/test/auction.simulation.test.ts",
-   "tipo": "unit",
-   "linhas": 155,
-   "testa": [
-    "src/lib/auctionEngine.ts"
-   ],
-   "casos": 9
-  },
-  {
    "arquivo": "src/test/auctionAdmin.simulation.test.ts",
    "tipo": "unit",
    "linhas": 183,
@@ -984,24 +975,6 @@
     "src/App.tsx"
    ],
    "casos": 1
-  },
-  {
-   "arquivo": "src/test/bossAlerts.simulation.test.ts",
-   "tipo": "unit",
-   "linhas": 106,
-   "testa": [
-    "src/lib/bossAlerts.ts"
-   ],
-   "casos": 9
-  },
-  {
-   "arquivo": "src/test/bossAutoHooks.simulation.test.ts",
-   "tipo": "unit",
-   "linhas": 175,
-   "testa": [
-    "src/lib/bossAutoHooks.ts"
-   ],
-   "casos": 12
   },
   {
    "arquivo": "src/test/bossBattle.simulation.test.ts",
@@ -1378,15 +1351,6 @@
    "casos": 22
   },
   {
-   "arquivo": "src/test/campaignTeamSplitRevert.simulation.test.ts",
-   "tipo": "unit",
-   "linhas": 231,
-   "testa": [
-    "src/lib/campaignTeamSplitRevert.ts"
-   ],
-   "casos": 8
-  },
-  {
    "arquivo": "src/test/campaignTeamsService.test.ts",
    "tipo": "unit",
    "linhas": 452,
@@ -1403,25 +1367,6 @@
     "src/pages/SalesCampaignDetail.tsx"
    ],
    "casos": 3
-  },
-  {
-   "arquivo": "src/test/cardPackNotifications.simulation.test.ts",
-   "tipo": "unit",
-   "linhas": 68,
-   "testa": [
-    "src/lib/cardPackNotifications.ts",
-    "src/lib/cardPackTriggers.ts"
-   ],
-   "casos": 6
-  },
-  {
-   "arquivo": "src/test/cardPackTriggers.simulation.test.ts",
-   "tipo": "unit",
-   "linhas": 183,
-   "testa": [
-    "src/lib/cardPackTriggers.ts"
-   ],
-   "casos": 16
   },
   {
    "arquivo": "src/test/cardsEconomiaEEngajamento.test.tsx",
@@ -4864,15 +4809,6 @@
    "casos": 9
   },
   {
-   "arquivo": "src/test/pushOutbox.simulation.test.ts",
-   "tipo": "unit",
-   "linhas": 308,
-   "testa": [
-    "src/lib/pushOutbox.ts"
-   ],
-   "casos": 19
-  },
-  {
    "arquivo": "src/test/pushOutboxHealth.simulation.test.ts",
    "tipo": "unit",
    "linhas": 133,
@@ -6867,7 +6803,7 @@
   {
    "arquivo": "src/test/validationLibraryContracts.test.ts",
    "tipo": "unit",
-   "linhas": 35,
+   "linhas": 34,
    "testa": [
     "src/lib/campaignImport.ts",
     "src/lib/validations.ts"
@@ -7068,15 +7004,6 @@
     "src/lib/wagerBulkImport.ts"
    ],
    "casos": 2
-  },
-  {
-   "arquivo": "src/test/warAutoHooks.simulation.test.ts",
-   "tipo": "unit",
-   "linhas": 284,
-   "testa": [
-    "src/lib/warAutoHooks.ts"
-   ],
-   "casos": 13
   },
   {
    "arquivo": "src/test/warDuplicar.test.tsx",
@@ -7554,7 +7481,6 @@
   "src/integrations/supabase/client.ts": 14,
   "src/lib/anuncioDeRota.ts": 1,
   "src/lib/auctionAdmin.ts": 3,
-  "src/lib/auctionEngine.ts": 1,
   "src/lib/authSessao.ts": 1,
   "src/lib/authValidations.ts": 2,
   "src/lib/barrasProporcionais.ts": 1,
@@ -7563,8 +7489,6 @@
   "src/lib/boardStats.ts": 1,
   "src/lib/boardTrail.ts": 2,
   "src/lib/boardTrailAuthoring.ts": 1,
-  "src/lib/bossAlerts.ts": 1,
-  "src/lib/bossAutoHooks.ts": 1,
   "src/lib/bossBattle.ts": 2,
   "src/lib/bossBattlePlanner.ts": 1,
   "src/lib/bossDepartmentComparison.ts": 2,
@@ -7580,9 +7504,6 @@
   "src/lib/campaignTeamHealth.ts": 1,
   "src/lib/campaignTeamMetrics.ts": 1,
   "src/lib/campaignTeamSplit.ts": 1,
-  "src/lib/campaignTeamSplitRevert.ts": 1,
-  "src/lib/cardPackNotifications.ts": 1,
-  "src/lib/cardPackTriggers.ts": 2,
   "src/lib/cardSetRewards.ts": 1,
   "src/lib/certificatePdf.ts": 1,
   "src/lib/climateBenchmark.ts": 3,
@@ -7652,7 +7573,6 @@
   "src/lib/progressoDoTour.ts": 1,
   "src/lib/purchaseRisk.ts": 1,
   "src/lib/pushDevices.ts": 4,
-  "src/lib/pushOutbox.ts": 1,
   "src/lib/pushOutboxHealth.ts": 1,
   "src/lib/realtimeStatus.ts": 1,
   "src/lib/redirecionamentoSeguro.ts": 3,
@@ -7685,7 +7605,6 @@
   "src/lib/wagerLeaderboard.ts": 2,
   "src/lib/wagerMonthlyExposure.ts": 1,
   "src/lib/wagerScheduleExport.ts": 1,
-  "src/lib/warAutoHooks.ts": 1,
   "src/lib/warFeed.ts": 1,
   "src/lib/warLeadership.ts": 1,
   "src/lib/webVitals.ts": 1,

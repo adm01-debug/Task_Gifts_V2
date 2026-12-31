@@ -4913,12 +4913,6 @@
   "src/lib/boardTrailAuthoring.ts": [
    "src/lib/boardTrail.ts"
   ],
-  "src/lib/bossAlerts.ts": [
-   "src/lib/bossBattle.ts"
-  ],
-  "src/lib/bossAutoHooks.ts": [
-   "src/lib/bossBattle.ts"
-  ],
   "src/lib/bossBattlePlanner.ts": [
    "src/lib/bossBattle.ts"
   ],
@@ -4958,9 +4952,6 @@
   ],
   "src/lib/campaignImport.ts": [
    "src/lib/utils.ts"
-  ],
-  "src/lib/cardPackNotifications.ts": [
-   "src/lib/cardPackTriggers.ts"
   ],
   "src/lib/cardSetRewards.ts": [
    "src/lib/tradingCards.ts"
