@@ -205,8 +205,8 @@ BEGIN
 END;
 $teste$;
 
--- 11) O desfazer devolve o estado de antes. Como as colunas novas saem, a conferencia
---     roda antes do \i: ele marca uma tabela temporaria que o bloco seguinte le.
+-- 11) O desfazer devolve os 88 pesos da carga e nao apaga nada que ja existia antes
+--     (colunas, funcoes, linhas). A tabela temporaria guarda como estava antes do \i.
 DROP TABLE IF EXISTS antes_do_desfazer;
 CREATE TEMP TABLE antes_do_desfazer AS
   SELECT
@@ -224,14 +224,22 @@ BEGIN
   IF a.dp01 <> 2 THEN RAISE EXCEPTION 'antes do desfazer DP-01 deveria valer 2 (vale %)', a.dp01; END IF;
   IF a.com_cinco <> 12 THEN RAISE EXCEPTION 'a correcao deveria ter deixado 12 gatilhos com 5'; END IF;
 
-  SELECT count(*) INTO v FROM information_schema.columns
-   WHERE table_schema = 'public' AND table_name = 'pesos_tarefa'
-     AND column_name IN ('codigo', 'cargo', 'dano_tipico', 'causa_externa');
-  IF v <> 0 THEN RAISE EXCEPTION 'desfazer: as colunas novas deveriam sair (sobraram %)', v; END IF;
+  SELECT count(*) INTO v FROM public.pesos_tarefa WHERE codigo IS NOT NULL AND cargo IS NOT NULL;
+  IF v <> 104 THEN RAISE EXCEPTION 'desfazer: codigo e cargo deveriam ficar nas 104 linhas (ficaram em %)', v; END IF;
 
-  SELECT count(*) INTO v FROM pg_proc WHERE proname = 'estornar_ganho_da_tarefa';
-  IF v <> 0 THEN RAISE EXCEPTION 'desfazer: estornar_ganho_da_tarefa deveria sair'; END IF;
+  SELECT sum(dano_tipico) INTO v FROM public.pesos_tarefa;
+  IF v <> 197 THEN RAISE EXCEPTION 'desfazer: a soma dos danos deveria voltar a 197 (deu %)', v; END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.pesos_tarefa WHERE codigo = 'DP-01' AND dano_tipico = 1) THEN
+    RAISE EXCEPTION 'desfazer: DP-01 deveria voltar a 1';
+  END IF;
 
-  RAISE NOTICE 'desfazer ok: 104 pesos devolvidos, colunas novas e estorno fora';
+  SELECT count(*) INTO v FROM pg_proc
+   WHERE pronamespace = 'public'::regnamespace
+     AND proname IN ('listar_pesos_tarefa', 'bonus_da_entrega', 'estornar_ganho_da_tarefa');
+  IF v <> 3 THEN RAISE EXCEPTION 'desfazer: lista, bonus e estorno ja existiam e deveriam ficar (ficaram %)', v; END IF;
+  SELECT count(*) INTO v FROM public.listar_pesos_tarefa() WHERE dano_tipico IS NOT NULL;
+  IF v <> 104 THEN RAISE EXCEPTION 'desfazer: a lista da tela deveria devolver 104 pesos (deu %)', v; END IF;
+
+  RAISE NOTICE 'desfazer ok: 88 pesos devolvidos, colunas, funcoes e as 104 linhas no lugar';
 END;
 $depois$;
