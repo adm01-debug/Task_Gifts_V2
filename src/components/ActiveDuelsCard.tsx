@@ -1,0 +1,64 @@
+import { useMemo, memo } from "react";
+import { Users, Swords } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { useActiveDuels } from "@/hooks/useDuels";
+import { useAuth } from "@/hooks/useAuth";
+import { SkeletonDuelList } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
+
+const ActiveDuelsComponent = () => {
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const { data: duels = [], isLoading } = useActiveDuels();
+
+  const activeChallenges = useMemo(() => duels.filter(d => d.status === "active"), [duels]);
+
+  if (isLoading) return <SkeletonDuelList items={2} />;
+
+  return (
+    <Card className="h-full flex flex-col">
+      <CardHeader className="p-4 pb-2 flex-row items-center justify-between">
+        <div className="flex items-center gap-2">
+          <Swords className="h-4 w-4 text-secondary" />
+          <CardTitle className="text-sm">Duelos</CardTitle>
+        </div>
+         <Button size="icon-xs" variant="ghost" className="h-7 w-auto px-2 text-caption" onClick={() => navigate("/duelos")}>Ver todos</Button>
+      </CardHeader>
+      <CardContent className="p-0 flex-1 overflow-y-auto max-h-[300px]">
+        {activeChallenges.length === 0 ? (
+          <EmptyState
+            compact
+            icon={Users}
+            title="Sem duelos ativos"
+            description="Desafie um colega para uma disputa de XP."
+            action={{ label: "Criar duelo", to: "/duelos?novo=1" }}
+          />
+        ) : (
+          <div className="divide-y divide-border">
+            {/* Cada item era <div onClick>: invisível para teclado e leitor de
+                tela. <button> é focável, tem papel e responde a Enter/Espaço. */}
+            {activeChallenges.slice(0, 3).map((duel) => (
+              <button
+                key={duel.id}
+                type="button"
+                onClick={() => navigate("/duelos")}
+                className="w-full p-3 text-left text-caption cursor-pointer hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                 <div className="flex justify-between items-center mb-1">
+                    <span className="font-bold">Duelo 1v1</span>
+                    <span className="text-xp">+{duel.xp_reward}XP</span>
+                 </div>
+                 <p className="text-muted-foreground truncate">Você vs {duel.opponent?.display_name || "Oponente"}</p>
+              </button>
+            ))}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+};
+
+export const ActiveDuelsCardLazy = memo(ActiveDuelsComponent);
+export const ActiveDuelsCard = ActiveDuelsCardLazy;

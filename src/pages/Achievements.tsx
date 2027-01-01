@@ -14,6 +14,8 @@ import { cn } from "@/lib/utils";
 import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
 import { AchievementGrid } from "@/components/achievements/AchievementGrid";
+import { ColecaoDeSelos } from "@/components/gamification/ColecaoDeSelos";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useDestaqueDaUrl } from "@/hooks/useDestaqueDeNotificacao";
 import { formatNumber } from "@/lib/format";
 
@@ -88,7 +90,8 @@ export default function Achievements() {
   };
 
   return (
-    <PageShell 
+    <PageShell
+      margemPropria
       title="Conquistas" 
       subtitle="Veja o que você já desbloqueou e o que falta"
       icon={<Trophy className="w-6 h-6 text-primary" />}
@@ -252,6 +255,20 @@ export default function Achievements() {
                 </TabsContent>
               ))}
             </Tabs>
+
+            {/* Selos e titulos cadastrados pelo administrador. As tabelas
+                custom_badges/custom_titles existiam so com tela de admin:
+                quem recebia o selo nao via nada. */}
+            <Accordion type="single" collapsible className="mt-4">
+              <AccordionItem value="selos-e-titulos">
+                <AccordionTrigger className="text-sm font-semibold tracking-wider">
+                  Selos e títulos
+                </AccordionTrigger>
+                <AccordionContent>
+                  <ColecaoDeSelos />
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           </div>
         )}
       </PageWrapper>

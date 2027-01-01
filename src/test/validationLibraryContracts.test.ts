@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { emailSchema, passwordSchema, questTitleSchema, validateData, getFirstError } from "@/lib/validations";
+import { emailSchema, passwordSchema, questTitleSchema, validateData } from "@/lib/validations";
 import { parseCampaignResultFile } from "@/lib/campaignImport";
 
 describe("migração de validação preserva mensagens e resultados", () => {
@@ -10,7 +10,6 @@ describe("migração de validação preserva mensagens e resultados", () => {
   });
   it("validateData retorna mensagens Zod 4 sem lançar exceção", () => {
     expect(validateData(passwordSchema, "12")).toEqual({ success: false, errors: ["Senha deve ter pelo menos 6 caracteres"] });
-    expect(getFirstError(passwordSchema, "12")).toBe("Senha deve ter pelo menos 6 caracteres");
     expect(validateData(emailSchema, "USER@EXAMPLE.TEST")).toEqual({ success: true, data: "user@example.test" });
   });
   it("XLSX preserva fórmulas/rich text e rejeita erros/booleanos como crédito", async () => {

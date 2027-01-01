@@ -8,7 +8,7 @@
  * Mantendo a lógica pura conseguimos simulá-la exaustivamente em testes.
  */
 
-import type { ClimatePillar } from "@/services/climateSurveyService";
+import type { ClimatePillar } from "@/lib/pilaresDoClima";
 
 /** Linha crua devolvida pela RPC de benchmark. */
 export interface PillarBenchmarkRow {

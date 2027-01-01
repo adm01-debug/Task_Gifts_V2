@@ -125,7 +125,7 @@ export default function DailyQuiz() {
   const hasMillionaireQuestions = millionaireQuestions.length >= 5;
 
    return (
-     <PageShell title="Quiz diário" subtitle="Aprenda jogando e ganhe XP" icon={<Gamepad2 className="h-6 w-6" />}>
+     <PageShell title="Quiz diário" margemPropria subtitle="Aprenda jogando e ganhe XP" icon={<Gamepad2 className="h-6 w-6" />}>
        <SEOHead title={seoConfig.title} description={seoConfig.description} keywords={seoConfig.keywords} />
        <PageContainer className="px-4 pb-24">
          {activeQuiz && (

@@ -1,6 +1,5 @@
 -- Exclusão lógica: guarda, lista, restaura e barra massa/esvaziamento.
--- scripts/db-tests/rodar.sh supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql \
---                           scripts/db-tests/exclusao-logica.sql esquema-exclusao-logica.sql
+-- scripts/db-tests/rodar.sh scripts/db-tests/exclusao-logica.sql   (esquema e migrations no sugestao.yml)
 \set ON_ERROR_STOP 1
 CREATE FUNCTION pg_temp.confere(ok boolean, nome text) RETURNS void LANGUAGE plpgsql AS
   $$BEGIN IF ok IS NOT TRUE THEN RAISE EXCEPTION 'FALHOU: %', nome; END IF; RAISE NOTICE 'ok: %', nome; END$$;
@@ -59,3 +58,14 @@ DELETE FROM public.opinions WHERE title = 'desabafo novo';
 COMMIT;
 SELECT pg_temp.confere((SELECT count(*) = 1 FROM public.registros_excluidos WHERE tabela = 'opinions'
   AND dados->>'title' = 'desabafo novo'), 'tabelas diferentes na mesma transação');
+-- Tabela tecnica que guarda segredo: o descarte legitimo apaga, mas a copia vai
+-- sem o valor do desafio (sem_conteudo = true). Prova viva do ajuste da E183.
+INSERT INTO public.webauthn_challenges (id, user_id, challenge, created_at, expires_at)
+  VALUES ('00000000-0000-0000-0000-0000000000d1', '00000000-0000-0000-0000-00000000000a',
+          'desafio-secreto-xyz', now() - interval '30 days', now() - interval '29 days');
+SELECT public.descartar_registro_tecnico('webauthn_challenges', interval '1 day', 10);
+SELECT pg_temp.confere((SELECT count(*) = 1 FROM public.registros_excluidos WHERE tabela = 'webauthn_challenges'),
+  'desafio apagado deixou trilha');
+SELECT pg_temp.confere((SELECT sem_conteudo AND dados::text NOT LIKE '%desafio-secreto-xyz%'
+  AND dados->>'id' = '00000000-0000-0000-0000-0000000000d1'
+  FROM public.registros_excluidos WHERE tabela = 'webauthn_challenges'), 'copia do desafio vai sem o valor');

@@ -1,7 +1,7 @@
 ﻿import { useState } from "react";
 import { 
   BarChart3, Users, Target, Award, Clock, Zap,
-  RefreshCw, Download, Calendar, GraduationCap,
+  RefreshCw, Calendar, GraduationCap,
   Trophy, Flame, Activity
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -21,7 +21,6 @@ import { BIOverviewTab } from "@/components/bi/BIOverviewTab";
 import { BIDepartmentsTab } from "@/components/bi/BIDepartmentsTab";
 import { BITrainingTab } from "@/components/bi/BITrainingTab";
 import { BIOKRsTab } from "@/components/bi/BIOKRsTab";
-import { exportReport } from "@/lib/exportReports";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { formatNumber } from "@/lib/format";
@@ -52,55 +51,6 @@ export default function BIDashboard() {
     setIsRefreshing(true);
     await Promise.all([refetchMetrics(), refetchTrends(), refetchDepts()]);
     setIsRefreshing(false);
-  };
-
-  const handleExport = () => {
-    if (trendsData.length === 0 && deptData.length === 0) {
-      toast.error("Nenhum indicador carregado para exportar.");
-      return;
-    }
-    exportReport(
-      {
-        title: "Relatório de Business Intelligence",
-        subtitle: `${periodoSelecionado.label} · ${deptData.length} departamentos · ${trendsData.length} meses`,
-        generatedAt: new Date(),
-        generatedBy: user?.email ?? "Business Intelligence",
-        sections: [
-          {
-            title: "Indicadores principais",
-            type: "summary",
-            data: [
-              { metrica: "Total de usuários", valor: metrics?.totalUsers ?? 0 },
-              { metrica: "Taxa DAU", valor: `${metrics?.dau ?? 0}%` },
-              { metrica: "Pontualidade", valor: `${metrics?.punctualityRate ?? 0}%` },
-              { metrica: "Treinamentos concluídos", valor: `${metrics?.trainingCompletionRate ?? 0}%` },
-              { metrica: "XP total distribuído", valor: metrics?.totalXpEarned ?? 0 },
-              { metrica: "Missões concluídas", valor: metrics?.totalQuestsCompleted ?? 0 },
-              { metrica: "Kudos enviados", valor: metrics?.totalKudos ?? 0 },
-              { metrica: "Nível 5+", valor: `${metrics?.level5Plus ?? 0} (${metrics?.level5PlusRate ?? 0}%)` },
-            ],
-            columns: [
-              { key: "metrica", label: "Métrica" },
-              { key: "valor", label: "Valor" },
-            ],
-          },
-          { title: "Evolução mensal", type: "table", data: trendsData },
-          { title: "Departamentos", type: "table", data: deptData },
-          {
-            title: "OKRs",
-            type: "table",
-            data: okrData.map(okr => ({ objetivo: okr.name, atual: okr.atual, meta: okr.meta })),
-            columns: [
-              { key: "objetivo", label: "Objetivo" },
-              { key: "atual", label: "Atual", format: "number" },
-              { key: "meta", label: "Meta", format: "number" },
-            ],
-          },
-        ],
-      },
-      { format: "csv", filename: "business-intelligence", includeTimestamp: true },
-    );
-    toast.success("Relatório de BI exportado!");
   };
 
   const isLoading = loadingMetrics || loadingTrends || loadingDepts;
@@ -155,7 +105,7 @@ export default function BIDashboard() {
 
   if (falhou && !isLoading) {
     return (
-      <PageShell title="Business Intelligence">
+      <PageShell margemPropria title="Business Intelligence">
         <SEOHead {...seo} />
         <div className="bg-background p-4 md:p-6">
           <ErrorState
@@ -171,7 +121,7 @@ export default function BIDashboard() {
 
   if (isLoading) {
     return (
-      <PageShell title="Business Intelligence">
+      <PageShell margemPropria title="Business Intelligence">
         <div className="bg-background p-4 md:p-6 space-y-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">{[...Array(8)].map((_, i) => <Skeleton key={i} className="h-32" />)}</div>
           <div className="grid md:grid-cols-2 gap-6"><Skeleton className="h-80" /><Skeleton className="h-80" /></div>
@@ -181,7 +131,7 @@ export default function BIDashboard() {
   }
 
   return (
-    <PageShell title="Business Intelligence">
+    <PageShell margemPropria title="Business Intelligence">
       <SEOHead {...seo} />
       <div className="bg-background">
         {/* Header */}
@@ -199,9 +149,6 @@ export default function BIDashboard() {
                 </Select>
                 <Button variant="outline" size="icon" onClick={handleRefresh} aria-label="Atualizar indicadores" disabled={isRefreshing} className="shrink-0">
                   <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
-                </Button>
-                <Button variant="outline" size="sm" onClick={handleExport} aria-label="Exportar indicadores de BI em CSV" className="shrink-0">
-                  <Download className="h-4 w-4 mr-2" />Exportar
                 </Button>
               </div>
             </div>

@@ -1093,7 +1093,7 @@
   },
   "src/hooks/useCompetencyAlerts.ts": {
     "react-hooks/exhaustive-deps": {
-      "count": 3
+      "count": 2
     }
   },
   "src/hooks/useGoalBetFilter.ts": {
@@ -1220,11 +1220,6 @@
       "count": 1
     }
   },
-  "src/lib/certificatePdf.ts": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
   "src/lib/coletaDeEventos.ts": {
     "no-useless-assignment": {
       "count": 1
@@ -1232,11 +1227,6 @@
   },
   "src/lib/edgeErrors.ts": {
     "no-useless-assignment": {
-      "count": 1
-    }
-  },
-  "src/lib/exportReports.ts": {
-    "no-restricted-syntax": {
       "count": 1
     }
   },
@@ -1272,7 +1262,7 @@
   },
   "src/pages/AdminTelemetria.tsx": {
     "react-refresh/only-export-components": {
-      "count": 5
+      "count": 3
     }
   },
   "src/pages/Attendance.tsx": {
@@ -1605,11 +1595,6 @@
     }
   },
   "src/services/successionService.ts": {
-    "no-useless-assignment": {
-      "count": 1
-    }
-  },
-  "src/test/nr1Export.simulation.test.ts": {
     "no-useless-assignment": {
       "count": 1
     }

@@ -21,17 +21,10 @@ export interface ENPSSurvey {
 }
 
 export interface ENPSResponse {
-  id: string;
-  survey_id: string;
-  user_id: string;
   score: number;
   category: "promoter" | "passive" | "detractor";
   follow_up_answer: string | null;
   created_at: string;
-  profiles?: {
-    display_name: string;
-    avatar_url: string | null;
-  };
 }
 
 export interface ENPSStats {
@@ -63,6 +56,31 @@ export interface EngagementSnapshot {
   created_at: string;
 }
 
+/** RPC que ainda não está nos tipos gerados do banco. */
+type RpcSemTipo = (
+  nome: string,
+  args: Record<string, unknown>,
+) => PromiseLike<{ data: ENPSResponse[] | null; error: { code?: string; message: string } | null }>;
+
+/**
+ * Respostas de uma pesquisa, sem quem respondeu; na anônima, com o dia no lugar da
+ * hora. Sem a migration 20261304095000 a função não existe: lê a tabela, sem o autor.
+ */
+async function respostasDaPesquisa(surveyId: string): Promise<ENPSResponse[]> {
+  const rpc = supabase.rpc.bind(supabase) as unknown as RpcSemTipo;
+  const { data, error } = await rpc("enps_respostas", { p_survey_id: surveyId });
+  if (!error) return data ?? [];
+  if (error.code !== "PGRST202" && error.code !== "42883") throw error;
+
+  const antiga = await supabase
+    .from("enps_responses")
+    .select("score, category, follow_up_answer, created_at")
+    .eq("survey_id", surveyId)
+    .order("created_at", { ascending: false });
+  if (antiga.error) throw antiga.error;
+  return (antiga.data ?? []) as ENPSResponse[];
+}
+
 export const enpsService = {
   async getSurveys(status?: string) {
     let query = supabase
@@ -83,17 +101,14 @@ export const enpsService = {
     // Get response counts for each survey
     const surveysWithStats = await Promise.all(
       (data || []).map(async (survey) => {
-        const { count } = await supabase
-          .from("enps_responses")
-          .select("*", { count: "exact", head: true })
-          .eq("survey_id", survey.id);
+        const respostas = await respostasDaPesquisa(survey.id);
 
         const { data: scoreData } = await supabase
           .rpc("calculate_enps_score", { p_survey_id: survey.id });
 
         return {
           ...survey,
-          response_count: count || 0,
+          response_count: respostas.length,
           enps_score: scoreData as number | null,
         };
       })
@@ -161,14 +176,7 @@ export const enpsService = {
   },
 
   async getResponses(surveyId: string) {
-    const { data, error } = await supabase
-      .from("enps_responses")
-      .select("*")
-      .eq("survey_id", surveyId)
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
-    return data as unknown as ENPSResponse[];
+    return respostasDaPesquisa(surveyId);
   },
 
   async submitResponse(response: {
@@ -200,14 +208,7 @@ export const enpsService = {
   },
 
   async getSurveyStats(surveyId: string): Promise<ENPSStats> {
-    const { data, error } = await supabase
-      .from("enps_responses")
-      .select("score, category")
-      .eq("survey_id", surveyId);
-
-    if (error) throw error;
-
-    const responses = data || [];
+    const responses = await respostasDaPesquisa(surveyId);
     const total = responses.length;
     const promoters = responses.filter((r) => r.category === "promoter").length;
     const passives = responses.filter((r) => r.category === "passive").length;

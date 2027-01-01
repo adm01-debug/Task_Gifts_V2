@@ -19,7 +19,7 @@ import { AtualizacaoDoApp } from "@/components/AtualizacaoDoApp";
 import { MobileBottomNav, NetworkStatusBar } from "@/components/mobile";
 import { ScrollToTopFABDaRota, AppShellSkeleton, IndicadorAtrasado } from "@/components/navigation";
 import { SkipLinks, useAccessibilityOpcoes } from "@/components/accessibility";
-import { TourSpotlight, TourLauncher, ToursPadraoRegistrar } from "@/components/onboarding";
+import { TourSpotlight, ToursPadraoRegistrar } from "@/components/onboarding";
 import { CommandPalette } from "@/components/CommandPalette";
 import { FloatingCommandHint } from "@/components/ui/command-trigger";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -58,6 +58,7 @@ const QuestBuilder = lazyComCarregador("QuestBuilder");
 const EngagementReports = lazyComCarregador("EngagementReports");
 const AuditLogs = lazyComCarregador("AuditLogs");
 const RegistrosExcluidos = lazyComCarregador("RegistrosExcluidos");
+const LiberacoesDeBanco = lazyComCarregador("LiberacoesDeBanco");
 const DemographicAttributesAdmin = lazyComCarregador("DemographicAttributesAdmin");
 const RealTimeAnalytics = lazyComCarregador("RealTimeAnalytics");
 const LearningTrails = lazyComCarregador("LearningTrails");
@@ -103,6 +104,7 @@ const BIDashboard = lazyComCarregador("BIDashboard");
 const Goals = lazyComCarregador("Goals");
 const MinhasMissoes = lazyComCarregador("MinhasMissoes");
 const MinhasTarefas = lazyComCarregador("MinhasTarefas");
+const PesosDeTarefa = lazyComCarregador("PesosDeTarefa");
 const ContinuousEngagement = lazyComCarregador("ContinuousEngagement");
 const ClimateDiagnostics = lazyComCarregador("ClimateDiagnostics");
 const OpinionChannel = lazyComCarregador("OpinionChannel");
@@ -122,6 +124,7 @@ const ResetPassword = lazyComCarregador("ResetPassword");
 const SecurityDashboard = lazyComCarregador("SecurityDashboard");
 const PermissionsAdmin = lazyComCarregador("PermissionsAdmin");
 const ApiKeysAdmin = lazyComCarregador("ApiKeysAdmin");
+const ChavesIndicadores360 = lazyComCarregador("ChavesIndicadores360");
 const AdminTelemetria = lazyComCarregador("AdminTelemetria");
 const AdminSaudeNavegacao = lazyComCarregador("AdminSaudeNavegacao");
 const WebhooksAdmin = lazyComCarregador("WebhooksAdmin");
@@ -274,6 +277,7 @@ const RotasDoApp = () => {
         <Route path="/reports" element={<RotaProtegida role="manager"><EngagementReports /></RotaProtegida>} />
         <Route path="/audit" element={<RotaProtegida role="admin"><AuditLogs /></RotaProtegida>} />
         <Route path="/admin/registros-excluidos" element={<RotaProtegida role="admin"><RegistrosExcluidos /></RotaProtegida>} />
+        <Route path="/admin/liberacoes-de-banco" element={<RotaProtegida role="admin"><LiberacoesDeBanco /></RotaProtegida>} />
         <Route path="/analytics" element={<RotaProtegida role="admin"><RealTimeAnalytics /></RotaProtegida>} />
         <Route path="/trails" element={<RotaProtegida><LearningTrails /></RotaProtegida>} />
         <Route path="/trails/:id" element={<RotaProtegida><TrailDetail /></RotaProtegida>} />
@@ -315,6 +319,7 @@ const RotasDoApp = () => {
         <Route path="/goals" element={<RotaProtegida><Goals /></RotaProtegida>} />
         <Route path="/minhas-missoes" element={<RotaProtegida><MinhasMissoes /></RotaProtegida>} />
         <Route path="/minhas-tarefas" element={<RotaProtegida><MinhasTarefas /></RotaProtegida>} />
+        <Route path="/admin/pesos-de-tarefa" element={<RotaProtegida role="manager"><PesosDeTarefa /></RotaProtegida>} />
         <Route path="/engajamento" element={<RotaProtegida><ContinuousEngagement /></RotaProtegida>} />
         <Route path="/engajamento/diagnostico" element={<RotaProtegida role="manager"><ClimateDiagnostics /></RotaProtegida>} />
         <Route path="/engajamento/opinioes" element={<RotaProtegida><OpinionChannel /></RotaProtegida>} />
@@ -335,6 +340,7 @@ const RotasDoApp = () => {
         <Route path="/security-dashboard" element={<Navigate to="/security" replace />} />
         <Route path="/admin/permissions" element={<RotaProtegida role="admin"><PermissionsAdmin /></RotaProtegida>} />
         <Route path="/admin/api-keys" element={<RotaProtegida role="admin"><ApiKeysAdmin /></RotaProtegida>} />
+        <Route path="/admin/chaves-360" element={<RotaProtegida role="admin"><ChavesIndicadores360 /></RotaProtegida>} />
         <Route path="/admin/telemetria" element={<RotaProtegida role="admin"><AdminTelemetria /></RotaProtegida>} />
         <Route path="/admin/webhooks" element={<RotaProtegida role="admin"><WebhooksAdmin /></RotaProtegida>} />
         <Route path="/admin/webhooks/executive" element={<RotaProtegida role="admin"><WebhooksExecutive /></RotaProtegida>} />
@@ -411,7 +417,6 @@ function Rotas() {
           <FloatingCommandHint />
           <ToursPadraoRegistrar />
           <TourSpotlight />
-          <TourLauncher />
           <MobileGlobalComponents />
           {/* Suspense da raiz (etapa 59): esqueleto no lugar do splash e so
               cobre o que nao esta dentro de PageTransition. As rotas trocadas

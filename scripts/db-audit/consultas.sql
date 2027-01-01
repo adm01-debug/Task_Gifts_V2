@@ -503,3 +503,16 @@ SELECT
   (SELECT count(*) FROM public.user_two_factor f JOIN public.user_roles r ON r.user_id = f.user_id
     WHERE f.is_enabled AND r.role::text IN ('admin','manager')) AS admins_e_gestores_com_2fa,
   (SELECT count(*) FROM public.user_roles WHERE role::text = 'admin') AS admins
+
+-- nome: conferir_porta_indicadores_360
+-- Depois do apply da E338: a RPC existe, a tabela da chave existe e
+-- quantas chaves foram criadas/acessadas (so contagem e data, nunca o hash nem
+-- a chave: a prova pode ser lida em log de workflow publico).
+SELECT
+  (SELECT count(*) FROM pg_proc pr JOIN pg_namespace n ON n.oid = pr.pronamespace
+    WHERE n.nspname = 'public' AND pr.proname = 'indicadores_360_gifts') AS rpc_da_porta,
+  (SELECT count(*) FROM information_schema.tables
+    WHERE table_schema = 'public' AND table_name = 'indicadores_360_chaves') AS tabela_da_chave,
+  (SELECT count(*) FROM public.indicadores_360_chaves
+    WHERE revogada_em IS NULL AND ativo AND (expira_em IS NULL OR expira_em > now())) AS chaves_ativas,
+  (SELECT max(ultimo_acesso_em) FROM public.indicadores_360_chaves) AS ultimo_acesso_em

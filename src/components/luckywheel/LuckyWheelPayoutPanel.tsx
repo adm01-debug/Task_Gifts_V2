@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { AlertTriangle, Coins, Download, Info, ShieldCheck, TrendingUp, Users } from "lucide-react";
+import { AlertTriangle, Coins, Info, ShieldCheck, TrendingUp, Users } from "lucide-react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -8,13 +8,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { downloadCSV } from "@/lib/csvExport";
 import { useLuckyWheelAdminPrizes, useLuckyWheelSpins } from "@/hooks/useLuckyWheel";
 import type { OddsPrize } from "@/lib/luckyWheelOdds";
 import {
   buildPayoutReport,
-  buildPayoutCsv,
-  payoutCsvFilename,
   payoutSeverity,
   type PrizeReconciliation,
   type ReconciliationStatus,
@@ -27,6 +24,8 @@ const PERIODS = [
   { value: "30", label: "Últimos 30 dias" },
   { value: "90", label: "Últimos 90 dias" },
 ] as const;
+
+const MAIOR_PERIODO = PERIODS[PERIODS.length - 1].value;
 
 const STATUS_META: Record<ReconciliationStatus, { label: string; className: string }> = {
   ok: { label: "Dentro do esperado", className: "bg-success/10 text-success dark:text-success" },
@@ -52,6 +51,7 @@ function Metric({ icon, label, value, hint }: MetricProps) {
 
 function SectorRow({ row }: { row: PrizeReconciliation }) {
   const meta = STATUS_META[row.status];
+
   return (
     <div className="grid grid-cols-1 gap-2 rounded-lg border border-border/50 p-3 sm:grid-cols-[1.6fr_repeat(4,1fr)] sm:items-center">
       <div className="min-w-0">
@@ -111,13 +111,24 @@ export function LuckyWheelPayoutPanel() {
     return buildPayoutReport(spins ?? [], odds);
   }, [prizes, spins]);
 
-  const isLoading = loadingPrizes || loadingSpins;
-  const severity = payoutSeverity(report);
+  const seletorPeriodo = (
+    <Select value={period} onValueChange={setPeriod}>
+      <SelectTrigger className="w-full sm:w-[170px]" aria-label="Período de análise">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {PERIODS.map((p) => (
+          <SelectItem key={p.value} value={p.value}>
+            {p.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
 
-  const handleExport = useCallback(() => {
-    const periodLabel = PERIODS.find((p) => p.value === period)?.label ?? `${days} dias`;
-    downloadCSV(payoutCsvFilename(days), buildPayoutCsv(report, { periodLabel }));
-  }, [days, period, report]);
+  const isLoading = loadingPrizes || loadingSpins;
+  const semGiros = (spins ?? []).length === 0;
+  const severity = payoutSeverity(report);
 
   if (isLoading) {
     return (
@@ -163,6 +174,33 @@ export function LuckyWheelPayoutPanel() {
     );
   }
 
+  if (semGiros && !loadingPrizes && !loadingSpins) {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle>Reconciliação de payout</CardTitle>
+          <CardDescription>Comparando o pago real com a projeção da calibração?</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <div className="flex items-center gap-2">
+            {seletorPeriodo}
+          </div>
+          <EmptyState
+            compact
+            title="Nenhum giro registrado no período"
+            description={
+              period === MAIOR_PERIODO
+                ? "Este já é o maior período disponível. Os giros aparecem aqui quando alguém girar a roleta."
+                : "Escolha um período maior para ver os giros."
+            }
+          />
+        </CardContent>
+      </Card>
+    );
+  }
+
+
+
   return (
     <Card>
       <CardHeader className="gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -182,29 +220,7 @@ export function LuckyWheelPayoutPanel() {
               Saudável
             </Badge>
           ) : null}
-          <Select value={period} onValueChange={setPeriod}>
-            <SelectTrigger className="w-full sm:w-[170px]" aria-label="Período de análise">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {PERIODS.map((p) => (
-                <SelectItem key={p.value} value={p.value}>
-                  {p.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={handleExport}
-            disabled={report.totals.spins === 0}
-            aria-label="Exportar relatório de payout em CSV"
-          >
-            <Download className="mr-2 h-4 w-4" aria-hidden />
-            Exportar CSV
-          </Button>
+          {seletorPeriodo}
         </div>
       </CardHeader>
 

@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { AlertTriangle, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Activity, Clock, Timer, Download, Settings2, Save, Trash2, Plus } from "lucide-react";
+import { Activity, Clock, Timer, Settings2, Save, Trash2, Plus } from "lucide-react";
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend } from "recharts";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
@@ -150,20 +150,6 @@ function IncidentMetrics() {
       .sort((a, b) => a.week.localeCompare(b.week));
   }, [filtered]);
 
-  const exportCSV = () => {
-    const rows = [["week_start", "alert_type", "incidents", "acknowledged", "resolved", "mtta_seconds", "mttr_seconds", "p95_mttr_seconds"]];
-    filtered.forEach((r) => rows.push([
-      r.week_start, r.alert_type, String(r.incidents), String(r.acknowledged), String(r.resolved),
-      r.mtta_seconds?.toFixed(0) ?? "", r.mttr_seconds?.toFixed(0) ?? "", r.p95_mttr_seconds?.toFixed(0) ?? "",
-    ]));
-    const csv = rows.map((r) => r.map((c) => `"${c}"`).join(",")).join("\n");
-    const blob = new Blob([csv], { type: "text/csv" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = `incident-metrics-${Date.now()}.csv`; a.click();
-    URL.revokeObjectURL(url);
-  };
-
   return (
     <div className="container mx-auto p-6 max-w-7xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -176,7 +162,7 @@ function IncidentMetrics() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Select value={days} onValueChange={setDays}>
-            <SelectTrigger className="h-9 w-[9.5rem]"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="h-9 w-[9.5rem]" aria-label="Período de análise"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="7">Últimos 7 dias</SelectItem>
               <SelectItem value="30">Últimos 30 dias</SelectItem>
@@ -191,9 +177,6 @@ function IncidentMetrics() {
             </SelectContent>
           </Select>
           <Button variant="outline" size="sm" onClick={() => refetch()}>Atualizar</Button>
-          <Button variant="outline" size="sm" onClick={exportCSV} disabled={filtered.length === 0}>
-            <Download className="w-3.5 h-3.5 mr-1" /> CSV
-          </Button>
           <Button variant="outline" size="sm" onClick={() => setSlaOpen(true)}>
             <Settings2 className="w-3.5 h-3.5 mr-1" /> Metas SLA
           </Button>
@@ -265,7 +248,17 @@ function IncidentMetrics() {
               onRetry={() => void refetch()}
             />
           ) : filtered.length === 0 ? (
-            <div className="text-sm text-muted-foreground py-6 text-center">Sem incidentes no período.</div>
+            <div className="py-6">
+              <EmptyState
+                compact
+                title="Sem incidentes no período"
+                description={
+                  days === "90"
+                    ? "Este já é o maior período disponível. Novos incidentes aparecem aqui quando forem registrados."
+                    : "Escolha um período maior para ver os incidentes."
+                }
+              />
+            </div>
           ) : ehCelular ? (
             <ul className="space-y-3" aria-label="Detalhamento por semana e tipo">
               {filtered.map((r, i) => (

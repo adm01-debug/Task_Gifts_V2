@@ -39,7 +39,7 @@
 
 | Diretório | Arquivos | Linhas |
 |---|---|---|
-| `src/hooks` | 129 (`.ts`/`.tsx`) | 14.320 |
+| `src/hooks` | 162 (157 `.ts` + 8 `.tsx`) | 18.222 |
 | `src/contexts` | 4 | 516 |
 | `src/constants` | 1 | 60 |
 | `src/utils` | 3 | 149 |
@@ -106,14 +106,14 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `useClickOutside.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 1 · `src/components/dashboard/DashboardHeader.tsx:24` | — (sem I/O direto) | `src/hooks/useClickOutside.ts` · 1 módulos importam | — |
 | `useClimateSurveys.ts` (9h/9⬛) | ✅ IMPLEMENTADO_TOTAL (revalidado 2026-12-13) | `pages/ClimateSurveys.tsx:18-22,127`, `pages/ClimateSurveyAdmin.tsx:20-26`, `components/climate/ClimateSurveyResults.tsx:9` | **T**: climate_pillar_scores, climate_question_answers, climate_survey_questions, climate_survey_responses, climate_surveys | `src/hooks/useClimateSurveys.ts` · 3 módulos importam | O módulo foi ligado depois da auditoria original: `useClimateSurveys`, `useSurveyQuestions`, `useENPS`, `usePillarScores` e `useRecalculatePillarScores` estão em uso nas três telas de clima. Deixou de ser órfão. |
 | `useCombo.ts` (3h/1⬛) | 🟨 IMPLEMENTADO_PARCIAL | 2 · `src/components/ComboIndicator.tsx:7` | **T**: achievements, kudos, notifications, profiles, trail_enrollments, user_achievements, user_combos | `src/hooks/useCombo.ts` · 2 módulos importam | useRegisterComboAction:41 morto — o unico escritor do combo pela camada de hooks. A escrita real acontece em services (questsService.ts:244, kudosService.ts:216, trailsService.ts:255, attendanceService.ts). |
-| `useCompetencies.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 2 · `src/components/CompetencyRadar.tsx:32` | **T**: attendance_streaks, kudos, module_progress, quest_assignments, user_achievements | `src/hooks/useCompetencies.ts` · 2 módulos importam | Nome duplicado com useDevelopmentPlans.ts:123 (implementacoes diferentes). Risco de divergencia de dados na mesma tela. |
+| `useCompetencies.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 2 · `src/components/CompetencyRadar.tsx:32` | **T**: attendance_streaks, kudos, module_progress, quest_assignments, user_achievements | `src/hooks/useCompetencies.ts` · 2 módulos importam | Unico `useCompetencies` exportado desde a E183: o homonimo de `useDevelopmentPlans.ts` virou `useCatalogoDeCompetencias`. |
 | `useCompetencyAlerts.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 1 · `src/pages/Index.tsx:21` | **EDGE**: competency-alerts | `src/hooks/useCompetencyAlerts.ts` · 1 módulos importam | — |
 | `useContinuousEngagement.ts` (4h/1⬛) | 🟨 IMPLEMENTADO_PARCIAL | 4 · `src/components/engagement/ContinuousSurveyWidget.tsx:13` | **RPC**: assign_engagement_questions, get_active_engagement_cycle, get_engagement_cycle_progress, submit_engagement_answer | `src/hooks/useContinuousEngagement.ts` · 2 módulos importam | useEngagementProgress:25 morto (RPC get_engagement_cycle_progress sem consumidor). |
 | `useDailyWager.ts` (4h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 5 · `src/pages/DailyWagerPage.tsx:14` | **T**: wager_entries<br>**RPC**: get_daily_wager, get_wager_leaderboard, submit_daily_wager | `src/hooks/useDailyWager.ts` · 4 módulos importam | — |
 | `useDebounce.ts` (3h/2⬛) | 🟨 IMPLEMENTADO_PARCIAL | 3 · `src/components/GlobalSearch.tsx:15` | — (sem I/O direto) | `src/hooks/useDebounce.ts` · 3 módulos importam | useDebouncedCallback:35 e useThrottledCallback:72 mortos. |
 | `useDepartments.ts` (10h/6⬛) | 🟨 IMPLEMENTADO_PARCIAL | 30 · `src/components/DepartmentRankings.tsx:14` | **T**: departments, team_members | `src/hooks/useDepartments.ts` · 27 módulos importam | 6/10 mortos. Gestao de membros de departamento (useAddTeamMember:81, useRemoveTeamMember:101, useSetManager:114) morta — foi reimplementada em useAdminUsers.ts (useAssignDepartment:117, useSetDepartmentManager:180). Duplicacao viva. |
 | `useDepartmentWars.ts` (11h/1⬛) | 🟨 IMPLEMENTADO_PARCIAL | 10 · `src/pages/DepartmentWarPage.tsx:26` | **T**: department_war_contributions, department_war_departments, department_war_metrics, department_wars, departments<br>**RPC**: get_department_war_feed, get_department_war_standings, settle_department_war, sync_department_war_headcount | `src/hooks/useDepartmentWars.ts` · 3 módulos importam | useUpdateDepartmentWar:145 morto — não ha edicao de guerra apos criada. |
-| `useDevelopmentPlans.ts` (11h/1⬛) | 🟨 IMPLEMENTADO_PARCIAL | 14 · `src/components/admin/DevelopmentPlanManager.tsx:23` | **T**: competencies, development_plan_actions, development_plans | `src/hooks/useDevelopmentPlans.ts` · 6 módulos importam | useCreateCompetency:130 morto. `useCompetencies` esta duplicado aqui (linha 123) e em useCompetencies.ts:9 com implementacoes DIFERENTES; ambos vivos, consumidores distintos. |
+| `useDevelopmentPlans.ts` (11h/1⬛) | 🟨 IMPLEMENTADO_PARCIAL | 14 · `src/components/admin/DevelopmentPlanManager.tsx:23` | **T**: competencies, development_plan_actions, development_plans | `src/hooks/useDevelopmentPlans.ts` · 6 módulos importam | useCreateCompetency:130 morto. O antigo `useCompetencies` daqui virou `useCatalogoDeCompetencias` (E183), consumido por `PlanDetailView.tsx:22,136`; `useCompetencies.ts:9` manteve o nome (pessoa). |
 | `useDeviceDetection.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 3 · `src/components/security/DevicesPanel.tsx:16` | **T**: new_device_alerts, user_devices<br>**EDGE**: detect-new-device | `src/hooks/useDeviceDetection.ts` · 3 módulos importam | getUserDevices/getUnreadAlerts engolem erro e devolvem [] (linhas 130 e 146); registerDevice devolve `{isNewDevice:false, isTrusted:false}` no catch (linha 115) — falha de deteccao de dispositivo novo vira silencio. |
 | `useDuels.ts` (8h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 8 · `src/pages/Duels.tsx:14` | **T**: direct_duels, profiles | `src/hooks/useDuels.ts` · 3 módulos importam | — |
 | `useEngagementDiagnostics.ts` (7h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 7 · `src/pages/ClimateDiagnostics.tsx:22` | **RPC**: get_engagement_factor_scores, get_engagement_nps, get_engagement_nps_history, get_engagement_overview, get_engagement_pillar_benchmark, get_engagement_pillar_correlations, get_engagement_pillar_scores | `src/hooks/useEngagementDiagnostics.ts` · 1 módulos importam | — |
@@ -218,10 +218,60 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `src/hooks/useLeaderboard.ts` | — | — | REMOVIDO (PR #127) | Duplicata exata de `useProfiles.ts:54` (mesma chamada `profilesService.getLeaderboard`, mesmo `staleTime`); nenhum importador. |
 | `src/hooks/usePDI.ts` | — | — | LIGADO (tela `/pdi`) | Deixou de ser órfão: `src/pages/Pdi.tsx` consome `usePDI` → `pdiService` para templates, mentores e check-ins. As tabelas `pdi_templates`, `pdi_mentors`, `pdi_checkins` passam a ter consumidor no cliente. |
 
-### B. Funções-hook órfãs dentro de módulos vivos — 79 funções (recontagem; a tabela abaixo é a baseline da auditoria original, com 92)
+### B. Fun??es-hook ?rf?s dentro de m?dulos vivos ? 42 fun??es (recontagem E185, 2026-12-31)
 
-| Hook órfão | Local |
+Recontagem: para cada `export (const|function) use*` em `src/hooks/**`, o identificador foi procurado em todos os
+outros arquivos `.ts/.tsx` de `src` fora de `src/test/` (0 ocorr?ncias = ?rf?o). Antes eram 89 de 497; a lista
+antiga de 79/92 foi substitu?da abaixo. Chamadores conferidos em arquivo:linha.
+
+| Hook ?rf?o | Local |
 |---|---|
+| `useUnlockAchievement` | src/hooks/useAchievements.ts:24 |
+| `useCheckComboAchievements` | src/hooks/useAchievements.ts:54 |
+| `useAuctionSummary` | src/hooks/useAuctions.ts:38 |
+| `useAuditLogsByAction` | src/hooks/useAudit.ts:22 |
+| `useRecentAuditLogsEstado` | src/hooks/useAudit.ts:59 |
+| `useAuditLogsByDateRange` | src/hooks/useAudit.ts:86 |
+| `useCheckExpiringCertifications` | src/hooks/useCertifications.ts:107 |
+| `useClimateSurvey` | src/hooks/useClimateSurveys.ts:14 |
+| `useEngagementProgress` | src/hooks/useContinuousEngagement.ts:26 |
+| `useDebouncedCallback` | src/hooks/useDebounce.ts:35 |
+| `useThrottledCallback` | src/hooks/useDebounce.ts:72 |
+| `useSetPreferNotAnswer` | src/hooks/useDemographics.ts:107 |
+| `useUpdateDepartmentWar` | src/hooks/useDepartmentWars.ts:145 |
+| `useDepartment` | src/hooks/useDepartments.ts:22 |
+| `useDepartmentWithMembers` | src/hooks/useDepartments.ts:30 |
+| `useTeamMembers` | src/hooks/useDepartments.ts:38 |
+| `useAddTeamMember` | src/hooks/useDepartments.ts:88 |
+| `useRemoveTeamMember` | src/hooks/useDepartments.ts:108 |
+| `useSetManager` | src/hooks/useDepartments.ts:121 |
+| `useActiveDuel` | src/hooks/useDuels.ts:62 |
+| `useDuelReverso` | src/hooks/useDuels.ts:184 |
+| `useTopHighPotentials` | src/hooks/useHighPotentials.ts:13 |
+| `useI18nContext` | src/hooks/useI18n.ts:133 |
+| `useUpdateMissionProgress` | src/hooks/useMissions.ts:119 |
+| `usePDIAlertCounts` | src/hooks/usePDIAlerts.ts:227 |
+| `useAddCoins` | src/hooks/useProfiles.ts:118 |
+| `useIncrementStreak` | src/hooks/useProfiles.ts:134 |
+| `useQuizQuestionsWithOptions` | src/hooks/useQuizQuestions.ts:35 |
+| `useHasPermission` | src/hooks/useRBAC.ts:296 |
+| `useCanAccess` | src/hooks/useRBAC.ts:301 |
+| `useDefaultSavedFilter` | src/hooks/useSavedFilters.ts:22 |
+| `useGrantScratchCard` | src/hooks/useScratchCards.ts:31 |
+| `useShopRewardsByCategory` | src/hooks/useShop.ts:40 |
+| `useUserFeed` | src/hooks/useSocialFeed.ts:67 |
+| `useTrailsByDepartment` | src/hooks/useTrails.ts:28 |
+| `useUpdateTrail` | src/hooks/useTrails.ts:250 |
+| `useDeleteTrail` | src/hooks/useTrails.ts:263 |
+| `useCheckPrerequisites` | src/hooks/useTrails.ts:282 |
+| `useAddPrerequisite` | src/hooks/useTrails.ts:292 |
+| `useRemovePrerequisite` | src/hooks/useTrails.ts:308 |
+| `useFormDirtyState` | src/hooks/useUnsavedChanges.ts:33 |
+| `useMyDepartmentId` | src/hooks/useWarLeadership.ts:17 |
+
+**Total: 42 fun??es-hook ?rf?s** (recontagem E185, 2026-12-31; m?todo: identificador ausente dos demais arquivos de `src`, fora de testes).
+
+---|---|
 | `useUnlockAchievement` | src/hooks/useAchievements.ts:24 |
 | `useCheckComboAchievements` | src/hooks/useAchievements.ts:54 |
 | `useAuctionSummary` | src/hooks/useAuctions.ts:38 |
@@ -430,7 +480,7 @@ Consolidado a partir dos 129 hooks + toda a cadeia de serviços que eles importa
 - `useRBAC.ts:98` (21 importadores, lê `user_roles`→`roles`→`role_permissions` via react-query) **convive** com `usePermissions.ts:7` (3 importadores, lê via `permissionsService`, com `userPermissions` carregado em `useEffect`+`setState` **fora** do react-query — `usePermissions.ts:28-32`). São duas fontes de verdade para "o usuário pode X". Os wrappers de conveniência `useHasPermission:277` e `useCanAccess:282` do `useRBAC` estão mortos.
 - Colisões de nome medidas com `grep -rhno "export function (use\w*)" src/hooks/* | sort | uniq -d`:
   - `useLeaderboard` → `useLeaderboard.ts:60` (morto) vs `useProfiles.ts:54` (vivo).
-  - `useCompetencies` → `useCompetencies.ts:9` (usado por `CompetencyRadar.tsx:32`) vs `useDevelopmentPlans.ts:123` (usado por `PlanDetailView.tsx:22`) — **implementações diferentes, ambas vivas**.
+  - `useCatalogoDeCompetencias` ? `useDevelopmentPlans.ts:124` (usado por `PlanDetailView.tsx:22,136`) vs `useCompetencies` ? `useCompetencies.ts:9` (usado por `CompetencyRadar.tsx:32`) ? **implementa??es diferentes, ambas vivas** ? nomes separados na E183.
   - `useENPS` → `useClimateSurveys.ts:36` (morto) vs o módulo `useENPS.ts` (vivo). Esta colisão mascarava o óbito do arquivo inteiro numa busca por substring.
   - `useQuestStats` → `useQuests.ts:71` (vivo em `manager/QuestStatsModal.tsx:25`) vs cópia local em `src/pages/PersonalStats.tsx:59` — a cópia local do painel pessoal continua recalculando a mesma contagem.
 
@@ -1729,26 +1779,15 @@ Evidência:
 
 ---
 
-## Módulos órfãos
+## Modulos orfaos - resolvido (E184)
 
-**8 módulos de `src/lib` (1.161 linhas, 5,3% da camada) sem nenhum consumidor de runtime.**
-
-| Módulo | LOC | Situação | Prova |
-|---|---|---|---|
-| `warAutoHooks.ts` | 261 | só teste | `src/test/warAutoHooks.simulation.test.ts` |
-| `bossAutoHooks.ts` | 219 | só teste | `src/test/bossAutoHooks.simulation.test.ts` |
-| `cardPackTriggers.ts` | 152 | só teste + módulo morto | `src/test/cardPackTriggers.simulation.test.ts`; `src/lib/cardPackNotifications.ts:20` (também morto) |
-| `campaignTeamSplitRevert.ts` | 136 | só teste | `src/test/campaignTeamSplitRevert.simulation.test.ts` |
-| `bossAlerts.ts` | 123 | só teste | `src/test/bossAlerts.simulation.test.ts` |
-| `auctionEngine.ts` | 103 | só teste | `src/test/auction.simulation.test.ts` |
-| `cardPackNotifications.ts` | 84 | só teste | `src/test/cardPackNotifications.simulation.test.ts` |
-| `pushOutbox.ts` | 83 | só teste | `src/test/pushOutbox.simulation.test.ts` (atenção: `src/components/security/PushOutboxHealthPanel.tsx:13` importa `pushOutboxHealth`, módulo diferente) |
-
-**Falsos-negativos checados e descartados:** import dinâmico (`import("@/lib/...")`) — só `luckyWheelBudgetWhatIf.ts:176,:210` usa e é para o client Supabase, não para módulos de lib; re-export via `index.ts` — **não existe `src/lib/index.ts`** (`ls src/lib` confirma 106 arquivos, nenhum barrel); referência por string dinâmica — nenhuma ocorrência.
-
-**Módulos sem teste dedicado** (risco diferente: rodam em produção sem rede de segurança): `authValidations`, `csvExport`, `edgeAvailability`, `errorMessages`, `trailAuthoring`, `utils`, `validations`, `bossExecutiveSummary` (259 linhas), `bossReportPdf` (117 linhas).
-
----
+Os 8 modulos que so o teste importava (auctionEngine, bossAlerts, bossAutoHooks,
+campaignTeamSplitRevert, cardPackNotifications, cardPackTriggers, pushOutbox e
+warAutoHooks, 1.161 linhas) e os 8 `*.simulation.test.ts` que os exercitavam foram
+apagados na E184: o teste comparava o espelho TypeScript com ele mesmo, e a regra
+viva so existe no banco (`settle_auction`, `revert_campaign_team_split`,
+`claim_push_outbox`, `trg_boss_damage_*`, `trg_card_pack_*`). `pushOutboxHealth.ts`
+continua, porque `PushOutboxHealthPanel` usa.
 
 ## Achados graves
 

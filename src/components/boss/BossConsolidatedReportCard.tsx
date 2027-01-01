@@ -1,8 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
-import { Download, FileText } from "lucide-react";
-import { toast } from "sonner";
+import { FileText } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Select,
@@ -13,17 +11,14 @@ import {
 } from "@/components/ui/select";
 import { useDepartments } from "@/hooks/useDepartments";
 import { formatDuration, type BossHistoryInput } from "@/lib/bossHistory";
-import { downloadCSV } from "@/lib/csvExport";
 import {
   GOAL_STATUS_LABEL,
   buildBossReport,
-  buildBossReportCsv,
-  bossReportFileName,
   pct,
   resolveDepartmentName,
 } from "@/lib/bossReport";
+import { BOSS_REPORT_TABLE_HEADERS, buildBossReportTables } from "@/lib/bossReportTabela";
 import { cn } from "@/lib/utils";
-import { Spinner } from "@/components/ui/spinner";
 
 const WINDOWS = [
   { value: "30", label: "Últimos 30 dias" },
@@ -52,7 +47,6 @@ export function BossConsolidatedReportCard({
   const [department, setDepartment] = useState<string>(ALL);
   const [window, setWindow] = useState<string>("90");
   const [target, setTarget] = useState<string>("60");
-  const [exportingPdf, setExportingPdf] = useState(false);
   const { data: departments } = useDepartments();
 
   const nameById = useMemo(() => {
@@ -75,30 +69,8 @@ export function BossConsolidatedReportCard({
     [battles, department, window, target, nameById],
   );
 
-  const handleCsv = useCallback(() => {
-    try {
-      const csv = buildBossReportCsv(report, nameById);
-      downloadCSV(bossReportFileName(report.meta, "csv"), csv.replace(/^\uFEFF/, ""));
-      toast.success("Relatório CSV exportado");
-    } catch {
-      toast.error("Não foi possível exportar o CSV");
-    }
-  }, [report, nameById]);
-
-  const handlePdf = useCallback(async () => {
-    setExportingPdf(true);
-    try {
-      const { exportBossReportPdf } = await import("@/lib/bossReportPdf");
-      await exportBossReportPdf(report, nameById);
-      toast.success("Relatório PDF exportado");
-    } catch {
-      toast.error("Não foi possível gerar o PDF");
-    } finally {
-      setExportingPdf(false);
-    }
-  }, [report, nameById]);
-
   const { meta, history, goals, comparison } = report;
+  const tables = useMemo(() => buildBossReportTables(report, nameById), [report, nameById]);
 
   return (
     <Card className={cn("mt-4 border-border/60 bg-card/70 backdrop-blur", className)}>
@@ -145,18 +117,6 @@ export function BossConsolidatedReportCard({
               ))}
             </SelectContent>
           </Select>
-          <Button size="sm" variant="outline" onClick={handleCsv} disabled={history.concluded === 0}>
-            <Download className="mr-2 h-4 w-4" />
-            CSV
-          </Button>
-          <Button size="sm" onClick={handlePdf} disabled={history.concluded === 0 || exportingPdf}>
-            {exportingPdf ? (
-              <Spinner className="h-4 w-4" />
-            ) : (
-              <FileText className="mr-2 h-4 w-4" />
-            )}
-            PDF
-          </Button>
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -201,10 +161,81 @@ export function BossConsolidatedReportCard({
                 recorte por janela.
               </p>
             )}
+
+            <ReportTable
+              title="2. Tendência mensal"
+              headers={BOSS_REPORT_TABLE_HEADERS.trend}
+              rows={tables.trend}
+              empty="Nenhum mês no recorte."
+            />
+            <ReportTable
+              title="3. Comparativo entre departamentos"
+              headers={BOSS_REPORT_TABLE_HEADERS.comparison}
+              rows={tables.comparison}
+              empty="Nenhum departamento no recorte."
+            />
+            <ReportTable
+              title="4. Metas de aproveitamento"
+              headers={BOSS_REPORT_TABLE_HEADERS.goals}
+              rows={tables.goals}
+              empty="Nenhum departamento avaliado."
+            />
+            <ReportTable
+              title="5. Batalhas concluídas"
+              headers={BOSS_REPORT_TABLE_HEADERS.battles}
+              rows={tables.battles}
+              empty="Nenhuma batalha concluída no recorte."
+            />
           </>
         )}
       </CardContent>
     </Card>
+  );
+}
+
+function ReportTable({
+  title,
+  headers,
+  rows,
+  empty,
+}: {
+  title: string;
+  headers: readonly string[];
+  rows: string[][];
+  empty: string;
+}) {
+  return (
+    <div className="space-y-2">
+      <p className="text-sm font-medium">{title}</p>
+      {rows.length === 0 ? (
+        <p className="text-xs text-muted-foreground">{empty}</p>
+      ) : (
+        <div className="overflow-x-auto rounded-lg border border-border/60">
+          <table className="w-full text-xs">
+            <thead className="bg-muted/40 text-muted-foreground">
+              <tr>
+                {headers.map((h) => (
+                  <th key={h} scope="col" className="whitespace-nowrap px-2 py-1 text-left font-medium">
+                    {h.replace(/_/g, " ")}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, i) => (
+                <tr key={i} className="border-t border-border/40">
+                  {row.map((cell, j) => (
+                    <td key={j} className="whitespace-nowrap px-2 py-1 tabular-nums">
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
   );
 }
 

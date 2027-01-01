@@ -9,6 +9,8 @@ import { BoardStuckPlayersPanel } from "@/components/board/BoardStuckPlayersPane
 import { LuckyWheelPayoutPanel } from "@/components/luckywheel/LuckyWheelPayoutPanel";
 import { SecurityAlertsPanel } from "@/components/security/SecurityAlertsPanel";
 import WebhooksAdmin from "@/pages/WebhooksAdmin";
+import IncidentMetrics from "@/pages/IncidentMetrics";
+import MemoryGamePage from "@/pages/MemoryGamePage";
 
 /** O vazio só afirma o que é verdade: falha de consulta não é "tudo limpo". */
 type Resposta = { data: unknown; error: Error | null };
@@ -20,6 +22,9 @@ const h = vi.hoisted(() => ({
   entregas: [] as object[],
   travados: { data: [] as object[] | undefined, isError: false },
   giros: { isError: false },
+  incidentes: [] as Array<Record<string, unknown>>,
+  baralhos: [] as Array<{ id: string; title: string }>,
+  ehAdmin: false,
 }));
 
 vi.mock("@/integrations/supabase/client", () => {
@@ -34,7 +39,12 @@ vi.mock("@/integrations/supabase/client", () => {
     supabase: {
       from: (tabela: string) => consulta(() => (tabela === "security_alerts" ? h.alertas : h.rotacoes)),
       rpc: async (nome: string) => ({
-        data: nome === "get_webhook_delivery_stats_24h" ? h.entregas : [],
+        data:
+          nome === "get_webhook_delivery_stats_24h"
+            ? h.entregas
+            : nome === "get_incident_metrics"
+              ? h.incidentes
+              : [],
         error: null,
       }),
       channel: () => ({ on: () => ({ subscribe: () => ({}) }) }),
@@ -70,6 +80,35 @@ vi.mock("@/hooks/useLuckyWheel", () => ({
     refetch: vi.fn(),
   }),
 }));
+vi.mock("@/hooks/useMemoryGame", () => ({
+  useMemoryDecks: () => ({ data: h.baralhos, isLoading: false, isError: false, refetch: vi.fn() }),
+  useMemoryPairs: () => ({ data: [], isLoading: false, isError: false, refetch: vi.fn() }),
+  useMemoryHistory: () => ({ data: [], isLoading: false, isError: false, refetch: vi.fn() }),
+  useMemoryLeaderboard: () => ({ data: [], isLoading: false, isError: false }),
+  useStartMemorySession: () => ({ mutateAsync: vi.fn(), isPending: false }),
+  useFinishMemorySession: () => ({ mutateAsync: vi.fn(), isPending: false }),
+}));
+vi.mock("@/hooks/useRBAC", () => ({
+  useRBAC: () => ({
+    hasRole: (papel: string) => papel === "admin" && h.ehAdmin,
+    hasAnyRole: () => h.ehAdmin,
+    hasAllRoles: () => false,
+    roles: h.ehAdmin ? ["admin"] : ["user"],
+  }),
+}));
+vi.mock("@/hooks/useHaptics", () => ({
+  useHaptics: () => ({ trigger: vi.fn(), questCompleted: vi.fn(), success: vi.fn(), error: vi.fn(), light: vi.fn(), medium: vi.fn(), heavy: vi.fn() }),
+  useHapticFeedback: () => ({ triggerHaptic: vi.fn(), isSupported: false, settings: { enabled: false, intensity: "medium", sound: false }, updateSettings: vi.fn() }),
+  triggerHaptic: vi.fn(),
+}));
+vi.mock("@/components/memory", () => ({
+  MemoryBoard: () => null,
+  MemoryLeaderboard: () => null,
+}));
+vi.mock("@/services/slaTargetsService", () => ({
+  slaTargetsService: { list: vi.fn().mockResolvedValue([]), create: vi.fn(), remove: vi.fn() },
+}));
+vi.mock("@/hooks/use-mobile", () => ({ useIsMobile: () => false }));
 vi.mock("@/components/navigation/PageContainer", () => ({
   PageContainer: ({ children }: { children: ReactNode }) => <>{children}</>,
 }));
@@ -100,6 +139,9 @@ describe("vazios verdadeiros e falhas de consulta", () => {
     h.entregas = [entrega];
     h.travados = { data: [], isError: false };
     h.giros.isError = false;
+    h.baralhos = [];
+    h.ehAdmin = false;
+    h.incidentes = [];
     Element.prototype.scrollIntoView = vi.fn(); // o Select do Radix chama; o jsdom não tem
   });
 
@@ -163,11 +205,11 @@ describe("vazios verdadeiros e falhas de consulta", () => {
 
   it("roleta: no maior período não manda ampliar", async () => {
     renderTela(<LuckyWheelPayoutPanel />);
-    expect(screen.getByText("Escolha um período maior para ver os giros.")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("combobox", { name: "Período de análise" }));
-    await userEvent.click(screen.getByRole("option", { name: "Últimos 90 dias" }));
-    expect(screen.getByText(/maior período disponível/)).toBeInTheDocument();
-    expect(screen.queryByText(/Escolha um período maior/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Escolha um per.odo maior para ver os giros/i)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("combobox", { name: /Per.odo de an.lise/i }));
+    await userEvent.click(screen.getByRole("option", { name: /ltimos 90 dias/i }));
+    expect(await screen.findByText(/maior per.odo dispon.vel/)).toBeInTheDocument();
+    expect(screen.queryByText(/Escolha um per.odo maior/)).not.toBeInTheDocument();
   });
 
   it("roleta: falha na leitura dos giros não aparece como saudável", () => {
@@ -178,7 +220,30 @@ describe("vazios verdadeiros e falhas de consulta", () => {
     expect(screen.queryByText("Nenhum giro registrado no período")).not.toBeInTheDocument();
   });
 
+  it("mem?ria: admin sem baralho ativo ? apontado para 'Gerenciar baralhos'", async () => {
+    h.ehAdmin = true;
+    renderTela(<MemoryGamePage />);
+    expect(await screen.findByText("Nenhum baralho ativo")).toBeInTheDocument();
+    const irParaAdmin = screen.getAllByRole("link", { name: /Gerenciar baralhos/i });
+    expect(irParaAdmin.length).toBeGreaterThan(0);
+    expect(irParaAdmin[0]).toHaveAttribute("href", "/memoria/admin");
+    expect(screen.queryByText(/Pe?a a um administrador/i)).not.toBeInTheDocument();
+  });
+
+  it("mem?ria: quem n?o ? admin n?o ? mandado para a tela de baralhos", async () => {
+    renderTela(<MemoryGamePage />);
+    expect(await screen.findByText("Nenhum baralho ativo")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Gerenciar baralhos/i })).not.toBeInTheDocument();
+  });
+
+  it("incidentes: no maior per?odo o vazio n?o manda ampliar", async () => {
+    renderTela(<IncidentMetrics />);
+    expect(await screen.findByText(/Sem incidentes no per.odo/i)).toBeInTheDocument();
+    expect(screen.getByText(/Escolha um per.odo maior/i)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("combobox", { name: /Per.odo de an.lise/i }));
+    await userEvent.click(screen.getByRole("option", { name: /ltimos 90 dias/i }));
+    expect(await screen.findByText(/maior per.odo dispon.vel/)).toBeInTheDocument();
+    expect(screen.queryByText(/Escolha um per.odo maior/i)).not.toBeInTheDocument();
+  });
   // PENDENTES: as telas estão em PRs abertas e não podem mudar neste lote.
-  it.todo("memória: admin sem baralho ativo é apontado para 'Gerenciar baralhos'");
-  it.todo("incidentes: no maior período o vazio não manda ampliar");
 });

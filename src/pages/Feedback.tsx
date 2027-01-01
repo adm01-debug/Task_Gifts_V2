@@ -73,7 +73,7 @@ export default function Feedback() {
 
    if (isLoading) {
      return (
-       <PageShell title="Feedback 360°">
+       <PageShell margemPropria title="Feedback 360°">
          <div className="container mx-auto px-4 py-8 space-y-4">
            {[0, 1, 2].map((i) => (
              <Skeleton key={i} className="h-28 w-full" />
@@ -85,7 +85,7 @@ export default function Feedback() {
 
    if (isError) {
      return (
-       <PageShell title="Feedback 360°">
+       <PageShell margemPropria title="Feedback 360°">
          <div className="container mx-auto px-4 py-8">
            <ErrorState
              title="Não foi possível carregar o Feedback 360°"
@@ -98,7 +98,7 @@ export default function Feedback() {
    }
 
   return (
-    <PageShell title="Feedback 360°" icon={<MessageCircle className="h-6 w-6" />}>
+    <PageShell margemPropria title="Feedback 360°" icon={<MessageCircle className="h-6 w-6" />}>
       <div className="bg-background">
         <SEOHead {...seoData} />
         <div className="mb-2 flex shrink-0 items-center gap-2 px-4 pt-4 md:px-6">

@@ -618,6 +618,81 @@ export type Database = {
           },
         ]
       }
+      atraso_pendente_do_gestor: {
+        Row: {
+          atraso_horas_uteis: number
+          circunstancia: number
+          classificar_ate: string | null
+          criado_em: string
+          dano: number
+          decidido_em: string | null
+          decidido_por: string | null
+          dias_uteis_atraso: number
+          fator_tempo: number
+          grau_decidido: string
+          id: string
+          motivo: string | null
+          natureza: number
+          origem_atraso: string
+          peso: number
+          peso_tarefa_id: string | null
+          sistema: string
+          tarefa_dono_id: string | null
+          tipo: string
+          titulo: string | null
+          user_id: string
+          valor_pontos: number
+        }
+        Insert: {
+          atraso_horas_uteis: number
+          circunstancia: number
+          classificar_ate?: string | null
+          criado_em?: string
+          dano: number
+          decidido_em?: string | null
+          decidido_por?: string | null
+          dias_uteis_atraso: number
+          fator_tempo: number
+          grau_decidido?: string
+          id?: string
+          motivo?: string | null
+          natureza: number
+          origem_atraso?: string
+          peso: number
+          peso_tarefa_id?: string | null
+          sistema?: string
+          tarefa_dono_id?: string | null
+          tipo?: string
+          titulo?: string | null
+          user_id?: string
+          valor_pontos: number
+        }
+        Update: {
+          atraso_horas_uteis: number
+          circunstancia: number
+          classificar_ate?: string | null
+          criado_em?: string
+          dano: number
+          decidido_em?: string | null
+          decidido_por?: string | null
+          dias_uteis_atraso: number
+          fator_tempo: number
+          grau_decidido?: string
+          id?: string
+          motivo?: string | null
+          natureza: number
+          origem_atraso?: string
+          peso: number
+          peso_tarefa_id?: string | null
+          sistema?: string
+          tarefa_dono_id?: string | null
+          tipo?: string
+          titulo?: string | null
+          user_id?: string
+          valor_pontos: number
+        }
+        Relationships: []
+      }
       attendance_records: {
         Row: {
           check_in: string
@@ -3917,6 +3992,57 @@ export type Database = {
           },
         ]
       }
+      extrato_pontos: {
+        Row: {
+          atraso_id: string | null
+          conta_aberta: Json | null
+          criado_em: string
+          estorna_id: string | null
+          explicacao: string
+          id: string
+          pontos: number
+          pontos_brutos: number | null
+          pontos_cortados_pelo_teto: number
+          referencia: string | null
+          sistema: string | null
+          tipo: string
+          user_id: string
+          vale_de_verdade: boolean
+        }
+        Insert: {
+          atraso_id?: string | null
+          conta_aberta?: Json | null
+          criado_em?: string
+          estorna_id?: string | null
+          explicacao?: string
+          id?: string
+          pontos: number
+          pontos_brutos?: number | null
+          pontos_cortados_pelo_teto: number
+          referencia?: string | null
+          sistema?: string | null
+          tipo?: string
+          user_id?: string
+          vale_de_verdade?: boolean
+        }
+        Update: {
+          atraso_id?: string | null
+          conta_aberta?: Json | null
+          criado_em?: string
+          estorna_id?: string | null
+          explicacao?: string
+          id?: string
+          pontos: number
+          pontos_brutos?: number | null
+          pontos_cortados_pelo_teto: number
+          referencia?: string | null
+          sistema?: string | null
+          tipo?: string
+          user_id?: string
+          vale_de_verdade?: boolean
+        }
+        Relationships: []
+      }
       lucky_drop_claims: {
         Row: {
           amount: number
@@ -5156,6 +5282,45 @@ export type Database = {
           },
         ]
       }
+      indicadores_360_chaves: {
+        Row: {
+          ativo: boolean
+          chave_hash: string
+          criado_em: string
+          criado_por: string | null
+          empresa_id: string | null
+          expira_em: string | null
+          id: string
+          nome: string
+          revogada_em: string | null
+          ultimo_acesso_em: string | null
+        }
+        Insert: {
+          ativo?: boolean
+          chave_hash: string
+          criado_em?: string
+          criado_por?: string | null
+          empresa_id?: string | null
+          expira_em?: string | null
+          id?: string
+          nome: string
+          revogada_em?: string | null
+          ultimo_acesso_em?: string | null
+        }
+        Update: {
+          ativo?: boolean
+          chave_hash?: string
+          criado_em?: string
+          criado_por?: string | null
+          empresa_id?: string | null
+          expira_em?: string | null
+          id?: string
+          nome?: string
+          revogada_em?: string | null
+          ultimo_acesso_em?: string | null
+        }
+        Relationships: []
+      }
       ip_access_logs: {
         Row: {
           created_at: string | null
@@ -5586,6 +5751,45 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      liberacoes_de_banco: {
+        Row: {
+          ambiente: string
+          autor: string
+          autor_id: string | null
+          commit_sha: string
+          criado_em: string
+          evidencia: string
+          id: string
+          migrations_aplicadas: string[]
+          motivo: string
+          pr_numero: number
+        }
+        Insert: {
+          ambiente?: string
+          autor: string
+          autor_id?: string | null
+          commit_sha: string
+          criado_em?: string
+          evidencia: string
+          id?: string
+          migrations_aplicadas?: string[]
+          motivo: string
+          pr_numero: number
+        }
+        Update: {
+          ambiente?: string
+          autor?: string
+          autor_id?: string | null
+          commit_sha?: string
+          criado_em?: string
+          evidencia?: string
+          id?: string
+          migrations_aplicadas?: string[]
+          motivo?: string
+          pr_numero?: number
+        }
+        Relationships: []
       }
       lightning_quiz_answers: {
         Row: {
@@ -7325,6 +7529,66 @@ export type Database = {
           key?: string
           module?: string
           name?: string
+        }
+        Relationships: []
+      }
+      pesos_tarefa: {
+        Row: {
+          aceita_bonus_antecipacao: boolean
+          ajuste_resposta_rapida: boolean
+          atualizado_em: string
+          atualizado_por: string | null
+          conta_na_mae: boolean
+          id: string
+          nota_cascata: number
+          nota_cliente: number
+          nota_data: number
+          nota_dinheiro: number
+          nota_irreversivel: number
+          pontua_por: string
+          prazo_minutos: number | null
+          rotulo: string
+          sistema: string
+          tipo: string
+          vigente_de: string
+        }
+        Insert: {
+          aceita_bonus_antecipacao?: boolean
+          ajuste_resposta_rapida?: boolean
+          atualizado_em?: string
+          atualizado_por?: string | null
+          conta_na_mae?: boolean
+          id?: string
+          nota_cascata: number
+          nota_cliente: number
+          nota_data: number
+          nota_dinheiro: number
+          nota_irreversivel: number
+          pontua_por?: string
+          prazo_minutos?: number | null
+          rotulo?: string
+          sistema?: string
+          tipo?: string
+          vigente_de?: string
+        }
+        Update: {
+          aceita_bonus_antecipacao?: boolean
+          ajuste_resposta_rapida?: boolean
+          atualizado_em?: string
+          atualizado_por?: string | null
+          conta_na_mae?: boolean
+          id?: string
+          nota_cascata: number
+          nota_cliente: number
+          nota_data: number
+          nota_dinheiro: number
+          nota_irreversivel: number
+          pontua_por?: string
+          prazo_minutos?: number | null
+          rotulo?: string
+          sistema?: string
+          tipo?: string
+          vigente_de?: string
         }
         Relationships: []
       }
@@ -11556,6 +11820,99 @@ export type Database = {
       }
     }
     Functions: {
+      abrir_atraso_do_gestor: {
+        Args: {
+          p_sistema: string
+          p_tipo: string
+          p_tarefa_dono_id: string
+          p_user_id: string
+          p_titulo: string
+          p_horas_uteis: number
+          p_dano?: number
+          p_origem?: string
+        }
+        Returns: Json
+      }
+      atrasos_a_classificar: {
+        Args: { p_limite?: number }
+        Returns: {
+          id: string
+          sistema: string
+          tipo: string
+          titulo: string
+          user_id: string
+          peso: number
+          valor_pontos: number
+          atraso_horas_uteis: number
+          fator_tempo: number
+          dano: number
+          grau_decidido: string
+          classificar_ate: string
+          perda_simulada: number
+        }[]
+      }
+      bonus_da_entrega: {
+        Args: {
+          p_peso: number
+          p_usou_ate_metade_do_prazo?: boolean
+          p_aceita_antecipacao?: boolean
+          p_sequencia?: number
+          p_tarefa_critica_salva?: boolean
+          p_cobriu_colega?: boolean
+        }
+        Returns: Json
+      }
+      cadastrar_peso_tarefa: {
+        Args: {
+          p_sistema: string
+          p_tipo: string
+          p_rotulo: string
+          p_nota_data?: number
+          p_nota_dinheiro?: number
+          p_nota_cliente?: number
+          p_nota_cascata?: number
+          p_nota_irreversivel?: number
+          p_conta_na_mae?: boolean
+          p_ajuste_resposta_rapida?: boolean
+          p_aceita_bonus_antecipacao?: boolean
+          p_pontua_por?: string
+          p_prazo_minutos?: number | null
+        }
+        Returns: Json
+      }
+      classificar_atraso_da_tarefa: {
+        Args: { p_atraso_id: string; p_grau: string; p_motivo?: string | null }
+        Returns: Json
+      }
+      listar_pesos_tarefa: {
+        Args: { p_sistema?: string | null }
+        Returns: {
+          id: string
+          sistema: string
+          tipo: string
+          rotulo: string
+          nota_data: number
+          nota_dinheiro: number
+          nota_cliente: number
+          nota_cascata: number
+          nota_irreversivel: number
+          conta_na_mae: boolean
+          ajuste_resposta_rapida: boolean
+          pontua_por: string
+          prazo_minutos: number | null
+          peso: number
+          valor_pontos: number
+          vigente_de: string
+          codigo: string | null
+          cargo: string | null
+          dano_tipico: number
+          causa_externa: string
+        }[]
+      }
+      estornar_ganho_da_tarefa: {
+        Args: { p_user_id: string; p_tipo: string; p_motivo: string }
+        Returns: Json
+      }
       listar_registros_excluidos: {
         Args: { p_antes_de?: number; p_limite?: number; p_tabela?: string }
         Returns: {
@@ -11569,6 +11926,15 @@ export type Database = {
           rotulo: string
           tabela: string
         }[]
+      }
+      registrar_liberacao_de_banco: {
+        Args: {
+          p_pr_numero: number
+          p_commit_sha: string
+          p_motivo: string
+          p_evidencia: string
+        }
+        Returns: string
       }
       restaurar_registro_excluido: { Args: { p_id: number }; Returns: number }
       accept_campaign_goal: {
@@ -11633,6 +11999,18 @@ export type Database = {
           title: string
           xp_reward: number
         }[]
+      }
+      simular_atraso_da_tarefa: {
+        Args: {
+          p_sistema: string
+          p_tipo: string
+          p_horas_uteis: number
+          p_dano?: number
+          p_grau?: string
+          p_circunstancia?: number
+          p_ganho_no_mes?: number
+        }
+        Returns: Json
       }
       unlock_achievement_secure: {
         Args: { p_key: string }
@@ -12869,6 +13247,31 @@ export type Database = {
         Returns: undefined
       }
       increment_push_failures: { Args: { _ids: string[] }; Returns: undefined }
+      indicadores_360_cadastrar_chave: {
+        Args: {
+          p_chave: string
+          p_empresa_id?: string
+          p_expira_em?: string
+          p_nome: string
+        }
+        Returns: Json
+      }
+      indicadores_360_gifts: { Args: { p_chave: string }; Returns: Json }
+      indicadores_360_listar_chaves: {
+        Args: never
+        Returns: {
+          ativo: boolean
+          criado_em: string
+          empresa_id: string
+          expira_em: string
+          id: string
+          nome: string
+          revogada_em: string
+          ultimo_acesso_em: string
+        }[]
+      }
+      indicadores_360_definir_chave_ativa: { Args: { p_id: string; p_ativo: boolean }; Returns: undefined }
+      indicadores_360_revogar_chave: { Args: { p_id: string }; Returns: undefined }
       ingest_war_event: {
         Args: {
           p_amount: number

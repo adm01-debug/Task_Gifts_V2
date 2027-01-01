@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Users, Building2, HelpCircle, ShoppingBag, BookOpen, Settings, Shield, LayoutDashboard, Award, ChevronRight, Search, Activity, BarChart3, Lock, KeyRound, Gavel, ListOrdered, CalendarDays, FileWarning, ClipboardList, ArchiveRestore } from "lucide-react";
+import { Users, Building2, HelpCircle, ShoppingBag, BookOpen, Settings, Shield, LayoutDashboard, Award, ChevronRight, Search, Activity, BarChart3, Lock, KeyRound, Gavel, ListOrdered, CalendarDays, FileWarning, ClipboardList, ArchiveRestore, Database } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -199,11 +199,13 @@ function AdminPanelContent() {
     { icon: Award, title: "Dashboard executivo", description: "Métricas e kPIs c-Level", href: "/executivo", color: "#ec4899" },
     { icon: Shield, title: "Logs de auditoria", description: "Histórico de ações do sistema", href: "/audit", color: "#64748b" },
     { icon: ArchiveRestore, title: "Registros excluídos", description: "O que foi apagado, por quem, e voltar atrás", href: "/admin/registros-excluidos", color: "#64748b" },
+    { icon: Database, title: "Liberações de banco", description: "Quem liberou cada mudança de estrutura em produção", href: "/admin/liberacoes-de-banco", color: "hsl(var(--muted-foreground) / 0.08)" },
     { icon: Activity, title: "Monitoramento de integrações", description: "Métricas de entrega, latência P95/P99 (24h)", href: "/admin/webhooks", color: "#0ea5e9" },
     { icon: BarChart3, title: "Telemetria", description: "Queries lentas e métricas de performance", href: "/admin/telemetria", color: "#14b8a6" },
     { icon: BarChart3, title: "Saúde da navegação", description: "Onde as pessoas se perdem entre as telas", href: "/admin/saude-navegacao", color: "#0ea5e9" },
     { icon: Lock, title: "Permissões & papéis", description: "Gerenciar cargos de acesso e permissões", href: "/admin/permissions", color: "#a855f7" },
     { icon: KeyRound, title: "Chaves de API", description: "Emitir, rotacionar e revogar credenciais externas", href: "/admin/api-keys", color: "#f59e0b" },
+    { icon: KeyRound, title: "Chaves da porta 360", description: "Quem lê os números do Gifts pelo Promo 360", href: "/admin/chaves-360", color: "hsl(var(--chart-5))" },
     { icon: Gavel, title: "Leilão de recompensas", description: "Lotes, lances e arremates do leilão", href: "/leilao/admin", color: "#f97316" },
     { icon: ListOrdered, title: "Sequência de procedimentos", description: "Gerar e revisar sequências de procedimentos", href: "/sequencia/admin", color: "#22c55e" },
     { icon: CalendarDays, title: "Pergunta do dia", description: "Banco de perguntas e apostas diárias", href: "/pergunta-do-dia/admin", color: "#eab308" },
@@ -217,6 +219,7 @@ function AdminPanelContent() {
 
    return (
      <PageShell
+       margemPropria
        title="Painel administrativo"
        subtitle="Gerenciamento centralizado da plataforma"
        icon={<Settings className="h-6 w-6" />}

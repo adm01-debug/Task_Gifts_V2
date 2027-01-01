@@ -45,8 +45,13 @@ export const ROTA_POR_TIPO: Record<string, string> = {
   campaign_milestone: "/campanhas",
   campaign_completed: "/campanhas",
   campaign_closed: "/campanhas",
+  campaign_team_award: "/campanhas",
+  campaign_team_award_reverted: "/campanhas",
+  // O job de clima emite `survey_reminder` sem url; `data.pesquisa` diz qual e' a pesquisa.
+  survey_reminder: "/clima",
   climate_survey_reminder: "/clima",
   engagement_survey_reminder: "/engajamento",
+  pdi_action_due: "/pdi",
   push_optin_aviso: "/profile",
   executive_report: "/admin/executive-report",
   security: "/security",
@@ -102,6 +107,8 @@ export function resolveNotificationUrl(
     const reportId = texto(data?.report_id);
     if (reportId) return `/admin/executive-report?report=${encodeURIComponent(reportId)}`;
   }
+
+  if (type === "survey_reminder" && data?.pesquisa === "engajamento") return "/engajamento";
 
   const destino = destinoConfiavel(data?.deep_link) ?? ROTA_POR_TIPO[type] ?? null;
   return destino ? comDestaque(destino, type, data) : null;

@@ -303,18 +303,6 @@ export function WeeklyChallengeCard() {
           </div>
         </CardContent>
         
-        {/* Footer Status Line */}
-        <div className="px-6 py-3 bg-muted/60 border-t border-border flex items-center justify-between relative z-10">
-          <div className="flex items-center gap-2">
-            <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shadow-glow-primary" />
-            <span className="text-caption font-medium text-muted-foreground">Duelos em andamento</span>
-          </div>
-          <div className="flex gap-1">
-            {[1, 2, 3, 4, 5].map(i => (
-              <div key={i} className={`w-3 h-1 rounded-full ${i <= 3 ? "bg-primary/40" : "bg-muted/60"}`} />
-            ))}
-          </div>
-        </div>
       </Card>
 
       {/* Victory Celebration Modal */}

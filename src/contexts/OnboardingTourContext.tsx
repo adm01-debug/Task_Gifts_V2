@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, useCallback, useEffect, useRef, ReactNode, useMemo } from "react";
+import React, { useContext, useState, useCallback, useEffect, useRef, ReactNode, useMemo } from "react";
 import { useLocation } from "react-router-dom";
+import { OnboardingTourContext } from "./onboardingTourBase";
 import { useAuth } from "@/hooks/useAuth";
 import { useTourConcluidoNoServidor } from "@/hooks/useTourNoServidor";
 import {
@@ -33,7 +34,7 @@ export interface Tour {
   triggerOnFirstVisit?: boolean;
 }
 
-interface OnboardingTourContextType {
+export interface OnboardingTourContextType {
   // Current tour state
   activeTour: Tour | null;
   currentStep: number;
@@ -63,8 +64,6 @@ interface OnboardingTourContextType {
   // Available tours
   availableTours: Tour[];
 }
-
-const OnboardingTourContext = createContext<OnboardingTourContextType | null>(null);
 
 const STORAGE_KEY = "onboarding-tours-completed";
 const STORAGE_ADIADO = "onboarding-tours-adiado";

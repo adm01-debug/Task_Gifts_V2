@@ -1,6 +1,6 @@
 /**
  * Centralized Zod validation schemas for the entire application
- * All forms should use these schemas for consistent validation
+ * Only the schemas here have a form using them; the rest were removed in E184
  */
 
 import { z } from "zod";
@@ -213,24 +213,6 @@ export const aiCoachMessageSchema = z
   .transform(sanitizeString);
 
 // ============================================
-// Shop Schemas
-// ============================================
-
-export const shopRewardSchema = z.object({
-  name: createStringSchema("Nome do item", 2, 100),
-  description: z.string().max(500, "Descrição muito longa").optional().nullable(),
-  price_coins: z
-    .number()
-    .min(1, "Preço mínimo é 1 moeda")
-    .max(1000000, "Preço máximo é 1.000.000 moedas"),
-  category: z.enum(["product", "benefit", "experience"]),
-  rarity: z.enum(["common", "rare", "epic", "legendary"]),
-  stock: z.number().min(0, "Estoque não pode ser negativo").nullable().optional(),
-  image_url: z.string().url("URL da imagem inválida").max(500).optional().nullable(),
-  is_active: z.boolean().default(true),
-});
-
-// ============================================
 // Department Schemas
 // ============================================
 
@@ -340,29 +322,10 @@ export function validateData<T extends z.ZodSchema>(
   return { success: false, errors };
 }
 
-/**
- * Get first validation error message
- */
-export function getFirstError<T extends z.ZodSchema>(
-  schema: T,
-  data: unknown
-): string | null {
-  const result = validateData(schema, data);
-  if (result.success) return null;
-  return (result as { success: false; errors: string[] }).errors[0] || "Erro de validação";
-}
-
 // ============================================
 // Type Exports
 // ============================================
 
 export type LoginFormData = z.infer<typeof loginFormSchema>;
 export type SignupFormData = z.infer<typeof signupFormSchema>;
-export type ProfileUpdateData = z.infer<typeof profileUpdateSchema>;
-export type QuestFormData = z.infer<typeof questFormSchema>;
-export type GiveKudosData = z.infer<typeof giveKudosSchema>;
-export type QuizQuestionData = z.infer<typeof quizQuestionWithOptionsSchema>;
-export type ShopRewardData = z.infer<typeof shopRewardSchema>;
 export type DepartmentData = z.infer<typeof departmentSchema>;
-export type LearningTrailData = z.infer<typeof learningTrailSchema>;
-export type TrailModuleData = z.infer<typeof trailModuleSchema>;

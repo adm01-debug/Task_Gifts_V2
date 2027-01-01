@@ -153,6 +153,7 @@ export default function AuditLogs() {
 
   return (
     <PageShell
+      margemPropria
       title="Logs de auditoria"
       subtitle="Histórico completo de ações do sistema"
       icon={<Settings className="h-6 w-6" />}

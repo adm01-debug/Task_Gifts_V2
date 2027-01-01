@@ -14,7 +14,11 @@ vi.mock("@/integrations/supabase/client", () => {
       Promise.resolve({ data: tabela === "pulse_responses" ? estado.responses : [], error: null }).then(resolve);
     return b;
   };
-  return { supabase: { from: (tabela: string) => builder(tabela) } };
+  const rpc = async () => ({
+    data: (estado.responses as { answers: unknown }[]).map((r) => r.answers),
+    error: null,
+  });
+  return { supabase: { from: (tabela: string) => builder(tabela), rpc } };
 });
 
 async function analyticsDe(perguntas: { id: string; question: string }[], respostas: number[][]) {

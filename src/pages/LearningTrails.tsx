@@ -83,7 +83,8 @@ export default function LearningTrails() {
   const handleEnroll = async (trailId: string) => { setEnrollingTrailId(trailId); try { await enrollMutation.mutateAsync(trailId); navigate(`/trails/${trailId}`); } finally { setEnrollingTrailId(null); } };
 
   return (
-    <PageShell 
+    <PageShell
+      margemPropria
       title="Trilhas de conhecimento" 
       subtitle="Sua jornada de aprendizado personalizada rumo à excelência."
       icon={<BookOpen className="h-6 w-6 text-primary" />}

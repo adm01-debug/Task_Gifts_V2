@@ -81,21 +81,3 @@ export interface Goal {
  * Goal Update - Historical record of progress changes
  * Used for tracking timeline and generating reports
  */
-export interface GoalUpdate {
-  /** Unique update ID */
-  id: string;
-  /** Goal being updated */
-  goal_id: string;
-  /** User who made the update */
-  user_id: string;
-  /** Key result being updated (if applicable) */
-  key_result_id?: string | null;
-  /** Value before the update */
-  previous_value?: number | null;
-  /** New value after the update */
-  new_value: number;
-  /** Optional note explaining the update */
-  note?: string | null;
-  /** ISO timestamp of the update */
-  created_at: string;
-}

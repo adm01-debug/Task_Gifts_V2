@@ -145,100 +145,120 @@ declara rotas — só monta `<App/>` e inicializa Sentry (`src/main.tsx:62-66`).
 
 ## Mapa de rotas
 
-Fonte única: `src/App.tsx:218-301`. Guard universal: `ProtectedRoute`
-(`src/components/rbac/ProtectedRoute.tsx:40-129`) — sem `user` → `Navigate` para `/auth`
-(`ProtectedRoute.tsx:64-67`); com `requiredRole` → checa via `useRBAC().canAccess`
-(`ProtectedRoute.tsx:103`) e renderiza tela "Acesso Negado" (`ProtectedRoute.tsx:105-126`).
-**84 rotas declaradas · 83 componentes distintos · todos existem em `src/pages/`.**
+> ### ~~Mapa da auditoria de 2026-12-08 (82 rotas)~~ ? riscado, mantido como historico
+>
+> O mapa antigo listava 84 rotas para 83 componentes, `App.tsx:218-301`, `ProtectedRoute`
+> universal e a contagem `publicas 6 / auth 40 / manager 9 / admin 29`. Fica substituido pelo mapa
+> recontado na E185 abaixo (97 rotas). O historico integral esta no git (`git show 16f8079bc:docs/estado/01-paginas-e-rotas.md`).
 
-| Rota | Componente | Guard | Existe? |
-|---|---|---|---|
-| `/` | Index | ProtectedRoute (auth) | ✅ `src/pages/Index.tsx` |
-| `/auth` | Auth | Pública (redirect p/ `/` se logado, `App.tsx:219`) | ✅ |
-| `/forgot-password` | ForgotPassword | Pública (redirect se logado, `App.tsx:220`) | ✅ |
-| `/reset-password` | ResetPassword | Pública (redirect se logado, `App.tsx:221`) | ✅ |
-| `/verificar` | CertificateVerify | **Pública sem guard** (`App.tsx:223`, intencional — comentário `App.tsx:222`) | ✅ |
-| `/verificar/:code` | CertificateVerify | **Pública sem guard** (`App.tsx:224`) | ✅ |
-| `/security` | RateLimitDashboard | ProtectedRoute+admin (`App.tsx:225`) | ✅ |
-| `/profile` | Profile | ProtectedRoute (auth) | ✅ |
-| `/manager` | ManagerDashboard | ProtectedRoute+manager | ✅ |
-| `/quest-builder` | QuestBuilder | ProtectedRoute+manager | ✅ |
-| `/reports` | EngagementReports | ProtectedRoute+manager | ✅ |
-| `/audit` | AuditLogs | ProtectedRoute+admin | ✅ |
-| `/analytics` | RealTimeAnalytics | ProtectedRoute+admin (`App.tsx:272`) | ✅ |
-| `/trails` | LearningTrails | ProtectedRoute (auth) | ✅ |
-| `/trails/:id` | TrailDetail | ProtectedRoute (auth) | ✅ |
-| `/ponto` | Attendance | ProtectedRoute (auth) | ✅ |
-| `/executivo` | ExecutiveDashboard | ProtectedRoute+admin | ✅ |
-| `/feed` | SocialFeed | ProtectedRoute (auth) | ✅ |
-| `/conquistas` | Achievements | ProtectedRoute (auth) | ✅ |
-| `/estatisticas` | PersonalStats | ProtectedRoute (auth) | ✅ |
-| `/loja` | Shop | ProtectedRoute (auth) | ✅ |
-| `/eventos/:eventId` | SeasonalEventDetail | ProtectedRoute (auth) | ✅ |
-| `/duelos` | Duels | ProtectedRoute (auth) | ✅ |
-| `/roleta` | LuckyWheelPage | ProtectedRoute (auth) | ✅ |
-| `/roleta/admin` | LuckyWheelAdmin | ProtectedRoute+admin | ✅ |
-| `/leilao` | AuctionsPage | ProtectedRoute (auth) | ✅ |
-| `/leilao/admin` | AuctionsAdmin | ProtectedRoute+admin | ✅ |
-| `/previsoes` | PredictionMarketsPage | ProtectedRoute (auth) | ✅ |
-| `/previsoes/admin` | PredictionAdminPage | ProtectedRoute+admin | ✅ |
-| `/raspadinha` | ScratchCardPage | ProtectedRoute (auth) | ✅ |
-| `/album` | CardAlbumPage | ProtectedRoute (auth) | ✅ |
-| `/relampago` | LightningQuizPage | ProtectedRoute (auth) | ✅ |
-| `/bingo` | BingoPage | ProtectedRoute (auth) | ✅ |
-| `/memoria` | MemoryGamePage | ProtectedRoute (auth) | ✅ |
-| `/sequencia` | SequenceGamePage | ProtectedRoute (auth) | ✅ |
-| `/tabuleiro` | BoardTrailPage | ProtectedRoute (auth) | ✅ |
-| `/pergunta-do-dia` | DailyWagerPage | ProtectedRoute (auth) | ✅ |
-| `/sequencia/admin` | SequenceProcedureAdminPage | ProtectedRoute+admin | ✅ |
-| `/memoria/admin` | MemoryDeckAdminPage | ProtectedRoute+admin | ✅ |
-| `/tabuleiro/admin` | BoardTrailAdminPage | ProtectedRoute+admin | ✅ |
-| `/pergunta-do-dia/admin` | WagerQuestionAdminPage | ProtectedRoute+admin | ✅ |
-| `/torneios` | TournamentsPage | ProtectedRoute (auth) | ✅ |
-| `/guerra-departamentos` | DepartmentWarPage | ProtectedRoute (auth) | ✅ |
-| `/chefao` | BossBattlePage | ProtectedRoute (auth) | ✅ |
-| `/quiz` | DailyQuiz | ProtectedRoute (auth) | ✅ |
-| `/quiz/admin` | QuizAdmin | ProtectedRoute+manager | ✅ |
-| `/admin` | AdminPanel | ProtectedRoute+admin | ✅ |
-| `/bi` | BIDashboard | ProtectedRoute+manager | ✅ |
-| `/goals` | Goals | ProtectedRoute (auth) | ✅ |
-| `/minhas-missoes` | MinhasMissoes | ProtectedRoute (auth) | ✅ `src/pages/MinhasMissoes.tsx` |
-| `/engajamento` | ContinuousEngagement | ProtectedRoute (auth) | ✅ |
-| `/engajamento/diagnostico` | ClimateDiagnostics | ProtectedRoute+manager | ✅ |
-| `/engajamento/opinioes` | OpinionChannel | ProtectedRoute (auth) | ✅ |
-| `/planos-acao` | ActionPlans | ProtectedRoute+manager | ✅ |
-| `/engajamento/nr1` | Nr1Risks | ProtectedRoute+manager | ✅ |
-| `/checkins` | Checkins | ProtectedRoute+manager | ✅ |
-| `/leagues` | Leagues | ProtectedRoute (auth) | ✅ |
-| `/surveys` | Surveys | ProtectedRoute (auth) | ✅ |
-| `/feedback` | Feedback | ProtectedRoute (auth) | ✅ |
-| `/announcements` | Announcements | ProtectedRoute (auth) | ✅ |
-| `/security-dashboard` | SecurityDashboard | redireciona para `/security` (`App.tsx:327`), que é ProtectedRoute+admin (`:266`) | ✅ |
-| `/admin/permissions` | PermissionsAdmin | ProtectedRoute+admin | ✅ |
-| `/admin/api-keys` | ApiKeysAdmin | ProtectedRoute+admin | ✅ |
-| `/admin/telemetria` | AdminTelemetria | ProtectedRoute+admin | ✅ |
-| `/admin/webhooks` | WebhooksAdmin | ProtectedRoute+admin | ✅ |
-| `/admin/webhooks/executive` | WebhooksExecutive | ProtectedRoute+admin | ✅ |
-| `/admin/security-runbook` | SecurityRunbook | ProtectedRoute+admin | ✅ |
-| `/admin/security-digests` | SecurityDigests | ProtectedRoute+admin | ✅ |
-| `/admin/reliability` | ReliabilitySLO | ProtectedRoute+admin | ✅ |
-| `/admin/error-budget` | ErrorBudget | ProtectedRoute+admin | ✅ |
-| `/admin/burn-rate` | BurnRate | ProtectedRoute+admin | ✅ |
-| `/admin/runbook/:type` | Runbook | ProtectedRoute+admin | ✅ |
-| `/admin/incident-metrics` | IncidentMetrics | ProtectedRoute+admin | ✅ |
-| `/admin/postmortems` | Postmortems | ProtectedRoute+admin | ✅ |
-| `/admin/executive-report` | ExecutiveMonthlyReport | ProtectedRoute+admin | ✅ |
-| `/admin/webhooks/new` | WebhookSubscriptionNew | ProtectedRoute+admin (`App.tsx:293`) | ✅ |
-| `/admin/webhooks/:id` | WebhookSubscriptionDetail | ProtectedRoute+admin (`App.tsx:294`) | ✅ |
-| `/loja/admin` | ShopAdmin | ProtectedRoute+admin | ✅ |
-| `/campanhas` | SalesCampaigns | ProtectedRoute (auth) | ✅ |
-| `/campanhas/historico` | CampaignHistory | ProtectedRoute (auth) | ✅ |
-| `/campanhas/equipes` | CampaignTeamsDashboard | ProtectedRoute (auth) | ✅ |
-| `/campanhas/:id` | SalesCampaignDetail | ProtectedRoute (auth) | ✅ |
-| `/campanhas/:id/ranking-equipes` | CampaignTeamRanking | ProtectedRoute (auth) | ✅ |
-| `*` | NotFound | **Sem `ProtectedRoute` e sem `PageTransition`** (`App.tsx:301`) | ✅ |
+## Mapa de rotas (recontagem E185, 2026-12-31)
 
-### (a) Páginas SEM rota (órfãs)
+Fonte: `src/App.tsx` (primeira contagem pela E185). `rg -c "<Route path" src/App.tsx` = **97**; a tabela abaixo tem **97** linhas.
+
+| Rota | Tela | Guarda (`App.tsx`) |
+|---|---|---|
+| `/` | Index | ProtectedRoute (auth) |
+| `/auth` |  | redirect |
+| `/forgot-password` |  | redirect |
+| `/reset-password` |  | redirect |
+| `/verificar` | CertificateVerify | publica sem guard (intencional) |
+| `/verificar/:code` | CertificateVerify | publica sem guard (intencional) |
+| `/security` | SecurityDashboard | ProtectedRoute requiredRole=admin |
+| `/profile` | Profile | ProtectedRoute (auth) |
+| `/manager` | ManagerDashboard | ProtectedRoute requiredRole=manager |
+| `/quest-builder` | QuestBuilder | ProtectedRoute requiredRole=manager |
+| `/reports` | EngagementReports | ProtectedRoute requiredRole=manager |
+| `/audit` | AuditLogs | ProtectedRoute requiredRole=admin |
+| `/admin/registros-excluidos` | RegistrosExcluidos | ProtectedRoute requiredRole=admin |
+| `/analytics` | RealTimeAnalytics | ProtectedRoute requiredRole=admin |
+| `/trails` | LearningTrails | ProtectedRoute (auth) |
+| `/trails/:id` | TrailDetail | ProtectedRoute (auth) |
+| `/ponto` | Attendance | ProtectedRoute (auth) |
+| `/executivo` | ExecutiveDashboard | ProtectedRoute requiredRole=admin |
+| `/feed` | SocialFeed | ProtectedRoute (auth) |
+| `/conquistas` | Achievements | ProtectedRoute (auth) |
+| `/notificacoes` | Notifications | ProtectedRoute (auth) |
+| `/estatisticas` | PersonalStats | ProtectedRoute (auth) |
+| `/loja` | Shop | ProtectedRoute (auth) |
+| `/eventos/:eventId` | SeasonalEventDetail | ProtectedRoute (auth) |
+| `/duelos` | Duels | ProtectedRoute (auth) |
+| `/roleta` | LuckyWheelPage | ProtectedRoute (auth) |
+| `/roleta/admin` | LuckyWheelAdmin | ProtectedRoute requiredRole=admin |
+| `/missoes/admin` | MissoesDepartamentoAdmin | ProtectedRoute requiredRole=admin |
+| `/leilao` | AuctionsPage | ProtectedRoute (auth) |
+| `/leilao/admin` | AuctionsAdmin | ProtectedRoute requiredRole=admin |
+| `/previsoes` | PredictionMarketsPage | ProtectedRoute (auth) |
+| `/previsoes/admin` | PredictionAdminPage | ProtectedRoute requiredRole=admin |
+| `/raspadinha` | ScratchCardPage | ProtectedRoute (auth) |
+| `/album` | CardAlbumPage | ProtectedRoute (auth) |
+| `/relampago` | LightningQuizPage | ProtectedRoute (auth) |
+| `/bingo` | BingoPage | ProtectedRoute (auth) |
+| `/memoria` | MemoryGamePage | ProtectedRoute (auth) |
+| `/sequencia` | SequenceGamePage | ProtectedRoute (auth) |
+| `/tabuleiro` | BoardTrailPage | ProtectedRoute (auth) |
+| `/pergunta-do-dia` | DailyWagerPage | ProtectedRoute (auth) |
+| `/sequencia/admin` | SequenceProcedureAdminPage | ProtectedRoute requiredRole=admin |
+| `/memoria/admin` | MemoryDeckAdminPage | ProtectedRoute requiredRole=admin |
+| `/tabuleiro/admin` | BoardTrailAdminPage | ProtectedRoute requiredRole=admin |
+| `/pergunta-do-dia/admin` | WagerQuestionAdminPage | ProtectedRoute requiredRole=admin |
+| `/torneios` | TournamentsPage | ProtectedRoute (auth) |
+| `/guerra-departamentos` | DepartmentWarPage | ProtectedRoute (auth) |
+| `/chefao` | BossBattlePage | ProtectedRoute (auth) |
+| `/quiz` | DailyQuiz | ProtectedRoute (auth) |
+| `/quiz/admin` | QuizAdmin | ProtectedRoute requiredRole=manager |
+| `/admin` | AdminPanel | ProtectedRoute requiredRole=admin |
+| `/bi` | BIDashboard | ProtectedRoute requiredRole=manager |
+| `/goals` | Goals | ProtectedRoute (auth) |
+| `/minhas-missoes` | MinhasMissoes | ProtectedRoute (auth) |
+| `/minhas-tarefas` | MinhasTarefas | ProtectedRoute (auth) |
+| `/admin/pesos-de-tarefa` | PesosDeTarefa | ProtectedRoute requiredRole=manager |
+| `/engajamento` | ContinuousEngagement | ProtectedRoute (auth) |
+| `/engajamento/diagnostico` | ClimateDiagnostics | ProtectedRoute requiredRole=manager |
+| `/engajamento/opinioes` | OpinionChannel | ProtectedRoute (auth) |
+| `/planos-acao` | ActionPlans | ProtectedRoute requiredRole=manager |
+| `/engajamento/nr1` | Nr1Risks | ProtectedRoute requiredRole=manager |
+| `/checkins` | Checkins | ProtectedRoute requiredRole=manager |
+| `/pdi` | Pdi | ProtectedRoute (auth) |
+| `/competencias/admin` | CompetenciasAdmin | ProtectedRoute requiredRole=admin |
+| `/leagues` | Leagues | ProtectedRoute (auth) |
+| `/mentoria` | Mentoria | ProtectedRoute (auth) |
+| `/surveys` | Surveys | ProtectedRoute (auth) |
+| `/clima` | ClimateSurveys | ProtectedRoute (auth) |
+| `/clima/admin` | ClimateSurveyAdmin | ProtectedRoute requiredRole=manager |
+| `/feedback` | Feedback | ProtectedRoute (auth) |
+| `/announcements` | Announcements | ProtectedRoute (auth) |
+| `/security-dashboard` |  | redirect |
+| `/admin/permissions` | PermissionsAdmin | ProtectedRoute requiredRole=admin |
+| `/admin/api-keys` | ApiKeysAdmin | ProtectedRoute requiredRole=admin |
+| `/admin/chaves-360` | ChavesIndicadores360 | ProtectedRoute requiredRole=admin |
+| `/admin/telemetria` | AdminTelemetria | ProtectedRoute requiredRole=admin |
+| `/admin/webhooks` | WebhooksAdmin | ProtectedRoute requiredRole=admin |
+| `/admin/webhooks/executive` | WebhooksExecutive | ProtectedRoute requiredRole=admin |
+| `/admin/security-runbook` | SecurityRunbook | ProtectedRoute requiredRole=admin |
+| `/admin/security-digests` | SecurityDigests | ProtectedRoute requiredRole=admin |
+| `/admin/reliability` | ReliabilitySLO | ProtectedRoute requiredRole=admin |
+| `/admin/error-budget` | ErrorBudget | ProtectedRoute requiredRole=admin |
+| `/admin/burn-rate` | BurnRate | ProtectedRoute requiredRole=admin |
+| `/admin/runbook/:type` | Runbook | ProtectedRoute requiredRole=admin |
+| `/admin/incident-metrics` | IncidentMetrics | ProtectedRoute requiredRole=admin |
+| `/admin/postmortems` | Postmortems | ProtectedRoute requiredRole=admin |
+| `/admin/atributos-demograficos` | DemographicAttributesAdmin | ProtectedRoute requiredRole=manager |
+| `/admin/executive-report` | ExecutiveMonthlyReport | ProtectedRoute requiredRole=admin |
+| `/admin/webhooks/new` | WebhookSubscriptionNew | ProtectedRoute requiredRole=admin |
+| `/admin/webhooks/:id` | WebhookSubscriptionDetail | ProtectedRoute requiredRole=admin |
+| `/loja/admin` | ShopAdmin | ProtectedRoute requiredRole=admin |
+| `/campanhas` | SalesCampaigns | ProtectedRoute (auth) |
+| `/campanhas/historico` | CampaignHistory | ProtectedRoute (auth) |
+| `/campanhas/equipes` | CampaignTeamsDashboard | ProtectedRoute (auth) |
+| `/campanhas/:id` | SalesCampaignDetail | ProtectedRoute (auth) |
+| `/campanhas/:id/ranking-equipes` | CampaignTeamRanking | ProtectedRoute (auth) |
+| `/admin/saude-navegacao` | AdminSaudeNavegacao | publica sem guard (intencional) |
+| `*` | NotFound | publica (catch-all `NotFound`) |
+
+Contagem: 44 auth, 33 admin, 12 manager, 3 publicas (`/verificar`, `/verificar/:code`, `/admin/saude-navegacao`), 4 redirects (`/auth`, `/forgot-password`, `/reset-password`, `/security-dashboard`) e o catch-all `*`.
+
+### (a) Paginas SEM rota (orfaos)
+áginas SEM rota (órfãs)
 **Nenhuma.** `ls src/pages` = 82 arquivos; componentes distintos referenciados em `<Route element>` = 82;
 `comm -23 allpages routed` = vazio.
 
@@ -246,14 +266,14 @@ Fonte única: `src/App.tsx:218-301`. Guard universal: `ProtectedRoute`
 **Nenhuma.** `comm -13 allpages routed` = vazio. Todos os 82 `lazy(() => import("./pages/X"))`
 (`App.tsx:30-109`) e os 2 imports eager (`App.tsx:26-27`) resolvem para arquivos existentes.
 
-### (c) Protegidas vs públicas
-- **Públicas (6 rotas / 5 componentes):** `/auth`, `/forgot-password`, `/reset-password`
-  (as três com redirect para `/` se já logado, `App.tsx:219-221`), `/verificar`, `/verificar/:code`
-  (sem qualquer guard, por design — comentário `App.tsx:222`), e o catch-all `*` → NotFound.
-- **Só autenticação (`ProtectedRoute` sem role): 40 rotas.**
-- **`requiredRole="manager"`: 9 rotas** — `/manager`, `/quest-builder`, `/reports`, `/quiz/admin`,
-  `/bi`, `/engajamento/diagnostico`, `/planos-acao`, `/engajamento/nr1`, `/checkins`.
-- **`requiredRole="admin"`: 29 rotas.**
+### (c) Protegidas vs publicas (recontagem E185)
+> ~~Contagem de 2026-12-08: 6 publicas, 40 auth, 9 manager, 29 admin.~~ Recontagem do dia (97 rotas de `src/App.tsx`):
+- **Publicas sem guard (3 rotas):** `/verificar`, `/verificar/:code` (por design) e `/admin/saude-navegacao`.
+- **Redirects (4):** `/auth`, `/forgot-password`, `/reset-password` (para `/` se ja logado) e `/security-dashboard` (para `/security`).
+- **Catch-all `*`:** NotFound.
+- **So autenticacao (`ProtectedRoute` sem role): 44 rotas.**
+- **`requiredRole="manager"`: 12 rotas.**
+- **`requiredRole="admin"`: 33 rotas.**
 - Nenhuma rota usa `requiredPermission`, `requiredPermissions`, `minLevel` ou `requireAll`, embora
   `ProtectedRoute` suporte todos (`ProtectedRoute.tsx:41-47`) — capacidade RBAC granular construída
   e 100 % não utilizada no roteamento.
@@ -292,7 +312,7 @@ verificado como tendo acesso a dados; `edge` = `invokeEdgeSafe`.
 | Profile | `/profile` (auth) | ✅ IMPLEMENTADO_TOTAL | fetch real, update de nome com erro tratado (revalidado em 2026-12-11); a engrenagem leva a `/security` `:221`; `SoundSettingsCard` `:304`, `AccessibilitySettings` `:306` e `PasskeysPanel` fazem parte da tela | `profiles` (`PROFILE_SAFE_COLUMNS`), `user_devices`, `user_passkeys` | — |
 | QuestBuilder | `/quest-builder` (manager) | ✅ IMPLEMENTADO_TOTAL | insert quest `:55-60` + steps `:64-66`; validação `:49-51`; erro tratado `:73-76` | `custom_quests`, `quest_steps` | — |
 | QuizAdmin | `/quiz/admin` (manager) | ✅ IMPLEMENTADO_TOTAL | `QuizAdmin.tsx:26-29` CRUD completo + toggle; stats `:9-11` | hook→`useQuizQuestions` (8 refs); `get_quiz_category_stats` (existe) | — |
-| RateLimitDashboard | `/security` (admin) | ✅ IMPLEMENTADO_TOTAL | `:63` stats, `:72` cleanup; 5 painéis reais `:277-293` | `get_security_stats`, `cleanup_old_security_logs` (existem, com `_require_admin()`) | 8 imports mortos (`:4`, `:8`, `:9`) — sobra de refatoração |
+| ~~RateLimitDashboard~~ | **riscado (E185): componente removido; a tela `/security` hoje e `SecurityDashboard` (ver mapa de rotas acima)** | - | - | - | - |
 | RealTimeAnalytics | `/analytics` (admin, `App.tsx:272`) | ✅ IMPLEMENTADO | dados reais `:44-45`; realtime channel `:49-50`; rota com `requiredRole="admin"` | `audit_logs` (RLS: admin vê tudo, manager vê time, user só o próprio — verificado no banco) | Guard aplicado em 2026-12-11: só admin chega à página, então o rótulo "Monitoramento do sistema" corresponde ao dado retornado |
 | ReliabilitySLO | `/admin/reliability` (admin) | ✅ IMPLEMENTADO_TOTAL | `:49` `get_reliability_slo`, `:61` `get_reliability_timeline`; export CSV `:129` | ambas RPCs **existem no banco** | Casts `(supabase.rpc as any)` `:49`, `:61` — tipos não gerados |
 | ResetPassword | `/reset-password` (pública) | ✅ IMPLEMENTADO_TOTAL | sessão `:43`/`:72`, `setSession` `:91`, `updateUser` `:120`, `signOut` `:140`; zod+react-hook-form `:4-6` | `supabase.auth` | imports mortos `Input` `:9`, `FormField` `:11` |

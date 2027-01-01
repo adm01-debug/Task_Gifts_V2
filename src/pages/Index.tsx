@@ -89,6 +89,7 @@ function Index() {
 
    return (
       <PageShell
+        margemPropria
         title="Início"
         hideBackButton
         hideBreadcrumbs

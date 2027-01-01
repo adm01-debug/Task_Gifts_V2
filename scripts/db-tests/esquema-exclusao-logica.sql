@@ -19,4 +19,7 @@ CREATE TABLE public.quiz_options (id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
 CREATE TABLE public.opinions (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), title text, user_id uuid);
 CREATE TABLE public.external_api_keys (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text, key_hash text);
 CREATE TABLE public.webhook_idempotency (id int);
+CREATE TABLE public.query_telemetry (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid, created_at timestamptz);
+CREATE TABLE public.webauthn_challenges (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid,
+  challenge text, created_at timestamptz, expires_at timestamptz);
 GRANT ALL ON ALL TABLES IN SCHEMA public TO authenticated, service_role;

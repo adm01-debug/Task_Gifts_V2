@@ -69,6 +69,13 @@ jobs:
             echo "::error::SUPABASE_ACCESS_TOKEN ausente nos secrets. Use um PAT https://supabase.com/dashboard/account/tokens com acesso a eidsaqymojyuhprobfpn."
             exit 1
           fi
+          # Escrita em producao so a partir da main: rodar apply num ramo aplicaria
+          # migration que ainda nao foi revisada nem mergeada. check e consulta
+          # continuam liberados em qualquer ramo (so leem).
+          if [ "${MIGRATION_MODE}" = "apply" ] && [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "::error::modo apply so roda a partir da main (branch atual: ${GITHUB_REF}). Merge primeiro e dispare de novo."
+            exit 1
+          fi
           # modo consulta: le so o SELECT escolhido numa lista fechada; nada de SQL digitado livre.
           if [ "${MIGRATION_MODE}" = "consulta" ]; then
             if [ -z "${SELECAO_SQL:-}" ]; then

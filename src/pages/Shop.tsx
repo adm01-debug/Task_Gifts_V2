@@ -28,6 +28,7 @@ import { cn } from "@/lib/utils";
  import { useSEO } from "@/hooks/useSEO";
 import { RewardCard } from "@/components/shop/RewardCard";
 import { PurchaseHistory } from "@/components/shop/PurchaseHistory";
+import { TERMS } from "@/lib/copy";
 import { PowerUpsPanel } from "@/components/shop/PowerUpsPanel";
 import { ErrorState } from "@/components/ui/error-state";
 import { PageContainer } from "@/components/navigation/PageContainer";
@@ -135,7 +136,7 @@ export default function Shop() {
   }, [rewards, itemDaUrl, setSearchParams]);
   
   // Categoria na URL (?categoria=experience): abrir uma recompensa e voltar
-  // nao joga o colaborador de novo no in?cio da loja.
+  // nao joga o colaborador de novo no início da loja.
   const [activeCategory, setActiveCategory] = useUrlState<"all" | RewardCategory>("categoria", "all", CATEGORIAS_LOJA);
   // Aba na URL tambem: sem isto o Voltar de /loja cai sempre em "Loja", mesmo
   // para quem estava no "Histórico".
@@ -282,9 +283,10 @@ export default function Shop() {
   };
 
    return (
-     <PageShell 
+     <PageShell
+       margemPropria
        title={rotuloDoMenu("/loja")} 
-       subtitle="Troque suas moedas por produtos e benefícios exclusivos"
+       subtitle={`Troque suas ${TERMS.currencyPlural} por produtos e benefícios exclusivos`}
        icon={<Sparkles className="w-6 h-6 text-warning-strong" />}
      >
        <SEOHead title={seoConfig.title} description={seoConfig.description} keywords={seoConfig.keywords} />

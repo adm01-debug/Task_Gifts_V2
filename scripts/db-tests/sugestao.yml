@@ -1,0 +1,103 @@
+# Porta indicadores-360 (E338) pelo caminho do consumidor.
+# A porta (20261302110000) termina chamando aplicar_trilha_exclusao, que vem da
+# 20261301100000: por isso ela entra antes. A de trilha nas tabelas tecnicas
+# entra junto porque a prova cria quest, kudos e certificacao.
+- esquema: esquema-porta-360.sql
+  teste: porta-indicadores-360.sql
+  antes:
+    - 20261301100000_exclusao_logica_com_trilha.sql
+    - 20261303090000_trilha_nas_tabelas_tecnicas.sql
+  migrations:
+    - 20261302110000_porta_indicadores_360_gifts.sql
+    - 20261230140000_gestao_chaves_indicadores_360.sql
+
+# Pesos da E456 (carga, bonus, estorno e desfazer).
+# O esquema ja traz a 20261302120000 literais e, depois delas, a trilha de exclusao
+# (20261301100000) e a trilha nas tabelas tecnicas (20261303090000), que a guarda de
+# pesos e o estorno precisam. Nenhuma delas entra em 'antes' de novo.
+- esquema: esquema-e456-pesos.sql
+  teste: e456-pesos-inicial-bonus-estorno.sql
+  migrations:
+    - 20261304090000_peso_inicial_bonus_e_estorno.sql
+    - 20261304091100_pesos_corrigidos_bonus_e_estorno.sql
+
+# E338: porta indicadores-360 pelo caminho do consumidor (supabase/tests).
+- esquema: esquema-porta-360.sql
+  teste: ../supabase/tests/e338-porta-360-consumidor.sql
+  antes:
+    - 20261301100000_exclusao_logica_com_trilha.sql
+    - 20261303090000_trilha_nas_tabelas_tecnicas.sql
+  migrations:
+    - 20261302110000_porta_indicadores_360_gifts.sql
+    - 20261230140000_gestao_chaves_indicadores_360.sql
+
+# Pesquisa rapida anonima: a gestao nao le quem respondeu.
+- esquema: esquema-pesquisa-anonima.sql
+  teste: pesquisa-rapida-anonima.sql
+  migrations:
+    - 20261304093000_pesquisa_rapida_anonima_de_verdade.sql
+
+# Exclusao logica: a prova do descarte tecnico usa descartar_registro_tecnico, que
+# so nasce na 20261303090000.
+- esquema: esquema-exclusao-logica.sql
+  teste: exclusao-logica.sql
+  migrations:
+    - 20261301100000_exclusao_logica_com_trilha.sql
+    - 20261303090000_trilha_nas_tabelas_tecnicas.sql
+
+# Anonimato em opinioes, pesquisa continua e eNPS.
+- esquema: esquema-anonimato.sql
+  teste: anonimato-demais-pesquisas.sql
+  migrations:
+    - 20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql
+
+# Missao e kudos sem forja: o caso b9 abre duas sessoes ao mesmo tempo.
+- esquema: esquema-missao-kudos-sem-forja.sql
+  teste: missao-e-kudos-sem-forja.sql
+  migrations:
+    - 20261301300000_missao_e_kudos_sem_forja.sql
+
+# Aviso da pesquisa de clima abre a pesquisa.
+- esquema: esquema-aviso-de-clima.sql
+  teste: aviso-de-clima.sql
+  migrations:
+    - 20261304094000_aviso_de_clima_abre_a_pesquisa.sql
+
+# E513: horas de treino vem da duracao real dos modulos (20261230124500) e o
+# relatorio executivo deixa de somar unidades diferentes (20261230132000).
+# Cada prova e do objeto que ela exercita; com o nome so do teste, a suite
+# acha a migration aqui e o esquema minimo aqui.
+- esquema: esquema-metricas-executivas.sql
+  teste: metricas-executivas.sql
+  migrations:
+    - 20261230124500_e513_horas_de_treino_reais.sql
+
+- esquema: esquema-relatorio-executivo.sql
+  teste: relatorio-executivo.sql
+  migrations:
+    - 20261230132000_e513_relatorio_sem_formula.sql
+
+# E041: XP mensal do relatorio e o ganho do mes (economy_grants), datas de Brasilia
+# e painel de quiz por categoria aberto ao gestor.
+- esquema: esquema-e041-xp-mensal.sql
+  teste: e041-xp-mensal.sql
+  migrations:
+    - 20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql
+
+# Lembrete da pesquisa rapida (pulse_surveys).
+- esquema: esquema-lembrete-pesquisa.sql
+  teste: lembrete-pesquisa-rapida.sql
+  migrations:
+    - 20261304092000_lembrete_da_pesquisa_rapida.sql
+
+# Anonimato em opinioes, pesquisa continua e eNPS.
+- esquema: esquema-anonimato.sql
+  teste: anonimato-demais-pesquisas.sql
+  migrations:
+    - 20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql
+
+# Aviso da pesquisa de clima abre a pesquisa.
+- esquema: esquema-aviso-de-clima.sql
+  teste: aviso-de-clima.sql
+  migrations:
+    - 20261304094000_aviso_de_clima_abre_a_pesquisa.sql

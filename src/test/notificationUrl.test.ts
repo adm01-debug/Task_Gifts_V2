@@ -28,6 +28,16 @@ describe("resolveNotificationUrl", () => {
     expect(resolveNotificationUrl("auction", { auctionId: "x" })).toBe("/leilao");
   });
 
+  it("abre a tela dos avisos que o servidor grava sem url", () => {
+    expect(resolveNotificationUrl("survey_reminder", { survey_id: "s1", pesquisa: "clima" })).toBe("/clima");
+    expect(resolveNotificationUrl("survey_reminder", { cycle_id: "c1", pesquisa: "engajamento" })).toBe(
+      "/engajamento",
+    );
+    expect(resolveNotificationUrl("pdi_action_due", { action_id: "a1" })).toBe("/pdi");
+    expect(resolveNotificationUrl("campaign_team_award", {})).toBe("/campanhas");
+    expect(resolveNotificationUrl("campaign_team_award_reverted", {})).toBe("/campanhas");
+  });
+
   it("leva o aviso ao lugar do assunto, nao a uma pagina vizinha", () => {
     // Desafio semanal e posicao no ranking global so existem no painel inicial.
     expect(resolveNotificationUrl("challenge", { challenge_id: "c1" })).toBe("/");
