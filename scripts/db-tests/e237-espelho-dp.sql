@@ -40,10 +40,20 @@ DO $$
 DECLARE v int;
 BEGIN
   IF (SELECT count(*) FROM public.dp_espelho_execucoes WHERE resultado = 'ok' AND origem_chamada = 'teste-rotina') <> 1 THEN RAISE EXCEPTION 'normal: resultado deveria ser ok'; END IF;
+  -- Comercial e RH ja existiam sem vinculo: sao adotados pelo nome (mesmo id
+  -- interno, vinculos preservados). So Tecnologia e novo. Sem duplicar.
   SELECT count(*) INTO v FROM public.departments;
-  IF v <> 5 THEN RAISE EXCEPTION 'normal: esperava 5 departamentos (2 antigos + 3 do DP), veio %', v; END IF;
-  SELECT count(*) INTO v FROM public.departments WHERE origem = 'departamento_pessoal' AND atualizado_em IS NOT NULL;
-  IF v <> 3 THEN RAISE EXCEPTION 'normal: 3 departamentos atualizados pelo DP, veio %', v; END IF;
+  IF v <> 3 THEN RAISE EXCEPTION 'normal: esperava 3 departamentos (Comercial e RH adotados + Tecnologia nova), veio %', v; END IF;
+  SELECT count(*) INTO v FROM public.departments WHERE atualizado_em IS NOT NULL;
+  IF v <> 3 THEN RAISE EXCEPTION 'normal: os 3 departamentos do DP deveriam ficar atualizados, veio %', v; END IF;
+  SELECT count(*) INTO v FROM public.departments WHERE dp_departamento_id IS NULL;
+  IF v <> 0 THEN RAISE EXCEPTION 'normal: sobrou departamento sem ligacao com o DP (%)', v; END IF;
+  IF (SELECT id FROM public.departments WHERE dp_departamento_id = 'D-COM') IS DISTINCT FROM '10000000-0000-4000-8000-000000000001'::uuid THEN
+    RAISE EXCEPTION 'normal: Comercial deveria ter sido adotado pelo id interno existente';
+  END IF;
+  IF (SELECT id FROM public.departments WHERE dp_departamento_id = 'D-RH') IS DISTINCT FROM '10000000-0000-4000-8000-000000000002'::uuid THEN
+    RAISE EXCEPTION 'normal: RH deveria ter sido adotado pelo id interno existente';
+  END IF;
   SELECT count(*) INTO v FROM public.team_members WHERE department_id = '10000000-0000-4000-8000-000000000001' AND user_id = '00000000-0000-4000-8000-000000000002';
   IF v <> 1 THEN RAISE EXCEPTION 'normal: vinculo antigo de team_members perdido'; END IF;
   SELECT count(*) INTO v FROM public.dp_cargos WHERE dp_cargo_id IN ('C-ANA','C-RH');
@@ -52,6 +62,64 @@ BEGIN
   IF v <> 2 THEN RAISE EXCEPTION 'normal: colaboradores nao entraram (veio %)', v; END IF;
   RAISE NOTICE 'ok 1 normal: 3 departamentos, 2 cargos, 2 pessoas, vinculo preservado';
 END $$;
+
+-- ---------- 1b) primeira carga com null, nome diff de caixa e ambiguidade ---
+-- Lista null e aceita (nao quebra nem grava nada). Nome com espacos e caixa
+-- diferente adota o existente. Dois existentes com o mesmo nome sem vinculo:
+-- para com falha e nada muda.
+INSERT INTO public.departments (id, name) VALUES
+  ('10000000-0000-4000-8000-000000000003', '  MARKETING '),
+  ('10000000-0000-4000-8000-000000000004', 'Financeiro'),
+  ('10000000-0000-4000-8000-000000000005', ' financeiro');
+CREATE TEMP TABLE antes_1b AS SELECT (SELECT count(*) FROM public.departments) AS deps;
+GRANT SELECT ON antes_1b TO service_role;
+SET ROLE service_role;
+SELECT public.dp_espelho_atualizar('{"departamentos": null, "cargos": null, "colaboradores": null}'::jsonb, 'teste-null') AS r_null;
+RESET ROLE;
+DO $$
+DECLARE v jsonb; v_res jsonb;
+BEGIN
+  SELECT to_jsonb(e.resultado) INTO v_res FROM public.dp_espelho_execucoes e WHERE origem_chamada = 'teste-null' ORDER BY id DESC LIMIT 1;
+  IF (SELECT count(*) FROM public.departments) <> (SELECT deps FROM antes_1b) THEN
+    RAISE EXCEPTION 'null: a carga com listas null mexeu nos departamentos';
+  END IF;
+  IF (SELECT count(*) FROM public.dp_espelho_execucoes WHERE origem_chamada = 'teste-null' AND resultado = 'vazio') <> 1 THEN
+    RAISE EXCEPTION 'null: a carga com listas null deveria terminar como vazio';
+  END IF;
+  RAISE NOTICE 'ok 1b-null: departamentos, cargos e colaboradores null aceitos sem erro';
+END $$;
+SET ROLE service_role;
+SELECT public.dp_espelho_atualizar('{"departamentos": [{"dp_departamento_id": "D-MKT", "nome": "Marketing", "descricao": "Marca"}]}'::jsonb, 'teste-adota-mkt') AS r_mkt;
+RESET ROLE;
+DO $$
+BEGIN
+  IF (SELECT id FROM public.departments WHERE dp_departamento_id = 'D-MKT') IS DISTINCT FROM '10000000-0000-4000-8000-000000000003'::uuid THEN
+    RAISE EXCEPTION 'adota: Marketing deveria ser adotado (nome sem caixa/espacos) e manter o id interno';
+  END IF;
+  IF (SELECT count(*) FROM public.departments WHERE lower(btrim(name)) = 'marketing') <> 1 THEN
+    RAISE EXCEPTION 'adota: Marketing duplicado';
+  END IF;
+  RAISE NOTICE 'ok 1b-adota: departamento existente com caixa/espacos diferentes foi adotado sem duplicar';
+END $$;
+CREATE TEMP TABLE antes_amb AS SELECT (SELECT count(*) FROM public.departments) AS deps, (SELECT count(*) FROM public.dp_espelho_execucoes) AS ex;
+GRANT SELECT ON antes_amb TO service_role;
+SET ROLE service_role;
+SELECT public.dp_espelho_atualizar('{"departamentos": [{"dp_departamento_id": "D-FIN", "nome": "Financeiro", "descricao": "x"}, {"dp_departamento_id": "D-AMB", "nome": "Ambiguo"}]}'::jsonb, 'teste-ambiguo') AS r_amb;
+RESET ROLE;
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM public.dp_espelho_execucoes WHERE origem_chamada = 'teste-ambiguo' AND resultado = 'falhou' AND erro LIKE '%mais de um departamento sem vinculo com o mesmo nome%') THEN
+    RAISE EXCEPTION 'ambiguo: a carga deveria falhar registrando o motivo';
+  END IF;
+  IF (SELECT count(*) FROM public.departments) <> (SELECT deps FROM antes_amb) THEN
+    RAISE EXCEPTION 'ambiguo: a carga falha nao pode gravar nem duplicar';
+  END IF;
+  IF (SELECT count(*) FROM public.departments WHERE dp_departamento_id IN ('D-FIN','D-AMB')) <> 0 THEN
+    RAISE EXCEPTION 'ambiguo: tudo ou nada violado (ligou departamento na carga falha)';
+  END IF;
+  RAISE NOTICE 'ok 1b-ambiguo: dois departamentos iguais sem vinculo param a carga sem duplicar';
+END $$;
+DELETE FROM public.departments WHERE id IN ('10000000-0000-4000-8000-000000000004', '10000000-0000-4000-8000-000000000005');
 
 -- ---------- 2) alteracao: mesma pessoa atualizada, sem duplicar nem trocar id --
 CREATE TEMP TABLE antes_e237 AS
