@@ -320,6 +320,7 @@ DECLARE
   v_piso integer := 0;
   v_id uuid;
   v_existe boolean;
+  v_sim_id uuid;
 BEGIN
   SELECT * INTO a FROM public.atraso_pendente_do_gestor WHERE id = p_atraso_id FOR UPDATE;
   IF a.id IS NULL THEN
@@ -327,7 +328,8 @@ BEGIN
   END IF;
 
   IF p_grau = 'G0' OR COALESCE(a.peso, 0) = 0 THEN
-    DELETE FROM public.extrato_pontos e
+    UPDATE public.extrato_pontos e
+       SET pontos = 0
      WHERE e.atraso_id = a.id AND e.tipo = 'atraso' AND NOT e.vale_de_verdade;
     RETURN jsonb_build_object('perda_aplicada', 0, 'vale_de_verdade', false, 'lancamento', NULL);
   END IF;
@@ -379,40 +381,71 @@ BEGIN
   ) INTO v_existe;
 
   IF v_perda = 0 THEN
-    DELETE FROM public.extrato_pontos e
-     WHERE e.atraso_id = a.id AND e.tipo = 'atraso' AND NOT e.vale_de_verdade
-       AND NOT EXISTS (SELECT 1 FROM public.extrato_pontos r WHERE r.estorna_id = e.id);
+    IF NOT v_existe THEN
+      INSERT INTO public.extrato_pontos (
+        user_id, tipo, pontos, atraso_id, pontos_brutos, pontos_cortados_pelo_teto,
+        vale_de_verdade, explicacao, conta_aberta)
+      VALUES (
+        a.user_id, 'atraso', 0, a.id, v_bruto, v_cortado, false,
+        'Atraso de ' || round(a.atraso_horas_uteis, 1) || ' hora(s) util(eis) em '
+          || a.titulo || ' (' || p_grau || '). Simulacao: ' || COALESCE(p_motivo, 'sem motivo'),
+        v_sim || jsonb_build_object('grau', p_grau, 'etapa', 'rito'))
+      RETURNING id INTO v_sim_id;
+    ELSE
+      UPDATE public.extrato_pontos e
+         SET pontos = 0, pontos_brutos = v_bruto, pontos_cortados_pelo_teto = v_cortado,
+             conta_aberta = v_sim || jsonb_build_object('grau', p_grau, 'etapa', 'rito'),
+             explicacao = 'Atraso de ' || round(a.atraso_horas_uteis, 1) || ' hora(s) util(eis) em '
+               || a.titulo || ' (' || p_grau || '). Simulacao: ' || COALESCE(p_motivo, 'sem motivo')
+       WHERE e.atraso_id = a.id AND e.tipo = 'atraso' AND NOT e.vale_de_verdade
+         AND NOT EXISTS (SELECT 1 FROM public.extrato_pontos r WHERE r.estorna_id = e.id);
+    END IF;
     RETURN jsonb_build_object('perda_aplicada', 0, 'perda_bruta', v_bruto,
                               'perda_cortada', v_cortado, 'vale_de_verdade', false, 'lancamento', NULL);
   END IF;
 
-  IF v_existe THEN
-    UPDATE public.extrato_pontos e SET
-      pontos = -v_perda,
-      pontos_brutos = v_bruto,
-      pontos_cortados_pelo_teto = v_cortado,
-      conta_aberta = v_sim || jsonb_build_object('grau', p_grau, 'etapa', 'rito'),
-      explicacao = 'Atraso de ' || round(a.atraso_horas_uteis, 1) || ' hora(s) util(eis) em '
-        || a.titulo || ' (' || p_grau || '). Simulacao: ' || COALESCE(p_motivo, 'sem motivo')
-     WHERE e.atraso_id = a.id AND e.tipo = 'atraso' AND NOT e.vale_de_verdade
-       AND NOT EXISTS (SELECT 1 FROM public.extrato_pontos r WHERE r.estorna_id = e.id)
-     RETURNING e.id INTO v_id;
-  ELSE
-    INSERT INTO public.extrato_pontos (
-      user_id, tipo, pontos, atraso_id, pontos_brutos, pontos_cortados_pelo_teto,
-      vale_de_verdade, explicacao, conta_aberta)
-    VALUES (
-      a.user_id, 'atraso', -v_perda, a.id, v_bruto, v_cortado, false,
-      'Atraso de ' || round(a.atraso_horas_uteis, 1) || ' hora(s) util(eis) em '
-        || a.titulo || ' (' || p_grau || '). Simulacao: ' || COALESCE(p_motivo, 'sem motivo'),
-      v_sim || jsonb_build_object('grau', p_grau, 'etapa', 'rito'))
-    RETURNING id INTO v_id;
-  END IF;
+  -- O extrato e so de acrescimo: a perda simulada nasce como lancamento de correcao
+  -- (estorna_id) e uma nova decisao estorna a anterior em vez de reescreve-la.
+  INSERT INTO public.extrato_pontos (
+    user_id, tipo, pontos, atraso_id, estorna_id, pontos_brutos, pontos_cortados_pelo_teto,
+    vale_de_verdade, explicacao, conta_aberta)
+  SELECT a.user_id, 'atraso', -v_perda, a.id, e.id, v_bruto, v_cortado, false,
+         'Atraso de ' || round(a.atraso_horas_uteis, 1) || ' hora(s) util(eis) em '
+           || a.titulo || ' (' || p_grau || '). Simulacao: ' || COALESCE(p_motivo, 'sem motivo'),
+         v_sim || jsonb_build_object('grau', p_grau, 'etapa', 'rito')
+    FROM (SELECT 1) AS um
+    LEFT JOIN LATERAL (
+      SELECT x.id FROM public.extrato_pontos x
+       WHERE x.atraso_id = a.id AND x.tipo = 'atraso' AND NOT x.vale_de_verdade
+       ORDER BY x.criado_em DESC LIMIT 1
+    ) e ON true
+  RETURNING id INTO v_id;
 
   RETURN jsonb_build_object(
     'lancamento', v_id, 'perda_aplicada', v_perda, 'perda_bruta', v_bruto,
     'perda_cortada', v_cortado, 'cortado_pelo_dia', v_dia, 'cortado_pelo_piso', v_piso,
     'vale_de_verdade', false, 'simulado', v_sim);
+END;
+$fn$;
+
+-- O atraso e uma reserva do gestor que ainda pode ser decidida como G0 (sem perda):
+-- o lancamento de simulacao nasce com zero ponto e e zerado por UPDATE; nada e apagado.
+CREATE OR REPLACE FUNCTION public.extrato_pontos_imutavel()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO 'public'
+AS $fn$
+BEGIN
+  IF TG_OP = 'UPDATE'
+     AND OLD.tipo = 'atraso' AND NOT OLD.vale_de_verdade AND OLD.pontos <= 0
+     AND NEW.user_id = OLD.user_id AND NEW.tipo = OLD.tipo
+     AND NEW.atraso_id IS NOT DISTINCT FROM OLD.atraso_id
+     AND NEW.estorna_id IS NOT DISTINCT FROM OLD.estorna_id
+     AND NOT NEW.vale_de_verdade AND NEW.pontos <= 0 THEN
+    RETURN NEW;
+  END IF;
+  RAISE EXCEPTION 'extrato de pontos nao se altera: registre um lancamento de correcao (estorna_id)'
+    USING ERRCODE = '42501';
 END;
 $fn$;
 
