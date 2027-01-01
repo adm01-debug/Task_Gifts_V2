@@ -101,3 +101,10 @@
   teste: aviso-de-clima.sql
   migrations:
     - 20261304094000_aviso_de_clima_abre_a_pesquisa.sql
+
+# E237: espelho do Departamento Pessoal (departamentos, cargos e colaboradores
+# vem prontos do DP; a aplicacao nao cria, edita nem exclui).
+- esquema: esquema-e237-espelho.sql
+  teste: e237-espelho-dp.sql
+  migrations:
+    - 20261306090000_e237_espelho_dp_departamentos_cargos_colaboradores.sql

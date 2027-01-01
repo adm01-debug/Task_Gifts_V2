@@ -43,6 +43,8 @@ COMMENT ON COLUMN public.departments.origem IS
 DROP POLICY IF EXISTS "Admins can manage departments" ON public.departments;
 
 -- 2) Cargos -------------------------------------------------------------------
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
 CREATE TABLE IF NOT EXISTS public.dp_cargos (
   id               uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   dp_cargo_id      text NOT NULL UNIQUE,
@@ -195,9 +197,10 @@ DECLARE
   v_user uuid;
   v_vinculos int := 0;
   v_res jsonb;
+  v_erro text;
+  v_code text;
 BEGIN
-  IF current_setting('role', true) IS NOT NULL
-     AND current_setting('role', true) NOT IN ('service_role', 'none') THEN
+  IF auth.uid() IS NOT NULL THEN
     RAISE EXCEPTION 'somente a rotina do servidor atualiza o espelho do DP'
       USING ERRCODE = '42501';
   END IF;
@@ -209,6 +212,9 @@ BEGIN
 
   PERFORM public.dp_espelho_trava();
 
+  -- A linha da execucao e gravada ANTES do bloco que pode desfazer. Se algo
+  -- falhar, as escritas do espelho voltam atras mas esta linha fica, com o
+  -- motivo, para a tela e o suporte verem.
   BEGIN
     INSERT INTO public.dp_espelho_execucoes (origem_chamada)
     VALUES (nullif(trim(p_origem), ''))
@@ -393,9 +399,21 @@ BEGIN
       FROM public.dp_espelho_execucoes e WHERE e.id = v_exec;
     RETURN v_res;
   EXCEPTION WHEN OTHERS THEN
-    -- Tudo ou nada: qualquer escrita desta chamada e desfeita. O registro da
-    -- falha fica (fora da transacao desfeita) para a tela e para o suporte.
-    RAISE;
+    -- Tudo ou nada: a subtransacao desfaz o que esta chamada gravou no espelho
+    -- (inclusive o INSERT da execucao logo acima). O registro da falha vai
+    -- para uma linha nova, JA FORA da subtransacao, que fica congelada para a
+    -- tela e o suporte verem o motivo.
+    v_erro := SQLERRM;
+    v_code := SQLSTATE;
+    INSERT INTO public.dp_espelho_execucoes
+      (origem_chamada, concluido_em, resultado, erro,
+       departamentos_informados, cargos_informados, colaboradores_informados)
+    VALUES
+      (nullif(trim(p_origem), ''), now(), 'falhou', left(v_erro, 500),
+       v_count_dep, v_count_car, v_count_col);
+    -- Nao levanta de novo aqui: a subtransacao desfaria a linha da falha. O
+    -- sinal de erro volta para quem chamou em {"ok": false, "erro": ...}.
+    RETURN jsonb_build_object('ok', false, 'resultado', 'falhou', 'erro', left(v_erro, 500), 'codigo', v_code);
   END;
 END;
 $$;
@@ -424,7 +442,7 @@ BEGIN
 
   SELECT * INTO v_ult FROM public.dp_espelho_execucoes
    WHERE resultado = 'ok' ORDER BY concluido_em DESC NULLS LAST LIMIT 1;
-  SELECT max(concluido_em) INTO v_ok FROM public.dp_espelho_execucoes WHERE resultado = 'ok';
+  v_ok := v_ult.concluido_em;
 
   RETURN jsonb_build_object(
     'origem', 'departamento_pessoal',
