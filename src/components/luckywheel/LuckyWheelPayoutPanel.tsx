@@ -178,8 +178,8 @@ export function LuckyWheelPayoutPanel() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Reconcilia??o de payout</CardTitle>
-          <CardDescription>Comparando o pago real com a proje??o da calibra??o?</CardDescription>
+          <CardTitle>Reconciliação de payout</CardTitle>
+          <CardDescription>Comparando o pago real com a projeção da calibração?</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="flex items-center gap-2">
@@ -187,11 +187,11 @@ export function LuckyWheelPayoutPanel() {
           </div>
           <EmptyState
             compact
-            title="Nenhum giro registrado no per?odo"
+            title="Nenhum giro registrado no período"
             description={
               period === MAIOR_PERIODO
-                ? "Este j? ? o maior per?odo dispon?vel. Os giros aparecem aqui quando algu?m girar a roleta."
-                : "Escolha um per?odo maior para ver os giros."
+                ? "Este já é o maior período disponível. Os giros aparecem aqui quando alguém girar a roleta."
+                : "Escolha um período maior para ver os giros."
             }
           />
         </CardContent>

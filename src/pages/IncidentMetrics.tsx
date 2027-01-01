@@ -162,7 +162,7 @@ function IncidentMetrics() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Select value={days} onValueChange={setDays}>
-            <SelectTrigger className="h-9 w-[9.5rem]" aria-label="Per?odo de an?lise"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="h-9 w-[9.5rem]" aria-label="Período de análise"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="7">Últimos 7 dias</SelectItem>
               <SelectItem value="30">Últimos 30 dias</SelectItem>
@@ -251,11 +251,11 @@ function IncidentMetrics() {
             <div className="py-6">
               <EmptyState
                 compact
-                title="Sem incidentes no per?odo"
+                title="Sem incidentes no período"
                 description={
                   days === "90"
-                    ? "Este j? ? o maior per?odo dispon?vel. Novos incidentes aparecem aqui quando forem registrados."
-                    : "Escolha um per?odo maior para ver os incidentes."
+                    ? "Este já é o maior período disponível. Novos incidentes aparecem aqui quando forem registrados."
+                    : "Escolha um período maior para ver os incidentes."
                 }
               />
             </div>
