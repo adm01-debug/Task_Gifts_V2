@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: atualiza o grafo do Graphify [auto] (#1320)",
    "test(e513): prova logada de missoes, ponto, loja e painel sem erro de JS (#1314)",
    "fix(banco): desfazer do registro de liberacoes roda em transacao (#1313)",
    "feat(admin): resgata registro permanente de liberacoes de banco (ramo esquecido) (#1312)",
-   "fix(pesquisas): lembrete, anonimato e aviso de clima no mesmo lote (#1302)",
-   "fix(clima): aviso da pesquisa no celular abre a pesquisa e nao a tela inicial (#1296)"
+   "fix(pesquisas): lembrete, anonimato e aviso de clima no mesmo lote (#1302)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

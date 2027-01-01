@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e1a8e3e7f40dd9676ac89a5595a0ad2ca26be07d",
+  "sha": "08e762b7c55d01ff11ef5e89d58e6bbd179af822",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2027-01-01 01:18 UTC",
+  "generated_at": "2027-01-01 07:13 UTC",
   "files_total": 2743,
   "code_files": 2542,
   "code_lines": 414746
@@ -224327,10 +224327,20 @@
   }
  },
  "git": {
-  "sha": "e1a8e3e7f40dd9676ac89a5595a0ad2ca26be07d",
+  "sha": "08e762b7c55d01ff11ef5e89d58e6bbd179af822",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "08e762b",
+    "date": "2027-01-01",
+    "author": "github-actions[bot]",
+    "subject": "chore: atualiza o grafo do Graphify [auto] (#1320)",
+    "files": [
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json"
+    ]
+   },
    {
     "sha": "e1a8e3e",
     "date": "2026-12-31",
@@ -224776,13 +224786,6 @@
      "supabase/functions/_shared/papelNaIa_test.ts",
      "supabase/functions/generate-quiz-questions/index.ts"
     ]
-   },
-   {
-    "sha": "e5bf2d8",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(banco): ensaio de banco volta a rodar como root e como postgres (#1280)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -224801,6 +224804,14 @@
    [
     "docs/estado/03-hooks-services-lib.md",
     3
+   ],
+   [
+    "graphify-out/GRAPH_REPORT.md",
+    2
+   ],
+   [
+    "graphify-out/manifest.json",
+    2
    ],
    [
     "supabase/rollbacks/20261302100000_registro_liberacoes_de_banco.down.sql",
@@ -224856,14 +224867,6 @@
    ],
    [
     "src/components/search/destinosDaBusca.ts",
-    1
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    1
-   ],
-   [
-    "src/lib/routeChunks.ts",
     1
    ]
   ]

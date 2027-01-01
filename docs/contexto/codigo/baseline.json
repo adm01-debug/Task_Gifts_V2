@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e1a8e3e7f40dd9676ac89a5595a0ad2ca26be07d",
+  "commit": "08e762b7c55d01ff11ef5e89d58e6bbd179af822",
   "branch": "main",
-  "data_commit": "2026-12-31T22:18:13-03:00",
+  "data_commit": "2027-01-01T06:46:16Z",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "08e762b",
+    "data": "2027-01-01",
+    "assunto": "chore: atualiza o grafo do Graphify [auto] (#1320)"
+   },
    {
     "sha": "e1a8e3e",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "d82e414",
     "data": "2026-12-31",
     "assunto": "fix(notificacoes): aviso de pesquisa abre a tela e o interruptor de clima funciona (#1290)"
-   },
-   {
-    "sha": "9110ebc",
-    "data": "2026-12-31",
-    "assunto": "fix(design): textos com acento quebrado e ajustes desfeitos por engano (#1289)"
    }
   ],
-  "arquivos_mudados_7d": 990,
+  "arquivos_mudados_7d": 989,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -211,18 +211,10 @@
    },
    {
     "arquivo": "src/components/goals/GoalCard.tsx",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "src/components/ProfileAvatarSection.tsx",
     "mudancas": 15
    },
    {
     "arquivo": "src/index.css",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "src/pages/Goals.tsx",
     "mudancas": 15
    },
    {
@@ -231,6 +223,14 @@
    },
    {
     "arquivo": "src/components/LeagueCard.tsx",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "src/components/ProfileAvatarSection.tsx",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "src/pages/Goals.tsx",
     "mudancas": 14
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 299
+    "commits": 298
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 1
+    "commits": 2
    }
   ]
  },
