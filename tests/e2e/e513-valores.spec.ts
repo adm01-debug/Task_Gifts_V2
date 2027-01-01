@@ -214,7 +214,9 @@ test.describe("E513 - valor exibido igual ao banco", () => {
       );
       await page.goto("/loja");
       await expect(page.getByRole("heading", { name: "Loja" }).first()).toBeVisible({ timeout: 20000 });
-      const cartoes = page.locator('[data-slot="card"]:visible, .glass-card:visible');
+      // Os cartoes reais ficam em motion.div.h-full.group (RewardCard); os esqueletos
+      // (SkeletonShopCard) nao tem essa classe nem texto. Card e <div> sem data-slot.
+      const cartoes = page.locator("main .group:visible");
       // Enquanto carrega, a loja mostra 8 cartoes-esqueleto (h-[400px]); espera
       // os cartoes reais aparecerem com os precos.
       await expect
