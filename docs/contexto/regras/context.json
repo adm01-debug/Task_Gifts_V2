@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "08e762b7c55d01ff11ef5e89d58e6bbd179af822",
+  "sha": "c48254dfcafc7d8cf5acfa7261f8c81fa4e12c43",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2027-01-01 07:13 UTC",
+  "generated_at": "2027-01-01 12:17 UTC",
   "files_total": 2743,
   "code_files": 2542,
   "code_lines": 414746
@@ -224327,10 +224327,17 @@
   }
  },
  "git": {
-  "sha": "08e762b7c55d01ff11ef5e89d58e6bbd179af822",
+  "sha": "c48254dfcafc7d8cf5acfa7261f8c81fa4e12c43",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c48254d",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "chore: fecha #1315 e #1316 entregues juntas na #1321 (#1322)",
+    "files": []
+   },
    {
     "sha": "08e762b",
     "date": "2027-01-01",
@@ -224775,16 +224782,6 @@
      "src/pages/TrailDetail.tsx",
      "src/pages/WagerQuestionAdminPage.tsx",
      "src/test/containerUnicoA22.test.tsx"
-    ]
-   },
-   {
-    "sha": "63b42aa",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "security(ia): so admin e gestor geram perguntas de quiz com IA (#1285)",
-    "files": [
-     "supabase/functions/_shared/papelNaIa_test.ts",
-     "supabase/functions/generate-quiz-questions/index.ts"
     ]
    }
   ],

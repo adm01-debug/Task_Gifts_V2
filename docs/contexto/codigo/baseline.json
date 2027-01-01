@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "08e762b7c55d01ff11ef5e89d58e6bbd179af822",
+  "commit": "c48254dfcafc7d8cf5acfa7261f8c81fa4e12c43",
   "branch": "main",
-  "data_commit": "2027-01-01T06:46:16Z",
+  "data_commit": "2027-01-01T08:30:04-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c48254d",
+    "data": "2027-01-01",
+    "assunto": "chore: fecha #1315 e #1316 entregues juntas na #1321 (#1322)"
+   },
    {
     "sha": "08e762b",
     "data": "2027-01-01",
@@ -126,11 +131,6 @@
     "sha": "be1716c",
     "data": "2026-12-31",
     "assunto": "docs(garimpo): inventario refeito com os 334 arquivos apagados e o destino de cada achado (#1292)"
-   },
-   {
-    "sha": "d82e414",
-    "data": "2026-12-31",
-    "assunto": "fix(notificacoes): aviso de pesquisa abre a tela e o interruptor de clima funciona (#1290)"
    }
   ],
   "arquivos_mudados_7d": 989,
