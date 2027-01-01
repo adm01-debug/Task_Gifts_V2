@@ -644,7 +644,13 @@ BEGIN
 
   -- E289: nao pontuou = evento nao aplicado. Nada avanca de versao nem fica
   -- marcado como processado, e a reemissao depois do acerto vale de novo.
-  IF v_pontuada_resultado = 'nao_pontuado' AND v_pontuada_motivo IN ('sem_responsavel', 'sem_regra') THEN
+  IF v_pontuada_resultado = 'nao_pontuado'
+     AND v_pontuada_motivo IN ('sem_responsavel', 'sem_regra')
+     AND EXISTS (SELECT 1 FROM public.tarefa_evento_estado s
+                  WHERE s.tarefa_dono_id = v_dono
+                    AND s.ultimo_evento_id = p_evento_id
+                    AND s.versao_aplicada = v_versao)
+  THEN
     DELETE FROM public.tarefa_evento_estado
      WHERE tarefa_dono_id = v_dono
        AND ultimo_evento_id = p_evento_id
