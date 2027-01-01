@@ -10,6 +10,9 @@ export interface DepartmentWithMembers extends Department {
   team_members: TeamMember[];
 }
 
+export const DEPARTAMENTO_VEM_DO_DP =
+  "Departamentos são cadastrados pelo Departamento Pessoal. Fale com o DP para criar, alterar ou excluir.";
+
 export const departmentsService = {
   async getAll(): Promise<Department[]> {
     const { data, error } = await supabase
@@ -43,38 +46,19 @@ export const departmentsService = {
     return data;
   },
 
-  async create(department: DepartmentInsert): Promise<Department> {
-    const { data, error } = await supabase
-      .from("departments")
-      .insert(department)
-      .select()
-      .single();
-    
-    if (error) throw error;
-    return data;
+  // E237: departamentos sao do Departamento Pessoal. A tela so consulta e o
+  // banco recusa escrita da aplicacao (20261306090000); estas portas ficam
+  // fechadas com a mesma mensagem para nao existir caminho pela metade.
+  async create(_department: DepartmentInsert): Promise<Department> {
+    throw new Error(DEPARTAMENTO_VEM_DO_DP);
   },
 
-  async update(id: string, updates: DepartmentUpdate): Promise<Department> {
-    const { data, error } = await supabase
-      .from("departments")
-      .update(updates)
-      .eq("id", id)
-      .select()
-      .single();
-    
-    if (error) throw error;
-    return data;
+  async update(_id: string, _updates: DepartmentUpdate): Promise<Department> {
+    throw new Error(DEPARTAMENTO_VEM_DO_DP);
   },
 
-  async delete(id: string): Promise<void> {
-      // A meta departamental sai junto pelo ON DELETE CASCADE da FK
-      // (20261228300000): um unico DELETE mantem as duas operacoes na mesma transacao.
-    const { error } = await supabase
-      .from("departments")
-      .delete()
-      .eq("id", id);
-    
-    if (error) throw error;
+  async delete(_id: string): Promise<void> {
+    throw new Error(DEPARTAMENTO_VEM_DO_DP);
   },
 
   // Team Members
