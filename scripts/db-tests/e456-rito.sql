@@ -105,8 +105,16 @@ BEGIN
   END IF;
   SELECT SUM(pontos) INTO v_n FROM public.extrato_pontos
    WHERE atraso_id = v_id AND tipo = 'atraso' AND NOT vale_de_verdade;
-  IF COALESCE(v_n, 0) > 0 THEN
+  IF v_n IS NULL THEN
+    RAISE EXCEPTION 'a perda do atraso deveria ter sido lancada (simulacao), nao ha lancamento';
+  END IF;
+  IF v_n > 0 THEN
     RAISE EXCEPTION 'a perda do atraso deveria ser <= 0, veio %', v_n;
+  END IF;
+  SELECT COUNT(*) INTO v_n FROM public.extrato_pontos
+   WHERE atraso_id = v_id AND tipo = 'atraso' AND NOT vale_de_verdade AND estorna_id IS NULL;
+  IF v_n <> 1 THEN
+    RAISE EXCEPTION 'a perda simulada do atraso deveria ser UM lancamento, veio %', v_n;
   END IF;
   SELECT etapa_do_rito INTO v_txt FROM public.atraso_pendente_do_gestor WHERE id = v_id;
   IF v_txt <> 'decidido' THEN

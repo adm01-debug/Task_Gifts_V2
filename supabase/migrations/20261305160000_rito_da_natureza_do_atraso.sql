@@ -320,6 +320,7 @@ DECLARE
   v_piso integer := 0;
   v_id uuid;
   v_existe boolean;
+  v_sim_id uuid;
 BEGIN
   SELECT * INTO a FROM public.atraso_pendente_do_gestor WHERE id = p_atraso_id FOR UPDATE;
   IF a.id IS NULL THEN
@@ -327,7 +328,8 @@ BEGIN
   END IF;
 
   IF p_grau = 'G0' OR COALESCE(a.peso, 0) = 0 THEN
-    DELETE FROM public.extrato_pontos e
+    UPDATE public.extrato_pontos e
+       SET pontos = 0
      WHERE e.atraso_id = a.id AND e.tipo = 'atraso' AND NOT e.vale_de_verdade;
     RETURN jsonb_build_object('perda_aplicada', 0, 'vale_de_verdade', false, 'lancamento', NULL);
   END IF;
@@ -379,11 +381,24 @@ BEGIN
   ) INTO v_existe;
 
   IF v_perda = 0 THEN
-    DELETE FROM public.extrato_pontos e
+    UPDATE public.extrato_pontos e
+       SET pontos = 0, pontos_brutos = 0, pontos_cortados_pelo_teto = 0
      WHERE e.atraso_id = a.id AND e.tipo = 'atraso' AND NOT e.vale_de_verdade
        AND NOT EXISTS (SELECT 1 FROM public.extrato_pontos r WHERE r.estorna_id = e.id);
     RETURN jsonb_build_object('perda_aplicada', 0, 'perda_bruta', v_bruto,
                               'perda_cortada', v_cortado, 'vale_de_verdade', false, 'lancamento', NULL);
+  END IF;
+
+  IF NOT v_existe THEN
+    INSERT INTO public.extrato_pontos (
+      user_id, tipo, pontos, atraso_id, pontos_brutos, pontos_cortados_pelo_teto,
+      vale_de_verdade, explicacao, conta_aberta)
+    VALUES (
+      a.user_id, 'atraso', 0, a.id, 0, 0, false,
+      'Atraso de ' || round(a.atraso_horas_uteis, 1) || ' hora(s) util(eis) em '
+        || a.titulo || ' (' || p_grau || '). Simulacao: ' || COALESCE(p_motivo, 'sem motivo'),
+      v_sim || jsonb_build_object('grau', p_grau, 'etapa', 'rito'))
+    RETURNING id INTO v_sim_id;
   END IF;
 
   IF v_existe THEN
