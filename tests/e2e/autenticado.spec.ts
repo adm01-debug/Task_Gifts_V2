@@ -54,4 +54,39 @@ test.describe('Autenticado - Task Gifts', () => {
 
     await signOutFromServer(page);
   });
+
+  /**
+   * E513: mission, points, shop and report checked logged in. The gate above
+   * only opened the dashboard, the shop and the trails; a broken screen on
+   * /minhas-missoes or /ponto (an empty page or an unhandled error) passed
+   * green. Every screen here is read by table under RLS, so the test does not
+   * depend on a published edge function.
+   */
+  test('abre minhas missoes, ponto, a loja e o meu painel sem erro de JS', async ({ page }) => {
+    test.setTimeout(120_000);
+    const erros = coletarErrosDeJs(page);
+
+    await entrar(page, E2E_EMAIL!, E2E_PASSWORD!);
+
+    await page.goto('/minhas-missoes');
+    await expect(page).toHaveURL(/\/minhas-missoes$/);
+    await expect(page.getByRole('heading', { name: 'Minhas missões' }).first()).toBeVisible({ timeout: 20000 });
+
+    await page.goto('/ponto');
+    await expect(page).toHaveURL(/\/ponto$/);
+    await expect(page.getByRole('heading', { name: 'Controle de ponto' }).first()).toBeVisible({ timeout: 20000 });
+
+    await page.goto('/loja');
+    await expect(page).toHaveURL(/\/loja$/);
+    await expect(page.getByRole('heading', { name: 'Loja' }).first()).toBeVisible({ timeout: 20000 });
+
+    await page.goto('/');
+    await expect(page.getByRole('region', { name: 'Estatísticas do usuário' })).toBeVisible({ timeout: 20000 });
+
+    await expect
+      .poll(() => erros, { message: 'erro de JavaScript nao capturado em missoes, ponto, loja ou painel' })
+      .toEqual([]);
+
+    await signOutFromServer(page);
+  });
 });
