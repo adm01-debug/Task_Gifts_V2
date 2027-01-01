@@ -5,10 +5,10 @@
   "vitest",
   "playwright"
  ],
- "total": 793,
+ "total": 796,
  "por_tipo": {
   "contrato": 4,
-  "e2e": 5,
+  "e2e": 8,
   "pytest": 2,
   "unit": 778
  },
@@ -22,12 +22,12 @@
    "arquivos": 14
   },
   {
-   "padrao": "co-localizado (__tests__)",
-   "arquivos": 7
+   "padrao": "tests/",
+   "arquivos": 9
   },
   {
-   "padrao": "tests/",
-   "arquivos": 6
+   "padrao": "co-localizado (__tests__)",
+   "arquivos": 7
   }
  ],
  "arquivos": [
@@ -7167,9 +7167,16 @@
    "casos": 4
   },
   {
+   "arquivo": "tests/e2e/_apoio/leitura-do-banco.ts",
+   "tipo": "e2e",
+   "linhas": 75,
+   "testa": [],
+   "casos": 0
+  },
+  {
    "arquivo": "tests/e2e/_apoio/sessao.ts",
    "tipo": "e2e",
-   "linhas": 65,
+   "linhas": 126,
    "testa": [],
    "casos": 0
   },
@@ -7179,6 +7186,20 @@
    "linhas": 111,
    "testa": [],
    "casos": 3
+  },
+  {
+   "arquivo": "tests/e2e/e456-regra.spec.ts",
+   "tipo": "e2e",
+   "linhas": 295,
+   "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "tests/e2e/e513-valores.spec.ts",
+   "tipo": "e2e",
+   "linhas": 316,
+   "testa": [],
+   "casos": 6
   },
   {
    "arquivo": "tests/e2e/happy-paths.spec.ts",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c48254dfcafc7d8cf5acfa7261f8c81fa4e12c43",
+  "commit": "fb94565924ac9bf4978d6a55ad879f935fd05dd1",
   "branch": "main",
-  "data_commit": "2027-01-01T08:30:04-03:00",
+  "data_commit": "2027-01-01T09:35:42-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "fb94565",
+    "data": "2027-01-01",
+    "assunto": "test(e513): compara o valor exibido em missoes, ponto, loja e painel com o banco (#1319)"
+   },
    {
     "sha": "c48254d",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "69f2f49",
     "data": "2026-12-31",
     "assunto": "test(e513): horas de treino e relatorio executivo com prova que roda na suite (#1293)"
-   },
-   {
-    "sha": "be1716c",
-    "data": "2026-12-31",
-    "assunto": "docs(garimpo): inventario refeito com os 334 arquivos apagados e o destino de cada achado (#1292)"
    }
   ],
-  "arquivos_mudados_7d": 989,
+  "arquivos_mudados_7d": 994,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2726,
-  "arquivos_codigo": 2010,
-  "linhas_codigo": 338160,
+  "arquivos_total": 2729,
+  "arquivos_codigo": 2013,
+  "linhas_codigo": 338907,
   "rotas": 99,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 262,
   "migrations": 430,
   "cron_jobs": 49,
-  "testes": 793,
+  "testes": 796,
   "workflows": 8,
   "scripts": 91,
   "docs_md": 130
@@ -455,8 +455,8 @@
    "linhas": 63
   },
   "tests/e2e": {
-   "arquivos": 5,
-   "linhas": 408
+   "arquivos": 8,
+   "linhas": 1155
   },
   "vite.config.ts": {
    "arquivos": 1,
@@ -571,7 +571,7 @@
  ],
  "qualidade": {
   "any": 1513,
-  "console_log": 89,
+  "console_log": 92,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 6,

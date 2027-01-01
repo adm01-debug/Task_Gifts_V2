@@ -24,7 +24,7 @@
   "testes": [
    "co-localizado (*.test) (762)",
    "outro (14)",
-   "co-localizado (__tests__) (7)"
+   "tests/ (9)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(e513): compara o valor exibido em missoes, ponto, loja e painel com o banco (#1319)",
    "chore: fecha #1315 e #1316 entregues juntas na #1321 (#1322)",
    "chore: atualiza o grafo do Graphify [auto] (#1320)",
    "test(e513): prova logada de missoes, ponto, loja e painel sem erro de JS (#1314)",
-   "fix(banco): desfazer do registro de liberacoes roda em transacao (#1313)",
-   "feat(admin): resgata registro permanente de liberacoes de banco (ramo esquecido) (#1312)"
+   "fix(banco): desfazer do registro de liberacoes roda em transacao (#1313)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

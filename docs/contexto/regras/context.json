@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c48254dfcafc7d8cf5acfa7261f8c81fa4e12c43",
+  "sha": "fb94565924ac9bf4978d6a55ad879f935fd05dd1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2027-01-01 12:17 UTC",
-  "files_total": 2743,
-  "code_files": 2542,
-  "code_lines": 414746
+  "generated_at": "2027-01-01 12:36 UTC",
+  "files_total": 2746,
+  "code_files": 2545,
+  "code_lines": 415493
  },
  "version": "1.3.2",
- "facts_hash": "248a107938070f40",
+ "facts_hash": "df9285d564f12bdb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -210,7 +210,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1026,
+   ".ts": 1029,
    ".tsx": 954,
    ".sql": 525,
    ".mjs": 28,
@@ -66628,11 +66628,12 @@
   },
   {
    "module": "tests",
-   "files": 6,
-   "lines": 471,
+   "files": 9,
+   "lines": 1218,
    "tables": [],
    "exports": [
-    "sessao.ts: E2E_EMAIL, E2E_PASSWORD, HAS_CREDENTIALS, entrar, signOutFromServer"
+    "leitura-do-banco.ts: chamarLeitura, entrarPorSenha, sair",
+    "sessao.ts: E2E_EMAIL, E2E_PASSWORD, HAS_CREDENTIALS, entrar, CredenciaisDaSessao, credenciaisDaSessao"
    ],
    "docs": [],
    "deps": [
@@ -66644,9 +66645,12 @@
    "file_list": [
     "tests/auth-flow.spec.ts",
     "tests/e2e/autenticado.spec.ts",
+    "tests/e2e/e456-regra.spec.ts",
+    "tests/e2e/e513-valores.spec.ts",
     "tests/e2e/happy-paths.spec.ts",
     "tests/e2e/larguras.spec.ts",
     "tests/e2e/smoke.spec.ts",
+    "tests/e2e/_apoio/leitura-do-banco.ts",
     "tests/e2e/_apoio/sessao.ts"
    ]
   }
@@ -70228,16 +70232,20 @@
    ],
    "E2E_EMAIL": [
     "playwright.config.ts",
+    "tests/e2e/_apoio/leitura-do-banco.ts",
     "tests/e2e/_apoio/sessao.ts"
    ],
    "E2E_PASSWORD": [
     "playwright.config.ts",
+    "tests/e2e/_apoio/leitura-do-banco.ts",
     "tests/e2e/_apoio/sessao.ts"
    ],
    "E2E_SUPABASE_ANON_KEY": [
+    "tests/e2e/_apoio/leitura-do-banco.ts",
     "tests/e2e/_apoio/sessao.ts"
    ],
    "E2E_SUPABASE_URL": [
+    "tests/e2e/_apoio/leitura-do-banco.ts",
     "tests/e2e/_apoio/sessao.ts"
    ],
    "EVOLUTION_API_FLAVOR": [
@@ -130977,6 +130985,22 @@
    {
     "file": "tests/e2e/autenticado.spec.ts",
     "name": "abre minhas missoes, ponto, a loja e o meu painel sem erro de JS"
+   },
+   {
+    "file": "tests/e2e/e456-regra.spec.ts",
+    "name": "E456 - regra de peso, natureza do atraso e bonus"
+   },
+   {
+    "file": "tests/e2e/e456-regra.spec.ts",
+    "name": "a tela mostra a regra do banco e o calculo publicado bate com a conta a mao"
+   },
+   {
+    "file": "tests/e2e/e513-valores.spec.ts",
+    "name": "E513 - valor exibido igual ao banco"
+   },
+   {
+    "file": "tests/e2e/e513-valores.spec.ts",
+    "name": "missao, saldo, ponto, loja e versao conferem com o banco"
    },
    {
     "file": "tests/e2e/happy-paths.spec.ts",
@@ -224241,6 +224265,57 @@
     "abre minhas missoes, ponto, a loja e o meu painel sem erro de JS"
    ]
   },
+  "tests/e2e/e456-regra.spec.ts": {
+   "path": "tests/e2e/e456-regra.spec.ts",
+   "lines": 295,
+   "is_test": true,
+   "rule_comments": [
+    "* E456: a regra de peso por tarefa, natureza do atraso e bonus que a tela de",
+    "* Somente leitura: entra com a conta de teste (RLS de colaborador), le",
+    "3b. Regra por natureza do atraso: cada natureza tem que aparecer na"
+   ],
+   "temporal": [
+    ".poll(async () => (await tabela.locator(\"tbody tr\").count()), { timeout: 30_000 })",
+    ".poll(async () => normalizar(await aba.innerText()), { timeout: 30_000 })",
+    "await expect(aba, \"calculadora do atraso nao abriu\").toBeVisible({ timeout: 30_000 });",
+    "await expect(opcao, `natureza ${n.grau} (${n.rotulo}) nao aparece na calculadora publicada`).toBeVisible({ timeout: 15_000 });",
+    "await expect(tabela, \"tabela de pesos nao apareceu\").toBeVisible({ timeout: 30_000 });"
+   ],
+   "tests": [
+    "E456 - regra de peso, natureza do atraso e bonus",
+    "a tela mostra a regra do banco e o calculo publicado bate com a conta a mao"
+   ]
+  },
+  "tests/e2e/e513-valores.spec.ts": {
+   "path": "tests/e2e/e513-valores.spec.ts",
+   "lines": 316,
+   "is_test": true,
+   "rule_comments": [
+    "um prazo curto depois de `goto`.",
+    "Le o painel ate os cartoes mostrarem o banco, ou o prazo acabar.",
+    "\"50 unid.\" nao pode casar com \"150 unid.\": a fronteira e o inicio ou"
+   ],
+   "temporal": [
+    ").toContainText(\"Nenhuma miss\", { timeout: 20000 });",
+    ").toContainText(String(sequencia.current_streak), { timeout: 15000 });",
+    ").toContainText(`Conclu das (${concluidas})`, { timeout: 20000 });",
+    ").toContainText(`Em andamento (${emAndamento})`, { timeout: 20000 });",
+    ").toHaveCount(0, { timeout: 30000 });",
+    ".poll(async () => cartoes.count(), { message: \"cartoes da loja nao carregaram\", timeout: 30000 })",
+    "await expect(page.getByRole(\"heading\", { name: \"Loja\" }).first()).toBeVisible({ timeout: 20000 });",
+    "await expect(page.getByRole(\"heading\", { name: /Controle de ponto/ }).first()).toBeVisible({ timeout: 20000 });",
+    "await expect(page.getByRole(\"heading\", { name: /Minhas/ }).first()).toBeVisible({ timeout: 20000 });",
+    "await expect(page.locator(\"#stats-heading\")).toBeAttached({ timeout: 60000 });",
+    "await expect(page.locator(\"main .animate-pulse\")).toHaveCount(0, { timeout: 30000 });",
+    "await expect(rodape, \"rodape com a versao nao apareceu\").toBeVisible({ timeout: 30000 });",
+    "timeout: 20000,",
+    "{ message: \"cartoes da loja ainda sem o preco do banco\", timeout: 30000 },"
+   ],
+   "tests": [
+    "E513 - valor exibido igual ao banco",
+    "missao, saldo, ponto, loja e versao conferem com o banco"
+   ]
+  },
   "tests/e2e/happy-paths.spec.ts": {
    "path": "tests/e2e/happy-paths.spec.ts",
    "lines": 56,
@@ -224300,15 +224375,40 @@
     "/auth tem landmark e labels"
    ]
   },
+  "tests/e2e/_apoio/leitura-do-banco.ts": {
+   "path": "tests/e2e/_apoio/leitura-do-banco.ts",
+   "lines": 75,
+   "is_test": true,
+   "exports": [
+    "function chamarLeitura",
+    "function entrarPorSenha",
+    "function sair"
+   ],
+   "env": [
+    "E2E_EMAIL",
+    "E2E_PASSWORD",
+    "E2E_SUPABASE_ANON_KEY",
+    "E2E_SUPABASE_URL"
+   ],
+   "errors": [
+    "chamarLeitura ${funcao}: HTTP ${res.status}",
+    "entrarPorSenha: HTTP ${res.status}",
+    "entrarPorSenha: resposta sem access_token/user",
+    "sair: logout respondeu HTTP ${res.status}"
+   ]
+  },
   "tests/e2e/_apoio/sessao.ts": {
    "path": "tests/e2e/_apoio/sessao.ts",
-   "lines": 65,
+   "lines": 126,
    "is_test": true,
    "exports": [
     "const E2E_EMAIL",
     "const E2E_PASSWORD",
     "const HAS_CREDENTIALS",
     "function entrar",
+    "interface CredenciaisDaSessao",
+    "function credenciaisDaSessao",
+    "function lerDoBanco",
     "function signOutFromServer"
    ],
    "env": [
@@ -224318,8 +224418,22 @@
     "E2E_SUPABASE_URL"
    ],
    "errors": [
+    "credenciaisDaSessao: /auth/v1/user respondeu HTTP ${res.status}",
+    "credenciaisDaSessao: /auth/v1/user sem id",
+    "credenciaisDaSessao: falta access_token ou credenciais E2E_SUPABASE_URL/ANON_KEY",
+    "lerDoBanco ${caminho}: HTTP ${res.status}",
     "signOutFromServer: falta access_token ou credenciais E2E_SUPABASE_URL/ANON_KEY",
     "signOutFromServer: logout respondeu HTTP ${res.status}"
+   ],
+   "rule_comments": [
+    "* Leitura publica do PostgREST: apenas GET. Roda no Node, fora do navegador"
+   ],
+   "calc_fns": [
+    {
+     "name": "credenciaisDaSessao",
+     "params": "page: Page",
+     "body": "const accessToken = await page.evaluate(() => { for (const key of Object.keys(localStorage)) { if (!key.includes('-auth-token')) continue; try { const parsed = JSON.parse(localStorage.getItem(key)!); if (parsed?.access_token) return parsed.access_token as string; } catch { /* ignore */ } } return null; }); const url = process.env.E2E_SUPABASE_URL ?? ''; const anonKey = process.env.E2E_SUPABASE_ANON_KEY ?? ''; if (!accessToken || !url || !anonKey) { throw new Error('credenciaisDaSessao: falta acc …"
+    }
    ],
    "temporal": [
     "await page.waitForURL(/\\/$/, { timeout: 20000 });"
@@ -224327,10 +224441,23 @@
   }
  },
  "git": {
-  "sha": "c48254dfcafc7d8cf5acfa7261f8c81fa4e12c43",
+  "sha": "fb94565924ac9bf4978d6a55ad879f935fd05dd1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "fb94565",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "test(e513): compara o valor exibido em missoes, ponto, loja e painel com o banco (#1319)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "tests/e2e/_apoio/leitura-do-banco.ts",
+     "tests/e2e/_apoio/sessao.ts",
+     "tests/e2e/e456-regra.spec.ts",
+     "tests/e2e/e513-valores.spec.ts"
+    ]
+   },
    {
     "sha": "c48254d",
     "date": "2027-01-01",
@@ -224736,53 +224863,6 @@
      "scripts/db-tests/missao-e-kudos-sem-forja.sql",
      "scripts/db-tests/sugestao.yml"
     ]
-   },
-   {
-    "sha": "a4855b8",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(design): margem lateral volta em 33 telas que encostavam na borda (#1286)",
-    "files": [
-     "src/components/navigation/PageContainer.tsx",
-     "src/components/navigation/PageShell.tsx",
-     "src/lib/larguraDaPagina.ts",
-     "src/pages/Achievements.tsx",
-     "src/pages/AdminPanel.tsx",
-     "src/pages/AdminSaudeNavegacao.tsx",
-     "src/pages/AdminTelemetria.tsx",
-     "src/pages/ApiKeysAdmin.tsx",
-     "src/pages/Attendance.tsx",
-     "src/pages/AuditLogs.tsx",
-     "src/pages/BIDashboard.tsx",
-     "src/pages/ChavesIndicadores360.tsx",
-     "src/pages/Checkins.tsx",
-     "src/pages/ClimateSurveyAdmin.tsx",
-     "src/pages/ClimateSurveys.tsx",
-     "src/pages/DailyQuiz.tsx",
-     "src/pages/DemographicAttributesAdmin.tsx",
-     "src/pages/Duels.tsx",
-     "src/pages/EngagementReports.tsx",
-     "src/pages/Feedback.tsx",
-     "src/pages/Goals.tsx",
-     "src/pages/Index.tsx",
-     "src/pages/Leagues.tsx",
-     "src/pages/LearningTrails.tsx",
-     "src/pages/ManagerDashboard.tsx",
-     "src/pages/Mentoria.tsx",
-     "src/pages/MissoesDepartamentoAdmin.tsx",
-     "src/pages/Pdi.tsx",
-     "src/pages/PermissionsAdmin.tsx",
-     "src/pages/PersonalStats.tsx",
-     "src/pages/Profile.tsx",
-     "src/pages/QuestBuilder.tsx",
-     "src/pages/RealTimeAnalytics.tsx",
-     "src/pages/Shop.tsx",
-     "src/pages/ShopAdmin.tsx",
-     "src/pages/SocialFeed.tsx",
-     "src/pages/TrailDetail.tsx",
-     "src/pages/WagerQuestionAdminPage.tsx",
-     "src/test/containerUnicoA22.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -224819,14 +224899,6 @@
     2
    ],
    [
-    "src/pages/AdminPanel.tsx",
-    2
-   ],
-   [
-    "src/pages/WagerQuestionAdminPage.tsx",
-    2
-   ],
-   [
     "src/test/semExportacaoDeRelatorio.test.ts",
     2
    ],
@@ -224835,12 +224907,24 @@
     2
    ],
    [
-    "src/components/navigation/PageShell.tsx",
-    2
+    ".github/workflows/ci.yml",
+    1
    ],
    [
-    "src/pages/Shop.tsx",
-    2
+    "tests/e2e/_apoio/leitura-do-banco.ts",
+    1
+   ],
+   [
+    "tests/e2e/_apoio/sessao.ts",
+    1
+   ],
+   [
+    "tests/e2e/e456-regra.spec.ts",
+    1
+   ],
+   [
+    "tests/e2e/e513-valores.spec.ts",
+    1
    ],
    [
     "src/test/oneOnOnePreparationService.test.ts",
@@ -224860,10 +224944,6 @@
    ],
    [
     "scripts/db-audit/migration-pendentes.json",
-    1
-   ],
-   [
-    "src/components/search/destinosDaBusca.ts",
     1
    ]
   ]

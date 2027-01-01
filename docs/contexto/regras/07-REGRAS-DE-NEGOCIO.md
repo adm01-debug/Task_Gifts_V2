@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c48254dfca` · branch `main` · 2027-01-01 12:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fb94565924` · branch `main` · 2027-01-01 12:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4214,7 +4214,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 | `manager` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 
-## K. Testes como especificação (6800 testes em 774 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6804 testes em 776 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4518,7 +4518,7 @@ _nenhum item encontrado_
 | `src/components/gamification/__tests__/ColecaoDeSelos.test.tsx` | 6 | ColecaoDeSelos · mostra esqueleto de carregamento enquanto o catalogo nao chega · mostra o erro quando o catalogo falha · nao ocupa espaco quando nao ha selo nem titulo cadastrado … |
 | `src/pages/__tests__/Auth.test.tsx` | 6 | Auth — login · submit válido chama supabase.auth.signInWithPassword (não o signIn do hook) · credencial inválida mostra erro inline e toast · senha curta é barrada pela validação local, sem chamar o Supabase … |
 | `src/test/actionPlanGeneratorService.test.ts` | 6 | actionPlanGeneratorService · envia os parâmetros e devolve o id do plano · encaminha departamento e janela informados · recusa fator vazio sem chamar a RPC … |
-| … +474 linhas — lista completa em `context.json` | | |
+| … +476 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
