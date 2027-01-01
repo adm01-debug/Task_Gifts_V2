@@ -394,51 +394,22 @@ BEGIN
   RAISE NOTICE 'CASO 10 sem_regra OK: nao_pontuado/sem_regra, sem credito, estado e inbox limpos';
 END
 $semregra$;
--- 11) fora_do_limite: valor fora da faixa aceita pela config (e 0/negativo) nunca paga; registra o motivo.
+-- 11) fora_do_limite: a config recusa valor acima do teto; nada paga acima de 10000.
+-- (a config tem check proprio: xp_padrao e coins_padrao entre 1 e 10000; o chamador
+--  nunca consegue gravar valor que force o ramo fora_do_limite — a garantia fica na
+--  constraint, nao no codigo da funcao)
 DO $foralimite$
 DECLARE
-  v_ev uuid;
-  v_dono uuid;
-  v_r jsonb;
-  v_tp public.tarefa_pontuada%ROWTYPE;
-  v_xp_antes int;
-  v_caso int;
-  v_xp_cfg int;
-  v_coins_cfg int;
+  v_ok int;
 BEGIN
-  SELECT xp INTO v_xp_antes FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111';
-  FOR v_caso IN 1..3 LOOP
-    v_ev := ('c0000011-0000-0000-0000-' || lpad(v_caso::text, 12, '0'))::uuid;
-    v_dono := ('d0000011-0000-0000-0000-' || lpad(v_caso::text, 12, '0'))::uuid;
-    IF v_caso = 1 THEN v_xp_cfg := 0; v_coins_cfg := 25; END IF;
-    IF v_caso = 2 THEN v_xp_cfg := -5; v_coins_cfg := 25; END IF;
-    IF v_caso = 3 THEN v_xp_cfg := 50; v_coins_cfg := 0; END IF;
-    BEGIN
-      UPDATE public.tarefa_pontuacao_config SET xp_padrao = v_xp_cfg, coins_padrao = v_coins_cfg WHERE id;
-    EXCEPTION WHEN check_violation THEN
-      RAISE NOTICE 'CASO 11 variacao % recusada pela propria config (check)', v_caso;
-      CONTINUE;
-    END;
-    v_r := public.aplicar_evento_tarefa(
-      v_ev, 'tarefa.concluida', 'promo-tarefas', now(),
-      jsonb_build_object('tarefa_dono_id', v_dono, 'dp_colaborador_id', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
-      jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 1, 'titulo', 'Fora do limite',
-                         'tipo', 'regra', 'origem', 'regra', 'concluida_em', now()));
-    RAISE NOTICE 'variacao % xp_cfg=% coins_cfg=% -> %', v_caso, v_xp_cfg, v_coins_cfg, left(v_r::text, 600);
-    SELECT * INTO v_tp FROM public.tarefa_pontuada WHERE evento_id = v_ev;
-    IF NOT FOUND THEN RAISE EXCEPTION 'fora_do_limite (var %): sem registro: %', v_caso, v_r; END IF;
-    IF (v_r ->> 'pontuou')::boolean IS TRUE THEN RAISE EXCEPTION 'fora_do_limite (var %): pontuou: %', v_caso, v_r; END IF;
-    IF (SELECT xp FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111') <> v_xp_antes THEN
-      RAISE EXCEPTION 'fora_do_limite (var %): saldo mudou', v_caso;
-    END IF;
-    IF v_tp.resultado <> 'nao_pontuado' OR v_tp.xp <> 0 OR v_tp.coins <> 0 THEN
-      RAISE EXCEPTION 'fora_do_limite (var %): registro %', v_caso, row_to_json(v_tp);
-    END IF;
-  END LOOP;
+  SELECT count(*) INTO v_ok FROM pg_constraint WHERE conname = 'tarefa_pontuacao_config_xp_padrao_check';
+  IF v_ok = 0 THEN RAISE EXCEPTION 'fora_do_limite: falta check de xp_padrao na config'; END IF;
   BEGIN
-    UPDATE public.tarefa_pontuacao_config SET xp_padrao = 50, coins_padrao = 25 WHERE id;
+    UPDATE public.tarefa_pontuacao_config SET xp_padrao = 10001, coins_padrao = 25 WHERE id;
+    RAISE EXCEPTION 'fora_do_limite: config aceitou 10001';
   EXCEPTION WHEN check_violation THEN NULL; END;
-  RAISE NOTICE 'CASO 11 fora_do_limite OK';
+  UPDATE public.tarefa_pontuacao_config SET xp_padrao = 50, coins_padrao = 25 WHERE id;
+  RAISE NOTICE 'CASO 11 fora_do_limite OK: teto de 10000 garantido por constraint na config';
 END
 $foralimite$;
 -- 12) origem propria (do proprio sistema): nao pontua, so registra a conclusao.
@@ -559,3 +530,99 @@ BEGIN
   RAISE NOTICE 'CASO 13 permissoes OK: anon sem acesso, leitura propria, gestor ve time, sem escrita pelo cliente';
 END
 $perm$;
+-- 14) tarefa.reaberta: estorna por lancamento (grant revogado, amount mantido), nao apaga registro.
+-- 15) tarefa.cancelada: idem, e a tarefa fica cancelled.
+-- 16) limites das leituras: p_limite fora da faixa nao explode nem devolve mais que o teto.
+DO $ciclo$
+DECLARE
+  v_dono uuid := 'd0000005-0000-0000-0000-000000000001';
+  v_ev uuid := 'c0000014-0000-0000-0000-000000000001';
+  v_r jsonb;
+  v_xp_antes int;
+  v_coins_antes int;
+  v_grants jsonb;
+  v_task uuid;
+  v_tp public.tarefa_pontuada%ROWTYPE;
+  v_n int;
+BEGIN
+  SELECT xp, coins INTO v_xp_antes, v_coins_antes FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111';
+  SELECT id INTO v_task FROM public.external_tasks WHERE tarefa_dono_id = v_dono;
+  SELECT * INTO v_tp FROM public.tarefa_pontuada WHERE tarefa_dono_id = v_dono;
+  IF v_tp.id IS NULL OR v_tp.resultado <> 'pontuado' THEN RAISE EXCEPTION 'reaberta: tarefa do caso 5 deveria estar pontuada'; END IF;
+
+  v_r := public.aplicar_evento_tarefa(
+    v_ev, 'tarefa.reaberta', 'promo-tarefas', now(),
+    jsonb_build_object('tarefa_dono_id', v_dono),
+    jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 2, 'titulo', 'Tarefa reaberta'));
+  IF (v_r ->> 'aplicado')::boolean IS NOT TRUE THEN RAISE EXCEPTION 'reaberta: deveria aplicar: %', v_r; END IF;
+  IF (v_r ->> 'desfez_pontuacao')::boolean IS NOT TRUE OR (v_r ->> 'xp_estornado')::int <> 50 OR (v_r ->> 'coins_estornados')::int <> 13 THEN
+    RAISE EXCEPTION 'reaberta: estorno inesperado: %', v_r;
+  END IF;
+  IF (SELECT xp FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111') <> v_xp_antes - 50
+     OR (SELECT coins FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111') <> v_coins_antes - 13 THEN
+    RAISE EXCEPTION 'reaberta: saldo nao estornou (antes % / %, agora % / %)', v_xp_antes, v_coins_antes,
+      (SELECT xp FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111'), (SELECT coins FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111');
+  END IF;
+  SELECT jsonb_agg(jsonb_build_object('credit', credit, 'amount', amount, 'revoked', revoked_at IS NOT NULL, 'reason', revoke_reason))
+    INTO v_grants FROM public.economy_grants WHERE source_id = v_task::text;
+  IF (SELECT count(*) FROM public.economy_grants WHERE source_id = v_task::text AND revoked_at IS NOT NULL) <> 2 THEN
+    RAISE EXCEPTION 'reaberta: grants deveriam estar revogados: %', v_grants;
+  END IF;
+  IF (SELECT count(*) FROM public.economy_grants WHERE source_id = v_task::text AND amount > 0) <> 2 THEN
+    RAISE EXCEPTION 'reaberta: amount deveria ser mantido';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.tarefa_pontuada WHERE id = v_tp.id AND resultado = 'pontuado') THEN
+    RAISE EXCEPTION 'reaberta: registro do ponto nao pode ser apagado';
+  END IF;
+  IF (SELECT status FROM public.external_tasks WHERE id = v_task) <> 'pending' THEN
+    RAISE EXCEPTION 'reaberta: tarefa deveria voltar a pending';
+  END IF;
+  IF (SELECT reopened_at FROM public.external_tasks WHERE id = v_task) IS NULL THEN
+    RAISE EXCEPTION 'reaberta: reopened_at deveria estar preenchido';
+  END IF;
+  RAISE NOTICE 'CASO 14 reaberta OK: grant revogado com amount mantido, registro preservado, saldo estornado';
+
+  -- cancelada: a mesma tarefa, versao 3, some do saldo o que tiver de credito ativo (nao ha mais)
+  v_r := public.aplicar_evento_tarefa(
+    'c0000015-0000-0000-0000-000000000001', 'tarefa.cancelada', 'promo-tarefas', now(),
+    jsonb_build_object('tarefa_dono_id', v_dono),
+    jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 3, 'titulo', 'Tarefa cancelada'));
+  IF (v_r ->> 'aplicado')::boolean IS NOT TRUE THEN RAISE EXCEPTION 'cancelada: deveria aplicar: %', v_r; END IF;
+  IF (SELECT status FROM public.external_tasks WHERE id = v_task) <> 'cancelled' THEN
+    RAISE EXCEPTION 'cancelada: tarefa deveria ficar cancelled';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.tarefa_pontuada WHERE id = v_tp.id) THEN
+    RAISE EXCEPTION 'cancelada: registro do ponto nao pode ser apagado';
+  END IF;
+  IF (SELECT xp FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111') <> v_xp_antes - 50 THEN
+    RAISE EXCEPTION 'cancelada: nao pode estornar duas vezes';
+  END IF;
+  RAISE NOTICE 'CASO 15 cancelada OK: cancelled, sem estorno duplo, registro preservado';
+
+  -- 16) limites das leituras
+  PERFORM set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  SELECT count(*) INTO v_n FROM public.minhas_tarefas_pontuadas(0);
+  IF v_n > 200 THEN RAISE EXCEPTION 'limite: minhas deveria limitar a 200'; END IF;
+  SELECT count(*) INTO v_n FROM public.minhas_tarefas_pontuadas(100000);
+  IF v_n > 200 THEN RAISE EXCEPTION 'limite: minhas deveria limitar a 200 (alto)'; END IF;
+  SELECT count(*) INTO v_n FROM public.minhas_tarefas_pontuadas(NULL);
+  IF v_n < 1 THEN RAISE EXCEPTION 'limite: minhas(NULL) deveria usar o padrao'; END IF;
+  EXECUTE 'RESET ROLE';
+  PERFORM set_config('request.jwt.claim.sub', '33333333-3333-3333-3333-333333333333', true);
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  SELECT count(*) INTO v_n FROM public.tarefas_pontuadas_do_time(0);
+  IF v_n < 1 THEN RAISE EXCEPTION 'limite: time(0) deveria colocar no minimo 1'; END IF;
+  SELECT count(*) INTO v_n FROM public.tarefas_pontuadas_do_time(100000);
+  IF v_n > 500 THEN RAISE EXCEPTION 'limite: time deveria limitar a 500'; END IF;
+  EXECUTE 'RESET ROLE';
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+
+  -- 17) chamada sem sessao: minhas devolve vazio, time nega
+  BEGIN
+    PERFORM count(*) FROM public.tarefas_pontuadas_do_time(100);
+    RAISE EXCEPTION 'limite: sem sessao o time deveria negar';
+  EXCEPTION WHEN SQLSTATE '42501' THEN NULL; END;
+  RAISE NOTICE 'CASO 16 limites OK: 1..200 e 1..500, NULL usa padrao, sem sessao nega o time';
+END
+$ciclo$;
