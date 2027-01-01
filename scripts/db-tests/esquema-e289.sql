@@ -99,6 +99,10 @@ CREATE TABLE IF NOT EXISTS public.economy_grants (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 
+ALTER TABLE public.economy_grants ADD COLUMN IF NOT EXISTS revoked_at timestamptz;
+ALTER TABLE public.economy_grants ADD COLUMN IF NOT EXISTS revoke_reason text;
+CREATE UNIQUE INDEX IF NOT EXISTS economy_grants_user_kind_source_credit_idx ON public.economy_grants (user_id, kind, source_id, credit);
+
 CREATE TABLE IF NOT EXISTS public.task_penalties (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
@@ -114,13 +118,14 @@ CREATE TABLE IF NOT EXISTS public.task_penalties (
 -- proposito, o ensaio mede o valor base.
 CREATE TABLE IF NOT EXISTS public.user_combos (
   user_id uuid,
-  data date,
-  multiplicador numeric DEFAULT 1,
-  combo_atual integer DEFAULT 0
+  combo_date date,
+  actions_count integer DEFAULT 0,
+  max_multiplier_reached numeric DEFAULT 1,
+  last_action_at timestamptz,
+  total_bonus_xp integer DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS public.user_power_ups (
   user_id uuid,
-  ativo boolean DEFAULT false,
-  multiplicador numeric DEFAULT 1,
-  expira_em timestamptz
+  multiplier numeric DEFAULT 1,
+  expires_at timestamptz
 );

@@ -664,6 +664,7 @@ BEGIN
 
   RETURN jsonb_build_object('aplicado', true, 'motivo', 'aplicado') || v_efeito;
 END;
+$fn$;
 
 COMMENT ON FUNCTION public.aplicar_evento_tarefa(uuid, text, text, timestamptz, jsonb, jsonb) IS
   'Aplica um evento tarefa.* do kit promo-tarefas: inbox por evento_id, ordem por versao_dono, penalidade diaria de atraso, estorno por lancamento e registro do ponto (tarefa_pontuada) na mesma transacao. Unica porta de escrita dos eventos do kit.';
