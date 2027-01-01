@@ -1068,3 +1068,4 @@ CREATE TABLE public.task_penalties (
 );
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS xp integer NOT NULL DEFAULT 0;
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS updated_at timestamptz;
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS email text;

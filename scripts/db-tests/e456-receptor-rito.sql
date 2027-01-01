@@ -145,43 +145,44 @@ BEGIN
   RAISE NOTICE '4 ok: tarefa.reaberta preservou o dossie decidido';
 
   CREATE FUNCTION pg_temp.falha_ensaiada() RETURNS trigger LANGUAGE plpgsql AS $t$
+  DECLARE
+    v_alvo text := current_setting('ensaio.falha_dono4', true);
   BEGIN
-    IF NEW.tarefa_dono_id = v_dono4 THEN
+    IF NEW.tarefa_dono_id::text = v_alvo THEN
       RAISE EXCEPTION 'falha ensaiada do rito';
     END IF;
     RETURN NEW;
   END $t$;
+  PERFORM set_config('ensaio.falha_dono4', v_dono4::text, true);
   CREATE TRIGGER falha_ensaiada BEFORE INSERT ON public.atraso_pendente_do_gestor
     FOR EACH ROW EXECUTE FUNCTION pg_temp.falha_ensaiada();
   -- (5) o rito falhando nao derruba o evento: rito_erro no efeito e xp aplicado.
   -- O gatilho acima faz o INSERT do dossie da tarefa 4 estourar dentro do rito.
+  -- O rito so abre dossie para tarefa delegada: o evento da tarefa 4 declara
+  -- origem delegada como o kit faz.
   PERFORM set_config('request.jwt.claim.sub', v_gestor::text, true);
-  v_ev := public.aplicar_evento_tarefa(gen_random_uuid(), 'tarefa.atrasada', 'promo-tarefas', now(),
-    jsonb_build_object('tarefa_dono_id', v_dono3),
-    jsonb_build_object('sistema_dono', 'promo-tarefas', 'titulo', 'Tarefa 3', 'versao_dono', 2,
-                       'atraso_horas_uteis', 2, 'dia', now(), 'responsavel_id', v_ana,
-                       'responsavel_colaborador_id', v_ana));
-  SELECT * INTO v_atr FROM public.atraso_pendente_do_gestor WHERE tarefa_dono_id = v_dono3;
-  IF v_atr.id IS NULL THEN
-    RAISE EXCEPTION 'sem dossie para a tarefa 3 (efeito: %)', v_ev;
-  END IF;
-
   v_ev := public.aplicar_evento_tarefa(gen_random_uuid(), 'tarefa.atrasada', 'promo-tarefas', now(),
     jsonb_build_object('tarefa_dono_id', v_dono4),
     jsonb_build_object('sistema_dono', 'promo-tarefas', 'titulo', 'Tarefa 4', 'versao_dono', 2,
                        'atraso_horas_uteis', 2, 'dia', now(), 'responsavel_id', v_ana,
-                       'responsavel_colaborador_id', v_ana));
-  IF COALESCE(v_ev ->> 'aplicado', '') <> 'true' THEN
+                       'responsavel_colaborador_id', v_ana, 'origem', 'delegada'));
+  IF v_ev ->> 'rito_atraso_id' IS NOT NULL THEN
+    RAISE EXCEPTION 'rito da tarefa 4 devia falhar: %', v_ev;
+  END IF;
+  IF v_ev ->> 'aplicado' IS DISTINCT FROM 'true' THEN
     RAISE EXCEPTION 'rito quebrado derrubou o evento: %', v_ev;
   END IF;
   IF v_ev ->> 'rito_erro' IS NULL THEN
-    RAISE NOTICE 'SEM RITO: %', jsonb_pretty(v_ev) ;
+      RAISE EXCEPTION 'rito quebrado nao virou rito_erro: %', v_ev;
   END IF;
-  IF (v_ev ->> 'xp_penalty')::int IS DISTINCT FROM 50 THEN
+  IF (v_ev ->> 'xp_penalty')::int IS DISTINCT FROM 20 THEN
     RAISE EXCEPTION 'xp nao foi aplicado apesar do rito quebrado: %', v_ev;
   END IF;
-  RAISE NOTICE '5 ok: rito quebrado nao derruba o evento (aplicado=%, rito_erro=%, xp=%): %', v_ev ->> 'aplicado', left(v_ev ->> 'rito_erro', 60), v_ev ->> 'xp_penalty',
-    (SELECT CASE WHEN v_ev ->> 'aplicado' = 'true' AND v_ev ->> 'rito_erro' IS NOT NULL AND (v_ev ->> 'xp_penalty')::int = 50 THEN 'passou' ELSE 'FALHOU' END);
+  IF (SELECT count(*) FROM public.atraso_pendente_do_gestor WHERE tarefa_dono_id = v_dono4) <> 0 THEN
+    RAISE EXCEPTION 'dossie nasceu com o rito quebrado';
+  END IF;
+  RAISE NOTICE '5 ok: rito quebrado nao derruba o evento (aplicado=%, xp=%, rito_erro=%)',
+    v_ev ->> 'aplicado', v_ev ->> 'xp_penalty', left(v_ev ->> 'rito_erro', 60);
 END
 $prova$;
 
