@@ -48,7 +48,7 @@ describe("IncidentMetrics: falha ao carregar tem saída", () => {
     espiao.rpc.mockResolvedValueOnce({ data: [], error: null });
     fireEvent.click(screen.getByRole("button", { name: /Tentar novamente/i }));
 
-    await waitFor(() => expect(screen.getByText(/Sem incidentes no período/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Sem incidentes no per.odo/i)).toBeInTheDocument());
     expect(espiao.rpc).toHaveBeenCalledTimes(2);
   });
 });

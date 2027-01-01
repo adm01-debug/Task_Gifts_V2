@@ -162,7 +162,7 @@ function IncidentMetrics() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Select value={days} onValueChange={setDays}>
-            <SelectTrigger className="h-9 w-[9.5rem]"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="h-9 w-[9.5rem]" aria-label="Per?odo de an?lise"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="7">Últimos 7 dias</SelectItem>
               <SelectItem value="30">Últimos 30 dias</SelectItem>
@@ -248,7 +248,17 @@ function IncidentMetrics() {
               onRetry={() => void refetch()}
             />
           ) : filtered.length === 0 ? (
-            <div className="text-sm text-muted-foreground py-6 text-center">Sem incidentes no período.</div>
+            <div className="py-6">
+              <EmptyState
+                compact
+                title="Sem incidentes no per?odo"
+                description={
+                  days === "90"
+                    ? "Este j? ? o maior per?odo dispon?vel. Novos incidentes aparecem aqui quando forem registrados."
+                    : "Escolha um per?odo maior para ver os incidentes."
+                }
+              />
+            </div>
           ) : ehCelular ? (
             <ul className="space-y-3" aria-label="Detalhamento por semana e tipo">
               {filtered.map((r, i) => (
