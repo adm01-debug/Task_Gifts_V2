@@ -30,6 +30,15 @@ function coletarErrosDeJs(page: Page) {
   return erros;
 }
 
+/**
+ * Titulo aparece antes das consultas terminarem: enquanto carrega ha skeletons
+ * (animate-pulse). Espera os skeletons sumirem, para que o erro de JS na
+ * renderizacao dos dados aconteca antes de sair da tela e conferir os erros.
+ */
+async function esperarTelaCarregada(page: Page) {
+  await expect(page.locator('.animate-pulse')).toHaveCount(0, { timeout: 20000 });
+}
+
 test.describe('Autenticado - Task Gifts', () => {
   test.skip(!HAS_CREDENTIALS, 'Sem conta de teste dedicada (E2E_EMAIL/E2E_PASSWORD)');
 
@@ -67,26 +76,32 @@ test.describe('Autenticado - Task Gifts', () => {
     const erros = coletarErrosDeJs(page);
 
     await entrar(page, E2E_EMAIL!, E2E_PASSWORD!);
+    try {
+      await page.goto('/minhas-missoes');
+      await expect(page).toHaveURL(/\/minhas-missoes$/);
+      await expect(page.getByRole('heading', { name: 'Minhas missões' }).first()).toBeVisible({ timeout: 20000 });
+      await esperarTelaCarregada(page);
 
-    await page.goto('/minhas-missoes');
-    await expect(page).toHaveURL(/\/minhas-missoes$/);
-    await expect(page.getByRole('heading', { name: 'Minhas missões' }).first()).toBeVisible({ timeout: 20000 });
+      await page.goto('/ponto');
+      await expect(page).toHaveURL(/\/ponto$/);
+      await expect(page.getByRole('heading', { name: 'Controle de ponto' }).first()).toBeVisible({ timeout: 20000 });
+      await esperarTelaCarregada(page);
 
-    await page.goto('/ponto');
-    await expect(page).toHaveURL(/\/ponto$/);
-    await expect(page.getByRole('heading', { name: 'Controle de ponto' }).first()).toBeVisible({ timeout: 20000 });
+      await page.goto('/loja');
+      await expect(page).toHaveURL(/\/loja$/);
+      await expect(page.getByRole('heading', { name: 'Loja' }).first()).toBeVisible({ timeout: 20000 });
+      await esperarTelaCarregada(page);
 
-    await page.goto('/loja');
-    await expect(page).toHaveURL(/\/loja$/);
-    await expect(page.getByRole('heading', { name: 'Loja' }).first()).toBeVisible({ timeout: 20000 });
+      await page.goto('/');
+      await expect(page.getByRole('region', { name: 'Estatísticas do usuário' })).toBeVisible({ timeout: 20000 });
 
-    await page.goto('/');
-    await expect(page.getByRole('region', { name: 'Estatísticas do usuário' })).toBeVisible({ timeout: 20000 });
-
-    await expect
-      .poll(() => erros, { message: 'erro de JavaScript nao capturado em missoes, ponto, loja ou painel' })
-      .toEqual([]);
-
-    await signOutFromServer(page);
+      await expect
+        .poll(() => erros, { message: 'erro de JavaScript nao capturado em missoes, ponto, loja ou painel' })
+        .toEqual([]);
+    } finally {
+      // Logout tambem no caminho de falha: nao deixa sessao de teste orfa no
+      // servidor. Se o logout falhar, o erro dele sobe se o teste passou.
+      await signOutFromServer(page);
+    }
   });
 });
