@@ -131,3 +131,148 @@ CREATE TABLE IF NOT EXISTS public.user_power_ups (
   multiplier numeric DEFAULT 1,
   expires_at timestamptz
 );
+
+-- ---------------------------------------------------------------------------
+-- O que `20261294000000_receptor_tarefas_do_kit.sql` le em
+-- `economy_reward_source`. A E289 troca `aplicar_evento_tarefa`, que e criada
+-- naquela migration: para ensaiar a E289 sozinha, as tabelas de origem do
+-- credito precisam existir (vazias) e os tipos que ela usa tambem.
+-- ---------------------------------------------------------------------------
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+CREATE TABLE IF NOT EXISTS public.achievements (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  xp_reward integer DEFAULT 0,
+  coin_reward integer DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS public.user_achievements (
+  user_id uuid,
+  achievement_id uuid
+);
+CREATE TABLE IF NOT EXISTS public.seasonal_challenges (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  xp_reward integer DEFAULT 0,
+  coin_reward integer DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS public.user_seasonal_progress (
+  user_id uuid,
+  challenge_id uuid
+);
+CREATE TABLE IF NOT EXISTS public.custom_quests (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  xp_reward integer DEFAULT 0,
+  coin_reward integer DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS public.quest_assignments (
+  user_id uuid,
+  quest_id uuid
+);
+CREATE TABLE IF NOT EXISTS public.department_missions (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  xp_reward integer DEFAULT 0,
+  coin_reward integer DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS public.user_mission_progress (
+  user_id uuid,
+  mission_id uuid
+);
+CREATE TABLE IF NOT EXISTS public.sales_campaigns (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  xp_reward integer DEFAULT 0,
+  coin_reward integer DEFAULT 0,
+  bonus_percent integer DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS public.campaign_participants (
+  user_id uuid,
+  campaign_id uuid
+);
+CREATE TABLE IF NOT EXISTS public.weekly_challenges (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  xp_reward integer DEFAULT 0,
+  coin_reward integer DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS public.user_challenges (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid,
+  xp_reward integer DEFAULT 0,
+  coin_reward integer DEFAULT 0,
+  completed boolean DEFAULT false
+);
+CREATE TABLE IF NOT EXISTS public.direct_duels (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  challenger_id uuid,
+  opponent_id uuid,
+  winner_id uuid,
+  xp_reward integer DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS public.celebrations (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid,
+  xp_reward integer DEFAULT 0,
+  coin_reward integer DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS public.attendance_records (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid,
+  checked_in_at timestamptz
+);
+CREATE TABLE IF NOT EXISTS public.team_members (
+  user_id uuid,
+  department_id uuid
+);
+CREATE TABLE IF NOT EXISTS public.attendance_settings (
+  department_id uuid,
+  xp_punctual_checkin integer DEFAULT 15
+);
+CREATE TABLE IF NOT EXISTS public.kudos (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  to_user_id uuid,
+  from_user_id uuid,
+  badge_id uuid
+);
+CREATE TABLE IF NOT EXISTS public.kudos_badges (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  xp_value integer DEFAULT 25
+);
+CREATE TABLE IF NOT EXISTS public.onboarding_progress (
+  user_id uuid,
+  step_id uuid
+);
+CREATE TABLE IF NOT EXISTS public.mentorship_pairs (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  mentor_id uuid,
+  mentee_id uuid
+);
+CREATE TABLE IF NOT EXISTS public.mentorship_missions (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  xp_reward integer DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS public.mentorship_mission_progress (
+  user_id uuid,
+  pair_id uuid,
+  mission_id uuid
+);
+CREATE TABLE IF NOT EXISTS public.trail_modules (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  xp_reward integer DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS public.module_progress (
+  user_id uuid,
+  module_id uuid
+);
+CREATE TABLE IF NOT EXISTS public.learning_trails (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  xp_reward integer DEFAULT 0,
+  coin_reward integer DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS public.trail_enrollments (
+  user_id uuid,
+  trail_id uuid
+);
+
+CREATE OR REPLACE FUNCTION public.onboarding_step_rewards()
+RETURNS TABLE (xp_reward integer, coin_reward integer)
+LANGUAGE sql
+AS $$
+  SELECT 0::integer, 0::integer
+$$;
