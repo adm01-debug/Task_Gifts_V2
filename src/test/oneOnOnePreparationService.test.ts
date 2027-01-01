@@ -106,12 +106,19 @@ describe("oneOnOnePreparationService.generatePreparation", () => {
     expect(p.warningFlags.some((f) => f.includes("desde o último 1:1"))).toBe(false);
   });
 
+  // O esperado depende do dia do trimestre (0% no primeiro dia); sem fixar o relógio o teste falha na virada.
   it("meta muito atrasada vira OKR em risco", () => {
-    const ctx = contexto({ goals: [{ title: "Vendas Q4", progress: 5, status: "active" }] });
-    const p = oneOnOnePreparationService.generatePreparation(ctx);
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-03-15T12:00:00Z"));
+    try {
+      const ctx = contexto({ goals: [{ title: "Vendas Q4", progress: 5, status: "active" }] });
+      const p = oneOnOnePreparationService.generatePreparation(ctx);
 
-    expect(p.suggestedAgenda.some((a) => a.topic === "OKRs em Risco")).toBe(true);
-    expect(p.warningFlags.some((f) => f.includes("Vendas Q4"))).toBe(true);
+      expect(p.suggestedAgenda.some((a) => a.topic === "OKRs em Risco")).toBe(true);
+      expect(p.warningFlags.some((f) => f.includes("Vendas Q4"))).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("meta em 100% vira comemoração, nunca risco", () => {
@@ -216,6 +223,9 @@ describe("risco de desengajamento (heurística local)", () => {
   });
 
   it("humor muito baixo em queda com PDI atrasado satura o alerta alto", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-03-15T12:00:00Z"));
+    try {
     const risco = computeChurnRisk(contexto({
       recentPulses: [
         { date: diasAtras(1), mood: 1 },
@@ -230,6 +240,9 @@ describe("risco de desengajamento (heurística local)", () => {
 
     expect(risco.score).toBeGreaterThanOrEqual(60);
     expect(risco.factors.some((f) => f.includes("Humor em queda"))).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("contexto saudável fica abaixo do limiar e não abre pauta", () => {
