@@ -188,11 +188,22 @@ test.describe("E513 - valor exibido igual ao banco", () => {
       );
       await page.goto("/ponto");
       await expect(page.getByRole("heading", { name: /Controle de ponto/ }).first()).toBeVisible({ timeout: 20000 });
-      await esperarSemSkeleton(page);
+      // "Registro de hoje" e "Registros recentes" sao skeletons com aria-label
+      // ou texto final (tabela/vazio/erro) - espera o carregamento acabar nos dois.
+      const ponto = page.locator("main").first();
+      await expect(
+        ponto.getByLabel("Carregando o ponto de hoje", { exact: true }),
+        "o registro de ponto de hoje nao terminou de carregar",
+      ).toHaveCount(0, { timeout: 30000 });
       if ((sequencia?.current_streak ?? 0) > 0) {
-        expect(await textoDaTela(page), "sequencia de ponto da tela diferente do banco").toContain(
-          String(sequencia.current_streak),
-        );
+        const cartaoSequencia = ponto
+          .locator('[data-slot="card"], .glass-card')
+          .filter({ hasText: "Sequ ncia de pontualidade" })
+          .first();
+        await expect(
+          cartaoSequencia,
+          "sequencia de ponto da tela diferente do banco",
+        ).toContainText(String(sequencia.current_streak), { timeout: 15000 });
       }
       medido.push(`ponto sequencia ${numero(sequencia?.current_streak)}`);
 
@@ -203,21 +214,41 @@ test.describe("E513 - valor exibido igual ao banco", () => {
       );
       await page.goto("/loja");
       await expect(page.getByRole("heading", { name: "Loja" }).first()).toBeVisible({ timeout: 20000 });
-      await esperarSemSkeleton(page);
       const cartoes = page.locator('[data-slot="card"]:visible, .glass-card:visible');
+      // Enquanto carrega, a loja mostra 8 cartoes-esqueleto (h-[400px]); espera
+      // os cartoes reais aparecerem com os precos.
       await expect
         .poll(async () => cartoes.count(), { message: "cartoes da loja nao carregaram", timeout: 30000 })
         .toBeGreaterThanOrEqual(recompensas.length);
-      const textosDosCartoes = (await cartoes.allInnerTexts()).map(semEspacoEstranho);
       for (const item of recompensas) {
         const preco = numero(item.price_coins);
-        const comPreco = textosDosCartoes.filter((t) => numerosDoTexto(t).includes(Number(item.price_coins)));
+        // Enquanto carrega, a loja mostra os cartoes-esqueleto (sem texto); espera
+        // cada item ativo aparecer com o preco do banco.
+        if (item.price_coins > 0) {
+          await expect
+            .poll(
+              async () =>
+                (await cartoes.allInnerTexts())
+                  .map(semEspacoEstranho)
+                  .filter((t) => numerosDoTexto(t).includes(Number(item.price_coins))).length,
+              { message: `preco ${preco} sem cartao correspondente na loja`, timeout: 20000 },
+            )
+            .toBeGreaterThan(0);
+        }
         // Sem preco unico, preco 0 nao distingue cartao nenhum.
         if (item.price_coins <= 0) continue;
-        expect(comPreco.length, `preco ${preco} sem cartao correspondente na loja`).toBeGreaterThan(0);
         if (item.stock !== null) {
           const etiqueta = item.stock > 0 ? `${item.stock} unid.` : "Esgotado";
-          expect(comPreco.some((t) => t.includes(etiqueta)), `estoque "${etiqueta}" ausente na loja`).toBe(true);
+          await expect
+            .poll(
+              async () => {
+                const atuais = (await cartoes.allInnerTexts()).map(semEspacoEstranho);
+                const comPreco = atuais.filter((t) => numerosDoTexto(t).includes(Number(item.price_coins)));
+                return comPreco.some((t) => t.includes(etiqueta));
+              },
+              { message: `estoque "${etiqueta}" ausente na loja`, timeout: 10000 },
+            )
+            .toBe(true);
         }
       }
       medido.push(`loja ${recompensas.length} itens ativos conferidos`);
