@@ -214,54 +214,95 @@ test.describe("E513 - valor exibido igual ao banco", () => {
       );
       await page.goto("/loja");
       await expect(page.getByRole("heading", { name: "Loja" }).first()).toBeVisible({ timeout: 20000 });
-      // Os cartoes reais ficam em motion.div.h-full.group (RewardCard); os esqueletos
-      // (SkeletonShopCard) nao tem essa classe nem texto. Card e <div> sem data-slot.
-      const cartoes = page.locator("main .group:visible");
-      // Enquanto carrega, a loja mostra 8 cartoes-esqueleto (h-[400px]); espera
-      // os cartoes reais aparecerem com os precos.
+      // Cada cartao e o motion.div.h-full.group (RewardCard) que contem o botao
+      // de resgate; os esqueletos (SkeletonShopCard) nao tem botao nem texto.
+      // O texto e lido do cartao inteiro (titulo, preco e badge de estoque).
+      const cartoes = page.locator("main .group:visible").filter({ has: page.locator("button") });
       await expect
         .poll(async () => cartoes.count(), { message: "cartoes da loja nao carregaram", timeout: 30000 })
         .toBeGreaterThanOrEqual(recompensas.length);
+      // O cartao e identificado pelo preco do banco (formatado no pt-BR) e pelo
+      // estoque que o proprio RewardCard mostra: "N unid." ou "Esgotado". A
+      // comparacao e sem caixa: o badge usa uppercase (text-transform), que o
+      // innerText devolve como esta no CSS ("50 UNID.").
+      const normalizar = (texto: string) => semEspacoEstranho(texto).toLowerCase();
+      const etiquetaDoEstoque = (stock: number | null) =>
+        stock === null ? null : stock > 0 ? `${stock} unid.` : "esgotado";
+      const contemEtiqueta = (t: string, etiqueta: string) =>
+        // "50 unid." nao pode casar com "150 unid.": a fronteira e o inicio ou
+        // o que nao e digito antes do numero do estoque.
+        new RegExp(`(^|[^0-9.,])${etiqueta.replace(".", "\\.")}(?=$|[^0-9.,])`).test(t);
+      const precosPositivos = recompensas
+        .filter((r) => Number(r.price_coins) > 0)
+        .map((r) => numero(r.price_coins));
+      // Espera os cartoes sairem do estado sem preco (antes de dados chegar).
+      await expect
+        .poll(
+          async () =>
+            (await cartoes.allInnerTexts())
+              .map(normalizar)
+              .filter((t) => numerosDoTexto(t).some((n) => precosPositivos.includes(numero(n)))).length,
+          { message: "cartoes da loja ainda sem o preco do banco", timeout: 30000 },
+        )
+        .toBeGreaterThanOrEqual(precosPositivos.length);
       for (const item of recompensas) {
         const preco = numero(item.price_coins);
-        // Enquanto carrega, a loja mostra os cartoes-esqueleto (sem texto); espera
-        // cada item ativo aparecer com o preco do banco.
-        if (item.price_coins > 0) {
-          await expect
-            .poll(
-              async () =>
-                (await cartoes.allInnerTexts())
-                  .map(semEspacoEstranho)
-                  .filter((t) => numerosDoTexto(t).includes(Number(item.price_coins))).length,
-              { message: `preco ${preco} sem cartao correspondente na loja`, timeout: 20000 },
-            )
-            .toBeGreaterThan(0);
-        }
         // Sem preco unico, preco 0 nao distingue cartao nenhum.
         if (item.price_coins <= 0) continue;
-        if (item.stock !== null) {
-          const etiqueta = item.stock > 0 ? `${item.stock} unid.` : "Esgotado";
-          await expect
-            .poll(
-              async () => {
-                const atuais = (await cartoes.allInnerTexts()).map(semEspacoEstranho);
-                const comPreco = atuais.filter((t) => numerosDoTexto(t).includes(Number(item.price_coins)));
-                return comPreco.some((t) => t.includes(etiqueta));
-              },
-              { message: `estoque "${etiqueta}" ausente na loja`, timeout: 10000 },
-            )
-            .toBe(true);
-        }
+        const etiqueta = etiquetaDoEstoque(item.stock);
+        const serve = (texto: string) => {
+          const t = normalizar(texto);
+          if (!numerosDoTexto(t).includes(Number(item.price_coins))) return false;
+          return etiqueta === null || contemEtiqueta(t, etiqueta);
+        };
+        await expect
+          .poll(
+            async () => (await cartoes.allInnerTexts()).filter(serve).length,
+            {
+              message: etiqueta
+                ? `preco ${preco} com estoque "${etiqueta}" ausente na loja`
+                : `preco ${preco} sem cartao correspondente na loja`,
+              timeout: 20000,
+            },
+          )
+          .toBeGreaterThan(0);
+      }
+      // Todo cartao exibido tem que ser de um item ativo do banco (sem item fantasma).
+      const precosDoBanco = recompensas
+        .filter((r) => Number(r.price_coins) > 0)
+        .map((r) => Number(r.price_coins));
+      for (const texto of await cartoes.allInnerTexts()) {
+        const t = normalizar(texto);
+        const numeros = numerosDoTexto(t);
+        const temPreco = numeros.some((n) => precosDoBanco.includes(n));
+        const temEtiqueta = recompensas.some((r) => {
+          const e = etiquetaDoEstoque(r.stock);
+          return e !== null && contemEtiqueta(t, e);
+        });
+        expect(
+          temPreco || temEtiqueta,
+          `cartao da loja sem correspondencia com o banco: "${t.slice(0, 80)}"`,
+        ).toBe(true);
       }
       medido.push(`loja ${recompensas.length} itens ativos conferidos`);
 
-      // 5. Versao publicada (rodape do desktop).
-      const versao = await page
-        .getByText(/^Vers o /)
-        .first()
-        .innerText()
-        .catch(() => "");
-      medido.push(`versao exibida ${semEspacoEstranho(versao) || "fora do viewport"}`);
+      // 5. Versao publicada (rodape do desktop, so na home; oculto no mobile).
+      await page.goto("/");
+      await esperarHome(page);
+      const rodape = page.getByRole("contentinfo").filter({ hasText: "Vers" });
+      await expect(rodape, "rodape com a versao nao apareceu").toBeVisible({ timeout: 30000 });
+      const textoRodape = semEspacoEstranho(await rodape.innerText());
+      const versao = /Vers[a-z?\u00c3\u00a9]*\s+(\S+)/i.exec(textoRodape)?.[1] ?? "";
+      expect(versao, `rodape sem a versao publicada: "${textoRodape.slice(0, 120)}"`).not.toBe("");
+      // O build de dev/CI (`bun run build` sem VITE_APP_VERSION nem
+      // VERCEL_GIT_COMMIT_SHA) mostra "dev"; a Vercel define o SHA curto do
+      // commit. Nao ha como fingir versao: o valor sai do bundle.
+      const versaoNormalizada = versao.replace(/[^\x20-\x7e]/g, "").toLowerCase();
+      expect(
+        ["dev"].includes(versaoNormalizada) || /^[0-9a-f]{7,40}$/.test(versaoNormalizada) || /^v?\d+\.\d+\.\d+/.test(versaoNormalizada),
+        `versao do rodape fora do formato esperado (SHA ou semver): "${versaoNormalizada}"`,
+      ).toBe(true);
+      medido.push(`versao exibida ${versaoNormalizada}`);
 
       expect(errosDeJs, "erro de JavaScript nao capturado").toEqual([]);
 
