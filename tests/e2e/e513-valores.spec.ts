@@ -113,14 +113,14 @@ test.describe("E513 - valor exibido igual ao banco", () => {
           }
           return true;
         });
+      // Le o painel ate os cartoes mostrarem o banco, ou o prazo acabar.
       const lerCartoes = async (prazoMs: number) => {
         const inicio = Date.now();
-        let cartoes = await cartoesDoPainel();
-        while (!serve(cartoes) && Date.now() - inicio < prazoMs) {
+        for (;;) {
+          const cartoes = await cartoesDoPainel();
+          if (serve(cartoes) || Date.now() - inicio >= prazoMs) return cartoes;
           await page.waitForTimeout(250);
-          cartoes = await cartoesDoPainel();
         }
-        return cartoes;
       };
       let cartoesDaTela = await lerCartoes(45_000);
       if (!serve(cartoesDaTela)) {
@@ -158,15 +158,25 @@ test.describe("E513 - valor exibido igual ao banco", () => {
       await page.goto("/minhas-missoes");
       await expect(page.getByRole("heading", { name: /Minhas/ }).first()).toBeVisible({ timeout: 20000 });
       await esperarSemSkeleton(page);
-      const textoDasMissoes = await textoDaTela(page);
+      // O EmptyState e animado (framer-motion): espera o texto esperado
+      // aparecer em vez de ler uma unica vez no meio da animacao.
       if (daTela.length === 0) {
-        expect(textoDasMissoes, "tela deveria mostrar o estado vazio").toContain("Nenhuma miss o atribu da");
+        await expect(
+          page.locator("main").first(),
+          "tela deveria mostrar o estado vazio (a conta nao tem missao atribuida)",
+        ).toContainText("Nenhuma miss", { timeout: 20000 });
       } else {
         if (emAndamento > 0) {
-          expect(textoDasMissoes, "titulo de em andamento").toContain(`Em andamento (${emAndamento})`);
+          await expect(
+            page.locator("main").first(),
+            "titulo de em andamento",
+          ).toContainText(`Em andamento (${emAndamento})`, { timeout: 20000 });
         }
         if (concluidas > 0) {
-          expect(textoDasMissoes, "titulo de concluidas").toContain(`Conclu das (${concluidas})`);
+          await expect(
+            page.locator("main").first(),
+            "titulo de concluidas",
+          ).toContainText(`Conclu das (${concluidas})`, { timeout: 20000 });
         }
       }
       medido.push(`missoes ${emAndamento} em andamento ${concluidas} concluidas`);
