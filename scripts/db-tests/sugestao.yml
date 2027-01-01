@@ -21,6 +21,13 @@
     - 20261304090000_peso_inicial_bonus_e_estorno.sql
     - 20261304091100_pesos_corrigidos_bonus_e_estorno.sql
 
+# Rito da natureza do atraso (E456): prova as 19 conferencias do rito (G0 a G4,
+# ouvida, confirmacao, contestacao, decurso, estorno, tetos e indicadores).
+- esquema: esquema-e456-pesos.sql
+  teste: e456-rito.sql
+  migrations:
+    - 20261305160000_rito_da_natureza_do_atraso.sql
+
 # E338: porta indicadores-360 pelo caminho do consumidor (supabase/tests).
 - esquema: esquema-porta-360.sql
   teste: ../supabase/tests/e338-porta-360-consumidor.sql
