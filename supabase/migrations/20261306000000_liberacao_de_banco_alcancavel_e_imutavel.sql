@@ -7,16 +7,23 @@
 -- 2) Em tabela nova de public o Supabase da ALL ao service_role: a trilha podia
 --    ser alterada, apagada e truncada. Agora so resta SELECT e INSERT, com gatilho
 --    que recusa UPDATE/DELETE/TRUNCATE ate para postgres.
--- 3) A repeticao do mesmo PR + commit devolvia NULL e descartava a correcao em
---    silencio. Agora a funcao devolve o id existente e a linha anterior segue la.
--- 4) INSERT direto do admin com autor/data falsos foi fechado: authenticated so
---    registra pela funcao.
--- 5) ambiente e migrations_aplicadas podem ser informados na chamada.
+-- 3) A repeticao do mesmo PR + commit devolvia NULL em silencio. Agora a funcao
+--    devolve o id da linha existente (idempotente: a trilha e imutavel e nao se
+--    sobrescreve; se o texto mudou, fica o aviso e o que vale e a primeira prova).
+-- 4) INSERT direto do admin com autor/data falsos foi fechado: authenticated e
+--    service_role so leem; quem grava e a funcao (security definer).
+-- 5) ambiente e migrations_aplicadas podem ser informados na chamada de 6 args.
 --
 -- A assinatura de 4 argumentos continua valendo para o app (so os 4 primeiros).
 
 alter table public.liberacoes_de_banco
-  add column if not exists origem text not null default 'admin';
+  add column if not exists origem text not null default 'migracao';
+
+alter table public.liberacoes_de_banco
+  drop constraint if exists liberacoes_de_banco_origem_valida;
+alter table public.liberacoes_de_banco
+  add constraint liberacoes_de_banco_origem_valida
+  check (origem in ('admin', 'service_role', 'migracao'));
 
 alter table public.liberacoes_de_banco
   drop constraint if exists liberacoes_de_banco_pr_numero_positivo,
@@ -27,9 +34,10 @@ alter table public.liberacoes_de_banco
     length(btrim(commit_sha)) >= 7 and length(btrim(motivo)) > 0
     and length(btrim(evidencia)) > 0 and length(btrim(autor)) > 0);
 
+-- Nem admin nem service_role inserem direto (a linha podia vir com autor/data
+-- falsos): a unica porta de escrita e registrar_liberacao_de_banco.
 revoke all on table public.liberacoes_de_banco from public, anon, authenticated, service_role;
-grant select, insert on table public.liberacoes_de_banco to service_role;
-grant select on table public.liberacoes_de_banco to authenticated;
+grant select on table public.liberacoes_de_banco to authenticated, service_role;
 
 drop policy if exists liberacoes_de_banco_admin_registra on public.liberacoes_de_banco;
 
@@ -49,6 +57,9 @@ create trigger liberacoes_de_banco_so_insere
   before update or delete or truncate on public.liberacoes_de_banco
   for each statement execute function public.liberacoes_de_banco_so_insere();
 
+-- Uma unica funcao (sem sobrecarga: com defaults a de 4 e a de 6 viram ambiguas
+-- para literais sem cast!). O app continua chamando com 4 argumentos.
+drop function if exists public.registrar_liberacao_de_banco(integer, text, text, text);
 create or replace function public.registrar_liberacao_de_banco(
   p_pr_numero integer,
   p_commit_sha text,
@@ -70,9 +81,6 @@ declare
                           nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '');
   v_servico boolean := (v_role = 'service_role' and v_uid is null);
 begin
-  if coalesce(p_ambiente, '') not in ('producao', 'homologacao', 'local') then
-    raise exception 'ambiente invalido: %', p_ambiente;
-  end if;
   if v_uid is null and not v_servico then
     raise exception 'nao autenticado' using errcode = '28000';
   end if;
@@ -91,6 +99,9 @@ begin
   if length(btrim(coalesce(p_evidencia, ''))) = 0 then
     raise exception 'evidencia obrigatoria: registre a prova da liberacao';
   end if;
+  if coalesce(p_ambiente, '') not in ('producao', 'homologacao', 'local') then
+    raise exception 'ambiente invalido: %', p_ambiente;
+  end if;
 
   if v_servico then
     v_autor := 'servico';
@@ -107,7 +118,7 @@ begin
     ambiente, migrations_aplicadas
   )
   values (
-    p_pr_numero, btrim(regexp_replace(p_commit_sha, '^.*\.\.', '')), p_motivo, p_evidencia,
+    p_pr_numero, btrim(p_commit_sha), p_motivo, p_evidencia,
     coalesce(v_autor, 'desconhecido'), v_uid,
     case when v_servico then 'service_role' else 'admin' end,
     p_ambiente, coalesce(p_migrations_aplicadas, '{}')
@@ -117,16 +128,13 @@ begin
 
   if v_id is null then
     select id into v_id from public.liberacoes_de_banco
-     where pr_numero = p_pr_numero and commit_sha = btrim(regexp_replace(p_commit_sha, '^.*\.\.', ''))
-     limit 1;
+     where pr_numero = p_pr_numero and commit_sha = btrim(p_commit_sha) limit 1;
     raise notice 'liberacao ja registrada para PR % commit %: id % (a nova chamada nao sobrescreve a trilha)', p_pr_numero, p_commit_sha, v_id;
   end if;
-
   return v_id;
 end;
 $$;
-
 revoke all on function public.registrar_liberacao_de_banco(integer, text, text, text, text, text[])
-  from public, anon, authenticated;
+  from public, anon, authenticated, service_role;
 grant execute on function public.registrar_liberacao_de_banco(integer, text, text, text, text, text[])
   to authenticated, service_role;
