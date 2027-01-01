@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
@@ -38,6 +39,7 @@ export default function MemoryGamePage() {
   const finishMutation = useFinishMemorySession();
   const haptics = useHaptics();
   const { hasRole } = useRBAC();
+  const ehAdmin = hasRole("admin");
 
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [seed, setSeed] = useState<string>("");
@@ -215,9 +217,16 @@ export default function MemoryGamePage() {
                       onRetry={() => void (erroDecks ? refetchDecks() : refetchPares())}
                     />
                   ) : !decks?.length ? (
-                    <p className="py-8 text-center text-sm text-muted-foreground">
-                      Nenhum baralho disponível. Peça a um administrador para cadastrar pares.
-                    </p>
+                    <EmptyState
+                      compact
+                      title="Nenhum baralho ativo"
+                      description={
+                        ehAdmin
+                          ? "Crie um baralho e cadastre os pares para liberar o jogo."
+                          : "Um administrador precisa cadastrar os pares."
+                      }
+                      action={ehAdmin ? { label: "Gerenciar baralhos", to: "/memoria/admin" } : undefined}
+                    />
                   ) : !sessionId ? (
                     <p className="py-8 text-center text-sm text-muted-foreground">
                       Selecione um baralho e clique em “Começar” para embaralhar as cartas.
@@ -271,7 +280,12 @@ export default function MemoryGamePage() {
                     </button>
                   ))}
                   {!decks?.length && !loadingDecks && (
-                    <p className="text-sm text-muted-foreground">Nenhum baralho ativo.</p>
+                    <p className="text-sm text-muted-foreground">
+                      Nenhum baralho ativo.
+                      {ehAdmin
+                        ? " Comece criando um em Gerenciar baralhos."
+                        : " Aguarde o administrador liberar um."}
+                    </p>
                   )}
                 </CardContent>
               </Card>

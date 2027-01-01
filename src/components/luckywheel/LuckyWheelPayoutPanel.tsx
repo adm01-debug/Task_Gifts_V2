@@ -25,6 +25,8 @@ const PERIODS = [
   { value: "90", label: "Últimos 90 dias" },
 ] as const;
 
+const MAIOR_PERIODO = PERIODS[PERIODS.length - 1].value;
+
 const STATUS_META: Record<ReconciliationStatus, { label: string; className: string }> = {
   ok: { label: "Dentro do esperado", className: "bg-success/10 text-success dark:text-success" },
   watch: { label: "Em observação", className: "bg-warning/10 text-warning-strong dark:text-warning-strong" },
@@ -49,6 +51,7 @@ function Metric({ icon, label, value, hint }: MetricProps) {
 
 function SectorRow({ row }: { row: PrizeReconciliation }) {
   const meta = STATUS_META[row.status];
+
   return (
     <div className="grid grid-cols-1 gap-2 rounded-lg border border-border/50 p-3 sm:grid-cols-[1.6fr_repeat(4,1fr)] sm:items-center">
       <div className="min-w-0">
@@ -108,7 +111,23 @@ export function LuckyWheelPayoutPanel() {
     return buildPayoutReport(spins ?? [], odds);
   }, [prizes, spins]);
 
+  const seletorPeriodo = (
+    <Select value={period} onValueChange={setPeriod}>
+      <SelectTrigger className="w-full sm:w-[170px]" aria-label="Período de análise">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {PERIODS.map((p) => (
+          <SelectItem key={p.value} value={p.value}>
+            {p.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+
   const isLoading = loadingPrizes || loadingSpins;
+  const semGiros = (spins ?? []).length === 0;
   const severity = payoutSeverity(report);
 
   if (isLoading) {
@@ -155,6 +174,33 @@ export function LuckyWheelPayoutPanel() {
     );
   }
 
+  if (semGiros && !loadingPrizes && !loadingSpins) {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle>Reconciliação de payout</CardTitle>
+          <CardDescription>Comparando o pago real com a projeção da calibração?</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <div className="flex items-center gap-2">
+            {seletorPeriodo}
+          </div>
+          <EmptyState
+            compact
+            title="Nenhum giro registrado no período"
+            description={
+              period === MAIOR_PERIODO
+                ? "Este já é o maior período disponível. Os giros aparecem aqui quando alguém girar a roleta."
+                : "Escolha um período maior para ver os giros."
+            }
+          />
+        </CardContent>
+      </Card>
+    );
+  }
+
+
+
   return (
     <Card>
       <CardHeader className="gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -174,18 +220,7 @@ export function LuckyWheelPayoutPanel() {
               Saudável
             </Badge>
           ) : null}
-          <Select value={period} onValueChange={setPeriod}>
-            <SelectTrigger className="w-full sm:w-[170px]" aria-label="Período de análise">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {PERIODS.map((p) => (
-                <SelectItem key={p.value} value={p.value}>
-                  {p.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          {seletorPeriodo}
         </div>
       </CardHeader>
 
