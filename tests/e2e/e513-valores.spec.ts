@@ -50,18 +50,18 @@ async function esperarHome(page: import("@playwright/test").Page): Promise<void>
 }
 
 /**
- * Numero inteiro i (>= 1) grafado como a tela mostra no pt-BR: 1.234 ou 1234.
- * O texto do Locator escapa "2.345" como "2\.345" e o numero como "2345".
+ * Numero inteiro i grafado como a tela mostra no pt-BR: 1.234 ou 1234.
+ * O texto do Locator escapa cada digito e ponto ("2\\.345"): por isso a
+ * fronteira so olha o que nao e digito, ponto ou virgula, e `0*` deixa passar
+ * um zero a esquerda do numero (nunca dois, que ja seria outro valor).
  */
 function grafiasDoNumero(i: number): RegExp {
-  const comPonto = String(i).replace(/\B(?=(\d{3})+(?!\d))/g, "\\.");
-  return new RegExp(`(^|[^0-9.,])(${comPonto}|${i})([^0-9.,]|$)`);
+  if (i <= 0) return /$^/;
+  const inteiro = String(i);
+  const comMilhar = inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, "[.\u00a0\u202f]?");
+  return new RegExp(`(^|[^0-9.,])0*(?:${comMilhar})(?=$|[^0-9.,])`);
 }
 
-/** Cartao de estatistica com o rotulo e o valor lido no leitor de tela. */
-function cartaoDoPainel(page: import("@playwright/test").Page, rotulo: string): ReturnType<typeof page.locator> {
-  return page.locator('[data-tour="stats-grid"] > *').filter({ hasText: rotulo }).first();
-}
 
 test.describe("E513 - valor exibido igual ao banco", () => {
   test.skip(!HAS_CREDENTIALS, "Sem conta de teste dedicada (E2E_EMAIL/E2E_PASSWORD)");
@@ -89,42 +89,56 @@ test.describe("E513 - valor exibido igual ao banco", () => {
       // prova que o numero veio do banco nesta execucao.
       await page.goto("/");
       await esperarHome(page);
-      const xp = cartaoDoPainel(page, "XP");
-      const cartaoSequencia = cartaoDoPainel(page, "Sequ ncia");
-      const cartaoMissoes = cartaoDoPainel(page, "Miss es");
-      // O cartao de XP desenha Skeletons ate o perfil chegar do banco: ler o
-      // valor antes disso devolveria o placeholder.
-      await expect(xp).toContainText(/\d/, { timeout: 60000 });
-      const doPainel = async () => ({
-        xp: await xp.innerText(),
-        sequencia: await cartaoSequencia.innerText(),
-        missoes: await cartaoMissoes.innerText(),
-      });
+      // Le a linha do tempo do painel a cada 250 ms ate os quatro cartoes
+      // mostrarem os valores do banco (o React Query pode servir o perfil em
+      // cache por ate 30 s antes de revalidar; a recarga no fim zera a memoria).
       const numeroEsperado = (v: number | string | null | undefined) => Number(v ?? 0);
-      const semQuebra = (s: string) => s.replace(/\n/g, " ");
-      let lido = await doPainel();
-      if (
-        numeroEsperado(perfil.xp) > 0 &&
-        !grafiasDoNumero(numeroEsperado(perfil.xp)).test(semQuebra(lido.xp))
-      ) {
-        // O React Query guarda o perfil por ate 30 s e a primeira home do
-        // login pode ter lido antes desta medicao: a recarga zera a memoria
-        // do provider e forca a leitura do banco de novo.
+      const cartoesDoPainel = async () =>
+        page.evaluate(() =>
+          Array.from(document.querySelectorAll('[data-tour="stats-grid"] > *'))
+            .map((c) => (c.textContent || "").replace(/\s+/g, " ").trim()),
+        );
+      const casa = (texto: string, valor: number) =>
+        valor <= 0 ? true : grafiasDoNumero(valor).test(texto);
+      const serve = (cartoes: string[]) =>
+        cartoes.length >= 4 &&
+        cartoes.every((c, i) => {
+          if (i === 0) return casa(c, numeroEsperado(perfil.xp));
+          if (i === 1) return casa(c, numeroEsperado(perfil.streak));
+          if (i === 3) {
+            return (
+              casa(c, numeroEsperado(perfil.quests_completed)) &&
+              casa(c, numeroEsperado(perfil.coins))
+            );
+          }
+          return true;
+        });
+      // Le o painel ate os cartoes mostrarem o banco, ou o prazo acabar.
+      const lerCartoes = async (prazoMs: number) => {
+        const inicio = Date.now();
+        for (;;) {
+          const cartoes = await cartoesDoPainel();
+          if (serve(cartoes) || Date.now() - inicio >= prazoMs) return cartoes;
+          await page.waitForTimeout(250);
+        }
+      };
+      let cartoesDaTela = await lerCartoes(45_000);
+      if (!serve(cartoesDaTela)) {
         await page.reload();
         await esperarHome(page);
-        await expect(xp).toContainText(/\d/, { timeout: 60000 });
-        lido = await doPainel();
+        cartoesDaTela = await lerCartoes(45_000);
       }
+      expect(cartoesDaTela.length, "o painel nao mostrou os quatro cartoes").toBeGreaterThanOrEqual(4);
+      const [telaXp, telaSequencia, , telaMissoes] = cartoesDaTela;
       const conferir = (valor: number | string | null | undefined, texto: string, rotulo: string) => {
-        if (numeroEsperado(valor) <= 0) return;
-        expect(semQuebra(texto), `${rotulo} da tela diferente do banco (${valor})`).toMatch(
+        expect(texto, `${rotulo} da tela diferente do banco (${valor})`).toMatch(
           grafiasDoNumero(numeroEsperado(valor)),
         );
       };
-      conferir(perfil.xp, lido.xp, "XP");
-      conferir(perfil.streak, lido.sequencia, "sequencia");
-      conferir(perfil.quests_completed, lido.missoes, "missoes concluidas");
-      conferir(perfil.coins, lido.missoes, "moedas");
+      conferir(perfil.xp, telaXp, "XP");
+      conferir(perfil.streak, telaSequencia, "sequencia");
+      conferir(perfil.quests_completed, telaMissoes, "missoes concluidas");
+      conferir(perfil.coins, telaMissoes, "moedas");
       medido.push(
         `painel xp ${numero(Number(perfil.xp))} moedas ${numero(Number(perfil.coins))} ` +
           `missoes ${numero(Number(perfil.quests_completed))} sequencia ${numero(Number(perfil.streak))}`,
@@ -144,15 +158,25 @@ test.describe("E513 - valor exibido igual ao banco", () => {
       await page.goto("/minhas-missoes");
       await expect(page.getByRole("heading", { name: /Minhas/ }).first()).toBeVisible({ timeout: 20000 });
       await esperarSemSkeleton(page);
-      const textoDasMissoes = await textoDaTela(page);
+      // O EmptyState e animado (framer-motion): espera o texto esperado
+      // aparecer em vez de ler uma unica vez no meio da animacao.
       if (daTela.length === 0) {
-        expect(textoDasMissoes, "tela deveria mostrar o estado vazio").toContain("Nenhuma miss o atribu da");
+        await expect(
+          page.locator("main").first(),
+          "tela deveria mostrar o estado vazio (a conta nao tem missao atribuida)",
+        ).toContainText("Nenhuma miss", { timeout: 20000 });
       } else {
         if (emAndamento > 0) {
-          expect(textoDasMissoes, "titulo de em andamento").toContain(`Em andamento (${emAndamento})`);
+          await expect(
+            page.locator("main").first(),
+            "titulo de em andamento",
+          ).toContainText(`Em andamento (${emAndamento})`, { timeout: 20000 });
         }
         if (concluidas > 0) {
-          expect(textoDasMissoes, "titulo de concluidas").toContain(`Conclu das (${concluidas})`);
+          await expect(
+            page.locator("main").first(),
+            "titulo de concluidas",
+          ).toContainText(`Conclu das (${concluidas})`, { timeout: 20000 });
         }
       }
       medido.push(`missoes ${emAndamento} em andamento ${concluidas} concluidas`);
@@ -164,11 +188,22 @@ test.describe("E513 - valor exibido igual ao banco", () => {
       );
       await page.goto("/ponto");
       await expect(page.getByRole("heading", { name: /Controle de ponto/ }).first()).toBeVisible({ timeout: 20000 });
-      await esperarSemSkeleton(page);
+      // "Registro de hoje" e "Registros recentes" sao skeletons com aria-label
+      // ou texto final (tabela/vazio/erro) - espera o carregamento acabar nos dois.
+      const ponto = page.locator("main").first();
+      await expect(
+        ponto.getByLabel("Carregando o ponto de hoje", { exact: true }),
+        "o registro de ponto de hoje nao terminou de carregar",
+      ).toHaveCount(0, { timeout: 30000 });
       if ((sequencia?.current_streak ?? 0) > 0) {
-        expect(await textoDaTela(page), "sequencia de ponto da tela diferente do banco").toContain(
-          String(sequencia.current_streak),
-        );
+        const cartaoSequencia = ponto
+          .locator('[data-slot="card"], .glass-card')
+          .filter({ hasText: "Sequ ncia de pontualidade" })
+          .first();
+        await expect(
+          cartaoSequencia,
+          "sequencia de ponto da tela diferente do banco",
+        ).toContainText(String(sequencia.current_streak), { timeout: 15000 });
       }
       medido.push(`ponto sequencia ${numero(sequencia?.current_streak)}`);
 
@@ -179,21 +214,43 @@ test.describe("E513 - valor exibido igual ao banco", () => {
       );
       await page.goto("/loja");
       await expect(page.getByRole("heading", { name: "Loja" }).first()).toBeVisible({ timeout: 20000 });
-      await esperarSemSkeleton(page);
-      const cartoes = page.locator('[data-slot="card"]:visible, .glass-card:visible');
+      // Os cartoes reais ficam em motion.div.h-full.group (RewardCard); os esqueletos
+      // (SkeletonShopCard) nao tem essa classe nem texto. Card e <div> sem data-slot.
+      const cartoes = page.locator("main .group:visible");
+      // Enquanto carrega, a loja mostra 8 cartoes-esqueleto (h-[400px]); espera
+      // os cartoes reais aparecerem com os precos.
       await expect
         .poll(async () => cartoes.count(), { message: "cartoes da loja nao carregaram", timeout: 30000 })
         .toBeGreaterThanOrEqual(recompensas.length);
-      const textosDosCartoes = (await cartoes.allInnerTexts()).map(semEspacoEstranho);
       for (const item of recompensas) {
         const preco = numero(item.price_coins);
-        const comPreco = textosDosCartoes.filter((t) => numerosDoTexto(t).includes(Number(item.price_coins)));
+        // Enquanto carrega, a loja mostra os cartoes-esqueleto (sem texto); espera
+        // cada item ativo aparecer com o preco do banco.
+        if (item.price_coins > 0) {
+          await expect
+            .poll(
+              async () =>
+                (await cartoes.allInnerTexts())
+                  .map(semEspacoEstranho)
+                  .filter((t) => numerosDoTexto(t).includes(Number(item.price_coins))).length,
+              { message: `preco ${preco} sem cartao correspondente na loja`, timeout: 20000 },
+            )
+            .toBeGreaterThan(0);
+        }
         // Sem preco unico, preco 0 nao distingue cartao nenhum.
         if (item.price_coins <= 0) continue;
-        expect(comPreco.length, `preco ${preco} sem cartao correspondente na loja`).toBeGreaterThan(0);
         if (item.stock !== null) {
           const etiqueta = item.stock > 0 ? `${item.stock} unid.` : "Esgotado";
-          expect(comPreco.some((t) => t.includes(etiqueta)), `estoque "${etiqueta}" ausente na loja`).toBe(true);
+          await expect
+            .poll(
+              async () => {
+                const atuais = (await cartoes.allInnerTexts()).map(semEspacoEstranho);
+                const comPreco = atuais.filter((t) => numerosDoTexto(t).includes(Number(item.price_coins)));
+                return comPreco.some((t) => t.includes(etiqueta));
+              },
+              { message: `estoque "${etiqueta}" ausente na loja`, timeout: 10000 },
+            )
+            .toBe(true);
         }
       }
       medido.push(`loja ${recompensas.length} itens ativos conferidos`);
