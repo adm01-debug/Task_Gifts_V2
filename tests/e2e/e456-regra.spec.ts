@@ -14,6 +14,8 @@ import { chamarLeitura } from "./_apoio/leitura-do-banco";
 
 const numero = (valor: number): string => new Intl.NumberFormat("pt-BR").format(valor);
 const normalizar = (t: string) => t.replace(/[\u00a0\u2009\u200b]/g, " ").replace(/\s+/g, " ").trim();
+/** Texto do app como o usuario le: espaco fino de milhar vira espaco comum, sem colapsar (preserva as colunas da tabela). */
+const textoDaTela = (t: string) => t.replace(/[\u00a0\u2009\u200b]/g, " ").replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").trim();
 
 type Peso = {
   sistema: string;
@@ -22,7 +24,9 @@ type Peso = {
   peso: number;
   valor_pontos: number;
   dano_tipico?: number | null;
-  causa_externa?: boolean | null;
+  causa_externa?: string | boolean | null;
+  conta_na_mae?: boolean | null;
+  ajuste_resposta_rapida?: boolean | null;
 };
 
 type Bonus = {
@@ -56,6 +60,79 @@ function bonusAMao(peso: number, metade: boolean, aceita: boolean, sequencia: nu
     bonus_aplicado: aplicado,
     bonus_cortado_pelo_teto: Math.max(0, bruto - valor),
     total: valor + aplicado,
+  };
+}
+
+/** Fator de tempo do atraso em horas uteis (ESPEC-PESO 2.2): tolerancia, resposta rapida e 4 faixas. */
+function fatorDoTempo(horas: number, respostaRapida: boolean, prazoHoras: number | null): number {
+  const tolerancia = Math.max(0.25, Math.min(1.0, (prazoHoras ?? 10) * 0.1));
+  if (horas <= tolerancia) return 0;
+  if (respostaRapida) {
+    const p = prazoHoras ?? 2;
+    if (horas <= p) return 0.25;
+    if (horas <= 3 * p) return 0.5;
+    if (horas <= 10) return 1.0;
+    if (horas <= 18) return 1.5;
+    return 2.0;
+  }
+  if (horas <= 4) return 0.25;
+  if (horas <= 10) return 0.5;
+  if (horas <= 20) return 1.0;
+  if (horas <= 30) return 1.5;
+  return 2.0;
+}
+
+/** Fator da natureza do atraso (ESPEC-PESO 2.5): G0 nao conta; G1 1; G2a 1; G2b 1,5; G2c 2; G3 2,5; G4 5. */
+const FATOR_DA_NATUREZA: Record<string, number> = { G0: 0, G1: 1, G2a: 1, G2b: 1.5, G2c: 2, G3: 2.5, G4: 5 };
+/** Fator do dano real (ESPEC-PESO 2.4): 0 nada; 1 folga; 2 custo; 3 data do cliente; 4 venda; 5 entrega perdida. */
+const FATOR_DO_DANO: Record<number, number> = { 0: 1, 1: 1.5, 2: 2, 3: 3, 4: 4, 5: 1 };
+
+type ContaDoAtraso = {
+  peso: number;
+  tipo_sem_peso: boolean;
+  valor_pontos: number;
+  fator_tempo: number;
+  fator_dano: number;
+  fator_natureza: number;
+  fator_circunstancia: number;
+  perda_bruta: number;
+  perda_aplicada: number;
+  perda_cortada_pelo_teto: number;
+};
+
+/** Conta a mao da perda do atraso (ESPEC-PESO 2.2-2.6), pela especificacao, nunca copia da funcao. */
+function atrasoAMao(
+  peso: number,
+  respostaRapida: boolean,
+  prazoMinutos: number | null,
+  horas: number,
+  dano: number,
+  grau: string,
+  circunstancia: number,
+  ganhoNoMes: number,
+): ContaDoAtraso {
+  const valor = peso * 10;
+  const tempo = fatorDoTempo(horas, respostaRapida, prazoMinutos === null ? null : prazoMinutos / 60);
+  const fDano = FATOR_DO_DANO[dano] ?? 1;
+  const fNat = FATOR_DA_NATUREZA[grau] ?? 1;
+  const fCirc = Math.min(1.5, Math.max(0.25, circunstancia));
+  const bruto = peso === 0 ? 0 : Math.round(valor * tempo * fDano * fNat * fCirc);
+  const teto = grau === "G0" ? 0 : grau === "G1" ? 2 * valor : grau === "G4" ? bruto : 5 * valor;
+  let aplicado = Math.min(bruto, teto);
+  if (["G1", "G2a", "G2b", "G2c"].includes(grau)) {
+    aplicado = Math.min(aplicado, Math.max(100, Math.round(ganhoNoMes * 0.3)));
+  }
+  return {
+    peso,
+    tipo_sem_peso: false,
+    valor_pontos: valor,
+    fator_tempo: tempo,
+    fator_dano: fDano,
+    fator_natureza: fNat,
+    fator_circunstancia: fCirc,
+    perda_bruta: bruto,
+    perda_aplicada: aplicado,
+    perda_cortada_pelo_teto: Math.max(0, bruto - aplicado),
   };
 }
 
@@ -116,22 +193,93 @@ test.describe("E456 - regra de peso, natureza do atraso e bonus", () => {
       }
       medido.push(`bonus_da_entrega ${casos.length} casos, ${divergencias} divergencias da conta a mao`);
 
-      // 3. Tela de pesos na versao publicada: a regra que ela exibe contem os pesos do banco.
+      // 3. Tela de pesos na versao publicada (rota de gestor; conta de gestor
+      //    nos segredos E2E_GESTOR_EMAIL/E2E_GESTOR_PASSWORD).
       await page.goto("/admin/pesos-de-tarefa");
       await page.waitForLoadState("networkidle").catch(() => undefined);
-      const conteudo = normalizar(await page.locator("body").innerText());
       const caminhoDaTela = new URL(page.url()).pathname;
       if (caminhoDaTela !== "/admin/pesos-de-tarefa") {
-        // A conta de teste e de colaborador comum: a rota e protegida e a tela
-        // de administracao nao abre. Fica medido o bloqueio, sem errar.
         medido.push(`tela de pesos bloqueada para colaborador comum (rota redirecionou para ${caminhoDaTela})`);
       } else {
-        const rotulosNaTela = comPeso.filter((p) => p.rotulo && conteudo.includes(normalizar(p.rotulo))).length;
-        const numerosDaTela = new Set((conteudo.match(/\b\d{1,3}\b/g) ?? []).map(Number));
-        const pesosNaTela = pesosDistintos.filter((p) => numerosDaTela.has(p)).length;
+        // 3a. Tabela de pesos: cada peso do banco (rotulo, peso e valor em
+        //     pontos) tem que aparecer na tabela publicada.
+        const tabela = page.locator("table").first();
+        await expect(tabela, "tabela de pesos nao apareceu").toBeVisible({ timeout: 30_000 });
+        await expect
+          .poll(async () => (await tabela.locator("tbody tr").count()), { timeout: 30_000 })
+          .toBeGreaterThanOrEqual(comPeso.length);
+        const linhas = (await tabela.locator("tbody tr").evaluateAll((trs) =>
+          trs.map((tr) => Array.from(tr.querySelectorAll("td")).map((td) => textoDaTela((td as HTMLElement).innerText))),
+        ));
+        expect(linhas.length, "tabela com menos linhas que os pesos do banco").toBeGreaterThanOrEqual(comPeso.length);
+        // Colunas: Sistema | Tarefa (rotulo + codigo/tipo) | Peso | Vale (N pts) | ...
+        let rotulosNaTabela = 0;
+        let pesoErrado = 0;
+        let valorErrado = 0;
+        const faltando: string[] = [];
+        for (const p of comPeso) {
+          const rotulo = normalizar(p.rotulo);
+          const linha = linhas.find((c) => c[1]?.includes(rotulo));
+          if (!linha) {
+            faltando.push(p.rotulo);
+            continue;
+          }
+          rotulosNaTabela += 1;
+          if (normalizar(linha[2] ?? "") !== String(p.peso)) pesoErrado += 1;
+          if (normalizar(linha[3] ?? "") !== `${p.valor_pontos} pts`) valorErrado += 1;
+        }
         medido.push(
-          `tela /admin/pesos-de-tarefa: ${rotulosNaTela} de ${comPeso.length} rotulos e ${pesosNaTela} de ${pesosDistintos.length} pesos distintos visiveis; texto ${conteudo.length} chars`,
+          `tabela: ${linhas.length} linhas, ${rotulosNaTabela} de ${comPeso.length} rotulos do banco; peso errado ${pesoErrado}, valor errado ${valorErrado}`,
         );
+        if (faltando.length > 0) medido.push(`rotulos fora da tabela: ${faltando.slice(0, 5).join(", ")}`);
+        expect(rotulosNaTabela, "nem todo peso do banco aparece na tabela publicada").toBe(comPeso.length);
+        expect(pesoErrado, "peso na coluna Peso diferente do banco").toBe(0);
+        expect(valorErrado, "valor em pontos na coluna Vale diferente do banco").toBe(0);
+
+        // 3b. Regra por natureza do atraso: cada natureza tem que aparecer na
+        //     calculadora publicada e a conta aberta (perda simulada) tem que
+        //     ser a que a funcao publicada devolve e a conta a mao.
+        await page.getByRole("tab", { name: /Calculadora do atraso/i }).click();
+        const aba = page.getByRole("tabpanel");
+        await expect(aba, "calculadora do atraso nao abriu").toBeVisible({ timeout: 30_000 });
+        await page.getByLabel("Sistema", { exact: true }).fill("Task_Gifts_V2");
+        await page.getByLabel("Tipo da tarefa", { exact: true }).fill("conferir_pesos");
+        await page.getByLabel(/Horas .*teis/).fill("16");
+        const naturezas: { rotulo: string; grau: string; fator: number }[] = [
+          { rotulo: "Causa de fora", grau: "G0", fator: 0 },
+          { rotulo: "Atraso simples", grau: "G1", fator: 1 },
+          { rotulo: "Culposo grave", grau: "G2c", fator: 2 },
+          { rotulo: "Reincid", grau: "G3", fator: 2.5 },
+          { rotulo: "Doloso", grau: "G4", fator: 5 },
+        ];
+        const caixaNatureza = page.getByRole("combobox", { name: "Natureza", exact: true });
+        for (const n of naturezas) {
+          await caixaNatureza.click();
+          const opcao = page.getByRole("option", { name: new RegExp(`^${n.grau} `) }).first();
+          await expect(opcao, `natureza ${n.grau} (${n.rotulo}) nao aparece na calculadora publicada`).toBeVisible({ timeout: 15_000 });
+          await opcao.click();
+          const publicado = await chamarLeitura<ContaDoAtraso>(credenciais, "simular_atraso_da_tarefa", {
+            p_sistema: "Task_Gifts_V2",
+            p_tipo: "conferir_pesos",
+            p_horas_uteis: 16,
+            p_dano: 0,
+            p_grau: n.grau,
+            p_circunstancia: 1,
+            p_ganho_no_mes: 0,
+          });
+          const esperado = atrasoAMao(2, false, null, 16, 0, n.grau, 1, 0);
+          expect(publicado.fator_natureza, `fator da natureza ${n.grau} diferente do publicado`).toBe(n.fator);
+          expect(publicado.perda_aplicada, `perda ${n.grau} diferente da conta a mao`).toBe(esperado.perda_aplicada);
+          await page.getByRole("button", { name: /Calcular/i }).click();
+          const linhaFator = `Fator natureza ${numero(publicado.fator_natureza)}`;
+          const linhaPerda = `Perda simulada ${numero(publicado.perda_aplicada)} pts`;
+          await expect
+            .poll(async () => normalizar(await aba.innerText()), { timeout: 30_000 })
+            .toContain(linhaPerda);
+          const texto = normalizar(await aba.innerText());
+          expect(texto, `fator da natureza ${n.grau} nao exibido com a regra`).toContain(linhaFator);
+          medido.push(`natureza ${n.grau}: fator ${publicado.fator_natureza}, perda ${numero(publicado.perda_aplicada)} pts`);
+        }
       }
       console.log([`E456 regra lida em ${horaDaLeitura}`, ...medido].join("\n"));
     } finally {
