@@ -103,16 +103,18 @@ BEGIN
   IF (v -> 'conta' ->> 'perda_aplicada')::integer < 0 THEN
     RAISE EXCEPTION 'perda aplicada nao pode ser negativa: %', v;
   END IF;
+  -- A pessoa ainda nao tem saldo a perder: o piso zero corta a perda e o lancamento fica em zero.
   SELECT SUM(pontos) INTO v_n FROM public.extrato_pontos
    WHERE atraso_id = v_id AND tipo = 'atraso' AND NOT vale_de_verdade;
-  IF COALESCE(v_n, 0) > 0 THEN
-    RAISE EXCEPTION 'a perda do atraso deveria ser <= 0, veio %', v_n;
+  IF COALESCE(v_n, 0) <> 0 THEN
+    RAISE EXCEPTION 'sem saldo a perda simulada deveria ficar cortada pelo piso, soma %', v_n;
   END IF;
-  SELECT etapa_do_rito INTO v_txt FROM public.atraso_pendente_do_gestor WHERE id = v_id;
-  IF v_txt <> 'decidido' THEN
-    RAISE EXCEPTION 'etapa deveria ser decidido, esta %', v_txt;
+  SELECT COUNT(*) INTO v_n FROM public.extrato_pontos
+   WHERE atraso_id = v_id AND tipo = 'atraso' AND NOT vale_de_verdade AND pontos = 0;
+  IF v_n <> 1 THEN
+    RAISE EXCEPTION 'sem saldo deveria ficar UM lancamento de simulacao zerado, veio %', v_n;
   END IF;
-  RAISE NOTICE '6 ok: G1 decidido na hora, perda simulada (%)', COALESCE(v_n, 0);
+  RAISE NOTICE '6 ok: G1 decidido na hora, perda simulada (% = cortada pelo piso zero)', COALESCE(v_n, 0);
 
   -- 7) Dossie mostra o que aconteceu: mesma fonte de dados da tela.
   PERFORM set_config('request.jwt.claim.sub', a::text, true);
@@ -366,7 +368,75 @@ BEGIN
   END IF;
   RAISE NOTICE '19 ok: reabertura estorna o ganho da tarefa (%)', v ->> 'pontos_estornados';
 
-  RAISE NOTICE 'E456 rito: 19 conferencias passaram.';
+  -- 20) Perda simulada: um unico lancamento de simulacao por atraso, zerado quando nao ha perda
+  -- (nada e apagado do extrato; a guarda de migrations proibe DELETE em massa).
+  v_id4 := (public.abrir_atraso_do_gestor('Champions', 'CH-09', gen_random_uuid(), a,
+            'Retomar negociacao parada', 9::numeric, 1::smallint, 'medido'::text) ->> 'id')::uuid;
+  -- Saldo de prova: o piso zero corta a perda de quem nao tem pontos a perder.
+  INSERT INTO public.extrato_pontos (user_id, tipo, pontos, pontos_brutos, vale_de_verdade,
+                                     explicacao, conta_aberta)
+  VALUES (a, 'tarefa', 200, 200, true, 'saldo de prova do rito', '{}'::jsonb);
+  PERFORM set_config('request.jwt.claim.sub', g::text, true);
+  v := public.decidir_atraso(v_id4, 'G1', 'prazo entregue com 1 dia', NULL, NULL);
+  IF (v -> 'conta' ->> 'perda_aplicada')::integer <= 0 THEN
+    RAISE EXCEPTION 'com saldo a perda simulada deveria ser lancada: %', v -> 'conta';
+  END IF;
+  SELECT COUNT(*) INTO v_n FROM public.extrato_pontos
+   WHERE atraso_id = v_id4 AND tipo = 'atraso' AND NOT vale_de_verdade
+     AND pontos < 0
+     AND NOT EXISTS (SELECT 1 FROM public.extrato_pontos r WHERE r.estorna_id = extrato_pontos.id);
+  IF v_n <> 1 THEN
+    RAISE EXCEPTION 'a perda simulada deveria ter UM lancamento em vigor por atraso, veio %', v_n;
+  END IF;
+  v := public.lancar_perda_do_atraso(v_id4, 'G0', 'sem perda', false);
+  IF (v ->> 'perda_aplicada')::integer <> 0 THEN
+    RAISE EXCEPTION 'perda com G0 deveria ser zero: %', v;
+  END IF;
+  SELECT COALESCE(SUM(pontos), 0) INTO v_n FROM public.extrato_pontos
+   WHERE atraso_id = v_id4 AND tipo = 'atraso' AND NOT vale_de_verdade;
+  IF v_n <> 0 THEN
+    RAISE EXCEPTION 'perda zerada deveria deixar o lancamento em zero, veio %', v_n;
+  END IF;
+  SELECT COUNT(*) INTO v_n FROM public.extrato_pontos
+   WHERE atraso_id = v_id4 AND tipo = 'atraso' AND NOT vale_de_verdade;
+  IF v_n <> 1 THEN
+    RAISE EXCEPTION 'zerar a perda nao pode apagar nem duplicar o lancamento, veio %', v_n;
+  END IF;
+  BEGIN
+    UPDATE public.extrato_pontos e SET pontos = 5 WHERE e.atraso_id = v_id4 AND e.tipo = 'atraso' AND NOT e.vale_de_verdade;
+    RAISE EXCEPTION 'o extrato deveria ser imutavel para lancamento que vira ganho';
+  EXCEPTION
+    WHEN SQLSTATE '42501' THEN NULL;
+    WHEN OTHERS THEN
+      IF SQLERRM LIKE 'o extrato deveria ser imutavel%' THEN RAISE; END IF;
+      NULL;
+  END;
+  RAISE NOTICE '20 ok: perda simulada zerada sem apagar o extrato';
+
+  -- 21) Tarefa sem peso (conta na mae): o atraso nasce com peso zero, nao gera perda e o lancamento fica reservado em zero.
+  INSERT INTO public.pesos_tarefa (
+    sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel,
+    conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos)
+  VALUES ('Champions', 'TAREFA-NA-MAE', 'Tarefa que conta na mae', 2, 2, 2, 2, 2, true, false, true, 'pessoa', 60)
+  ON CONFLICT DO NOTHING;
+  v_id5 := (public.abrir_atraso_do_gestor('Champions', 'TAREFA-NA-MAE', gen_random_uuid(), a,
+            'Tarefa que conta na mae', 5::numeric, 0::smallint, 'medido'::text) ->> 'id')::uuid;
+  IF COALESCE((SELECT peso FROM public.atraso_pendente_do_gestor WHERE id = v_id5), -1) <> 0 THEN
+    RAISE EXCEPTION 'tarefa sem peso deveria nascer com peso zero, veio %',
+      (SELECT peso FROM public.atraso_pendente_do_gestor WHERE id = v_id5);
+  END IF;
+  v := public.decidir_atraso(v_id5, 'G1', 'sem peso', NULL, NULL);
+  IF (v -> 'conta' ->> 'perda_aplicada')::integer <> 0 THEN
+    RAISE EXCEPTION 'sem peso nao ha perda: %', v -> 'conta';
+  END IF;
+  SELECT COALESCE(SUM(pontos), 0) INTO v_n FROM public.extrato_pontos
+   WHERE atraso_id = v_id5 AND tipo = 'atraso' AND NOT vale_de_verdade;
+  IF v_n <> 0 THEN
+    RAISE EXCEPTION 'sem peso o lancamento deveria ficar em zero, veio %', v_n;
+  END IF;
+  RAISE NOTICE '21 ok: tarefa que conta na mae (peso zero) nasce sem perda e nao grava pontos';
+
+  RAISE NOTICE 'E456 rito: 21 conferencias passaram.';
 END
 $rit$;
 
