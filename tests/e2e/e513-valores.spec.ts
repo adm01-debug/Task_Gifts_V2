@@ -214,19 +214,12 @@ test.describe("E513 - valor exibido igual ao banco", () => {
       );
       await page.goto("/loja");
       await expect(page.getByRole("heading", { name: "Loja" }).first()).toBeVisible({ timeout: 20000 });
-      // Cada cartao real e o Card (div.glass-card) dentro de motion.div.h-full.group
-      // (RewardCard); os esqueletos (SkeletonShopCard) nao tem glass-card nem texto.
-      const cartoes = page.locator("main .group:visible").locator(".glass-card");
-      // Enquanto carrega, a loja mostra 8 cartoes-esqueleto (h-[400px]); espera
-      // os cartoes reais aparecerem.
+      // Cada cartao e o motion.div.h-full.group (RewardCard) que contem o botao
+      // de resgate; os esqueletos (SkeletonShopCard) nao tem botao nem texto.
+      // O texto e lido do cartao inteiro (titulo, preco e badge de estoque).
+      const cartoes = page.locator("main .group:visible").filter({ has: page.locator("button") });
       await expect
         .poll(async () => cartoes.count(), { message: "cartoes da loja nao carregaram", timeout: 30000 })
-        .toBeGreaterThanOrEqual(recompensas.length);
-      await expect
-        .poll(
-          async () => (await cartoes.allInnerTexts()).filter((t) => numerosDoTexto(semEspacoEstranho(t)).length > 0).length,
-          { message: "cartoes da loja sem nenhum numero (ainda em esqueleto)", timeout: 30000 },
-        )
         .toBeGreaterThanOrEqual(recompensas.length);
       // O cartao e identificado pelo preco do banco (formatado no pt-BR) e pelo
       // estoque que o proprio RewardCard mostra: "N unid." ou "Esgotado". A
@@ -235,6 +228,23 @@ test.describe("E513 - valor exibido igual ao banco", () => {
       const normalizar = (texto: string) => semEspacoEstranho(texto).toLowerCase();
       const etiquetaDoEstoque = (stock: number | null) =>
         stock === null ? null : stock > 0 ? `${stock} unid.` : "esgotado";
+      const contemEtiqueta = (t: string, etiqueta: string) =>
+        // "50 unid." nao pode casar com "150 unid.": a fronteira e o inicio ou
+        // o que nao e digito antes do numero do estoque.
+        new RegExp(`(^|[^0-9.,])${etiqueta.replace(".", "\\.")}(?=$|[^0-9.,])`).test(t);
+      const precosPositivos = recompensas
+        .filter((r) => Number(r.price_coins) > 0)
+        .map((r) => numero(r.price_coins));
+      // Espera os cartoes sairem do estado sem preco (antes de dados chegar).
+      await expect
+        .poll(
+          async () =>
+            (await cartoes.allInnerTexts())
+              .map(normalizar)
+              .filter((t) => numerosDoTexto(t).some((n) => precosPositivos.includes(numero(n)))).length,
+          { message: "cartoes da loja ainda sem o preco do banco", timeout: 30000 },
+        )
+        .toBeGreaterThanOrEqual(precosPositivos.length);
       for (const item of recompensas) {
         const preco = numero(item.price_coins);
         // Sem preco unico, preco 0 nao distingue cartao nenhum.
@@ -243,10 +253,7 @@ test.describe("E513 - valor exibido igual ao banco", () => {
         const serve = (texto: string) => {
           const t = normalizar(texto);
           if (!numerosDoTexto(t).includes(Number(item.price_coins))) return false;
-          if (etiqueta === null) return true;
-          // "50 unid." nao pode casar com "150 unid.": a fronteira e o inicio ou
-          // o que nao e digito antes do numero do estoque.
-          return new RegExp(`(^|[^0-9.,])${etiqueta.replace(".", "\\.")}(?=$|[^0-9.,])`).test(t);
+          return etiqueta === null || contemEtiqueta(t, etiqueta);
         };
         await expect
           .poll(
@@ -261,14 +268,16 @@ test.describe("E513 - valor exibido igual ao banco", () => {
           .toBeGreaterThan(0);
       }
       // Todo cartao exibido tem que ser de um item ativo do banco (sem item fantasma).
-      const ativos = recompensas.map((r) => (Number(r.price_coins) > 0 ? numero(r.price_coins) : null));
+      const precosDoBanco = recompensas
+        .filter((r) => Number(r.price_coins) > 0)
+        .map((r) => Number(r.price_coins));
       for (const texto of await cartoes.allInnerTexts()) {
         const t = normalizar(texto);
         const numeros = numerosDoTexto(t);
-        const temPreco = numeros.some((n) => ativos.includes(String(n)));
+        const temPreco = numeros.some((n) => precosDoBanco.includes(n));
         const temEtiqueta = recompensas.some((r) => {
           const e = etiquetaDoEstoque(r.stock);
-          return e !== null && new RegExp(`(^|[^0-9.,])${e.replace(".", "\\.")}(?=$|[^0-9.,])`).test(t);
+          return e !== null && contemEtiqueta(t, e);
         });
         expect(
           temPreco || temEtiqueta,
