@@ -16,6 +16,12 @@ BEGIN
   IF to_regclass('public.liberacoes_de_banco') IS NULL THEN
     RAISE NOTICE 'desfazer ok: tabela liberacoes_de_banco nao existe; removendo so a funcao, se houver.';
   ELSE
+    -- A contagem e os DROP sao a mesma decisao: tranca a tabela antes de contar.
+    -- Sem isso, um INSERT de outra sessao ainda sem COMMIT nao aparece no
+    -- count, o desfazer 'vazia, pode sair' derruba a tabela e o COMMIT da sessao
+    -- vira ERROR: relation does not exist (linha perdida). Com a trava, o
+    -- desfazer espera a gravacao em andamento terminar e conta o que ficou.
+    LOCK TABLE public.liberacoes_de_banco IN ACCESS EXCLUSIVE MODE;
     EXECUTE 'SELECT count(*) FROM public.liberacoes_de_banco' INTO v_linhas;
 
     IF v_linhas > 0 THEN
@@ -28,7 +34,11 @@ BEGIN
     RAISE NOTICE 'desfazer ok: liberacoes_de_banco vazia (0 linhas), tabela pode sair.';
   END IF;
 
+  DROP FUNCTION IF EXISTS public.registrar_liberacao_de_banco(integer, text, text, text, text);
+  DROP FUNCTION IF EXISTS public.registrar_liberacao_de_banco(integer, text, text, text, text, text[]);
   DROP FUNCTION IF EXISTS public.registrar_liberacao_de_banco(integer, text, text, text);
+  DROP TRIGGER IF EXISTS liberacoes_de_banco_so_insere ON public.liberacoes_de_banco;
+  DROP FUNCTION IF EXISTS public.liberacoes_de_banco_so_insere();
   DROP TABLE IF EXISTS public.liberacoes_de_banco;
 END
 $confere_trilha$;
