@@ -390,13 +390,40 @@ BEGIN
   IF (SELECT status FROM public.external_tasks WHERE tarefa_dono_id = v_dono) <> 'done' THEN
     RAISE EXCEPTION 'sem_regra: a tarefa conclui mesmo sem ponto';
   END IF;
+
+  -- E289: reemissao com evento novo depois que a config voltou. O registro ja
+  -- existe (nao_pontuado/sem_regra): a resposta NAO pode vir vazia como antes.
+  -- Nao paga de novo (o registro continua nao_pontuado) e diz que ja pontuou.
   UPDATE public.tarefa_pontuacao_config SET xp_padrao = 50, coins_padrao = 25 WHERE id;
-  RAISE NOTICE 'CASO 10 sem_regra OK: nao_pontuado/sem_regra, sem credito, estado e inbox limpos';
+  SELECT xp INTO v_xp_antes FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111';
+  v_r := public.aplicar_evento_tarefa(
+    'c0000010-0000-0000-0000-000000000002', 'tarefa.concluida', 'promo-tarefas', now(),
+    jsonb_build_object('tarefa_dono_id', v_dono, 'dp_colaborador_id', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
+    jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 1, 'titulo', 'Sem regra',
+                       'tipo', 'regra', 'origem', 'regra', 'concluida_em', now()));
+  IF v_r IS NULL THEN RAISE EXCEPTION 'sem_regra: reemissao devolveu nulo'; END IF;
+  IF (v_r ->> 'pontuada_agora')::boolean IS NOT FALSE THEN RAISE EXCEPTION 'sem_regra: reemissao nao pode gravar de novo: %', v_r; END IF;
+  IF v_r ->> 'resultado' <> 'nao_pontuado' OR v_r ->> 'motivo_pontuacao' <> 'sem_regra' THEN
+    RAISE EXCEPTION 'sem_regra: reemissao mudou o resultado guardado: %', v_r;
+  END IF;
+  IF (SELECT count(*) FROM public.tarefa_pontuada WHERE tarefa_dono_id = v_dono) <> 1 THEN
+    RAISE EXCEPTION 'sem_regra: reemissao duplicou o registro';
+  END IF;
+  -- A reemissao nao credita nem apaga o ponto: o saldo fica igual e a
+  -- resposta diz que nao pontuou, diferente de antes, quando vinha nula.
+  IF (SELECT xp FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111') <> v_xp_antes THEN
+    RAISE EXCEPTION 'sem_regra: reemissao mudou o saldo: %', v_r;
+  END IF;
+  IF (v_r ->> 'pontuou')::boolean IS NOT FALSE THEN RAISE EXCEPTION 'sem_regra: reemissao disse que pontuou: %', v_r; END IF;
+  IF (v_r ->> 'xp_earned')::int <> 0 OR (v_r ->> 'coins_earned')::int <> 0 THEN
+    RAISE EXCEPTION 'sem_regra: reemissao nao pontuou mas disse que ganhou pontos: %', v_r;
+  END IF;
+  RAISE NOTICE 'CASO 10 sem_regra OK: nao_pontuado/sem_regra, sem credito, estado e inbox limpos, reemissao responde sem pagar';
 END
 $semregra$;
 -- 11) fora_do_limite: a config recusa valor acima do teto; nada paga acima de 10000.
 -- (a config tem check proprio: xp_padrao e coins_padrao entre 1 e 10000; o chamador
---  nunca consegue gravar valor que force o ramo fora_do_limite — a garantia fica na
+--  nunca consegue gravar valor que force o ramo fora_do_limite - a garantia fica na
 --  constraint, nao no codigo da funcao)
 DO $foralimite$
 DECLARE
@@ -504,7 +531,7 @@ BEGIN
   IF v_n <> v_total_ana OR v_proprias <> v_total_ana THEN
     RAISE EXCEPTION 'perm: Ana deveria ver exatamente os proprios pontos (% / % vs %)', v_n, v_proprias, v_total_ana;
   END IF;
-  IF v_total_bia = 0 THEN RAISE EXCEPTION 'perm: pre-condicao — Bia deveria ter registros'; END IF;
+  IF v_total_bia = 0 THEN RAISE EXCEPTION 'perm: pre-condicao - Bia deveria ter registros'; END IF;
   IF EXISTS (SELECT 1 FROM public.tarefa_pontuada WHERE user_id IS DISTINCT FROM '11111111-1111-1111-1111-111111111111') THEN
     RAISE EXCEPTION 'perm: linha de outro colaborador apareceu para Ana';
   END IF;

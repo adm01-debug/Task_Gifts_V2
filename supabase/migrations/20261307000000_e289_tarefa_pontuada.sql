@@ -141,11 +141,6 @@ DECLARE
   v_pontuada_existente_resultado text;
   v_pontuada_existente_motivo text;
   v_pontuada_anterior text;
-  v_efeito_conclusao_antes jsonb;
-  v_efeito_conclusao jsonb;
-  v_estado_antes text;
-  v_efeito_antes jsonb;
-  v_versao_antes integer;
 BEGIN
   v_dono := NULLIF(p_ids ->> 'tarefa_dono_id', '')::uuid;
   v_versao := NULLIF(p_dados ->> 'versao_dono', '')::integer;
@@ -183,10 +178,19 @@ BEGIN
       FROM public.tarefa_evento_estado e
      WHERE e.tarefa_dono_id = v_dono;
 
-    IF v_versao_aplicada IS NOT NULL AND v_versao < v_versao_aplicada THEN
-      RETURN jsonb_build_object(
-        'aplicado', false, 'motivo', 'fora_de_ordem', 'tipo', p_tipo,
-        'versao_dono', v_versao, 'versao_aplicada', v_versao_aplicada);
+    IF v_versao_aplicada IS NOT NULL THEN
+      -- E289: eventos do mesmo dono que chegam juntos esperam aqui ate o
+      -- primeiro commitar e ai leem o estado ja aplicado. Mesmo evento
+      -- (mesmo evento_id) nao espera: a trava 1 acima garante que so um entra.
+      PERFORM pg_advisory_xact_lock(hashtextextended('e289:' || v_dono::text, 0));
+      SELECT e.versao_aplicada, e.ultimo_tipo INTO v_versao_aplicada, v_estado
+        FROM public.tarefa_evento_estado e
+       WHERE e.tarefa_dono_id = v_dono;
+      IF v_versao_aplicada IS NOT NULL AND v_versao < v_versao_aplicada THEN
+        RETURN jsonb_build_object(
+          'aplicado', false, 'motivo', 'fora_de_ordem', 'tipo', p_tipo,
+          'versao_dono', v_versao, 'versao_aplicada', v_versao_aplicada);
+      END IF;
     END IF;
   END IF;
 
@@ -235,10 +239,6 @@ BEGIN
   -- entao a primeira noticia de uma tarefa pode ser a conclusao ou o atraso.
   -- E289: nada do evento antigo e desfeito se o evento que chega for recusado
   -- (sem responsavel ou sem regra): o ponto ja lancado continua de pe.
-  v_efeito_antes := v_efeito;
-  v_estado_antes := v_estado;
-  v_versao_antes := v_versao_aplicada;
-
   IF v_task.id IS NULL THEN
     -- `user_email` e NOT NULL na tabela da main: vem do perfil vinculado.
     INSERT INTO public.external_tasks (
@@ -342,9 +342,6 @@ BEGIN
       RETURN v_efeito;
     END IF;
 
-    v_efeito_conclusao_antes := v_efeito;
-    v_estado_antes := v_estado;
-    v_versao_antes := v_versao_aplicada;
     v_pontuada_anterior := NULL;
     SELECT tp.resultado INTO v_pontuada_anterior
       FROM public.tarefa_pontuada tp
@@ -475,6 +472,12 @@ BEGIN
         v_grant := NULL;
         v_pontuada_resultado := 'nao_pontuado';
         v_pontuada_motivo := 'fora_do_limite';
+      ELSIF v_pontuada_anterior IS NOT NULL THEN
+        -- E289: ja existe registro do ponto para esta tarefa (ex.: recusa
+        -- anterior por sem_regra/sem_responsavel). Nao credita de novo nem
+        -- apaga o ponto: devolve o registro guardado.
+        v_grant := NULL;
+        v_pontuada_resultado := 'nao_pontuado';
       ELSE
         SELECT to_jsonb(c) INTO v_grant
           FROM public.economy_credit(v_user, 'external_task', v_task.id::text, 'xp', 0) c;
@@ -578,13 +581,6 @@ BEGIN
   -- de novo e devolve o mesmo resultado sem erro. Reabertura/cancelamento nao
   -- apaga o registro nem estorna ponto.
   IF v_pontuada_resultado IS NOT NULL THEN
-    -- E289: efeito montado agora (o da conclusao/nova recusa). E o que volta
-    -- se o INSERT achar o registro ja existente: antes devolvia null e a
-    -- reemissao perdia a resposta.
-    v_efeito_conclusao := v_efeito;
-    SELECT tp.resultado INTO v_pontuada_resultado_antes
-      FROM public.tarefa_pontuada tp
-     WHERE tp.origem = v_sistema AND tp.tarefa_id = v_task.id::text;
     INSERT INTO public.tarefa_pontuada (
       evento_id, origem, tarefa_id, tarefa_dono_id, external_task_id, user_id,
       concluida_em, xp, coins, resultado, motivo
@@ -616,15 +612,16 @@ BEGIN
         v_pontuada_resultado := 'pontuado';
         v_pontuada_motivo := NULL;
       END IF;
-      -- E289: o efeito desta entrega e o que foi montado agora (ordem,
-      -- sem_regra, sem_responsavel...) e nao o de antes do registro; antes
-      -- v_efeito_antes vinha nulo e a resposta das recusas saia vazia.
-      v_efeito := COALESCE(
-        v_efeito_conclusao || jsonb_build_object(
+      v_efeito := COALESCE(v_efeito, '{}'::jsonb) - 'motivo' - 'aviso'
+        || jsonb_build_object(
           'pontuou', v_pontuada_resultado = 'pontuado',
-          'xp_earned', v_pontuada_xp,
-          'coins_earned', v_pontuada_coins),
-        v_efeito_antes, '{}'::jsonb);
+          'xp_earned', CASE WHEN v_pontuada_resultado = 'pontuado'
+                            THEN v_pontuada_xp ELSE 0 END,
+          'coins_earned', CASE WHEN v_pontuada_resultado = 'pontuado'
+                               THEN v_pontuada_coins ELSE 0 END);
+      IF v_pontuada_resultado <> 'pontuado' THEN
+        v_efeito := v_efeito || jsonb_build_object('motivo', v_pontuada_motivo);
+      END IF;
     END IF;
     v_efeito := v_efeito || jsonb_build_object(
       'tarefa_pontuada_id', v_pontuada_id,
