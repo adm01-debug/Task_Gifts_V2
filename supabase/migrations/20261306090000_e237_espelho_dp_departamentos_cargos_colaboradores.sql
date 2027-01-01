@@ -365,12 +365,15 @@ BEGIN
 
     -- Vinculos que vieram do de-para oficial (colaborador_vinculo) passam para o
     -- espelho, sem tocar em quem ja tinha usuario.
-    UPDATE public.colaboradores_sem_conta c
-       SET user_id = cv.user_id
-      FROM public.colaborador_vinculo cv
-     WHERE cv.dp_colaborador_id = c.dp_colaborador_id
-       AND c.user_id IS DISTINCT FROM cv.user_id;
-    GET DIAGNOSTICS v_vinculos = ROW_COUNT;
+    WITH ligados AS (
+      UPDATE public.colaboradores_sem_conta c
+         SET user_id = cv.user_id
+        FROM public.colaborador_vinculo cv
+       WHERE cv.dp_colaborador_id = c.dp_colaborador_id
+         AND c.user_id IS DISTINCT FROM cv.user_id
+      RETURNING c.id
+    )
+    SELECT count(*) INTO v_vinculos FROM ligados;
 
     IF v_count_dep + v_count_car + v_count_col = 0 THEN
       UPDATE public.dp_espelho_execucoes

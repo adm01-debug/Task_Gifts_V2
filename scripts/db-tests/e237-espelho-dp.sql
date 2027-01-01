@@ -332,3 +332,9 @@ BEGIN
   END IF;
   RAISE NOTICE 'ok 10 portas: leitura, policy do dono e opt_out continuam funcionando';
 END $$;
+
+-- ---------- 11) desfazer e reaplicar (rollback + migration de novo) ----------
+-- O rollback apaga tabela nova, colunas novas e funcoes novas e devolve a
+-- policy antiga ("Admins can manage departments"). Reaplicar tem que deixar
+-- o espelho funcionando igual.
+SELECT 1 AS antes_rollback;
