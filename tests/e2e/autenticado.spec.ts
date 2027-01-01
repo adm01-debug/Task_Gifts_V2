@@ -32,11 +32,14 @@ function coletarErrosDeJs(page: Page) {
 
 /**
  * Titulo aparece antes das consultas terminarem: enquanto carrega ha skeletons
- * (animate-pulse). Espera os skeletons sumirem, para que o erro de JS na
- * renderizacao dos dados aconteca antes de sair da tela e conferir os erros.
+ * (animate-pulse). Espera os skeletons da area sumirem, para que o erro de JS
+ * na renderizacao dos dados aconteca antes de sair da tela e conferir os erros.
+ * O escopo evita depender de widgets de fora da area (ex.: o card "Ponto do
+ * time", que so carrega para admin/manager e pode ficar esperando a checagem
+ * de papel na conta de teste).
  */
-async function esperarTelaCarregada(page: Page) {
-  await expect(page.locator('.animate-pulse')).toHaveCount(0, { timeout: 20000 });
+async function esperarTelaCarregada(page: Page, area: ReturnType<Page['locator']>) {
+  await expect(area.locator('.animate-pulse')).toHaveCount(0, { timeout: 20000 });
 }
 
 test.describe('Autenticado - Task Gifts', () => {
@@ -80,17 +83,17 @@ test.describe('Autenticado - Task Gifts', () => {
       await page.goto('/minhas-missoes');
       await expect(page).toHaveURL(/\/minhas-missoes$/);
       await expect(page.getByRole('heading', { name: 'Minhas missões' }).first()).toBeVisible({ timeout: 20000 });
-      await esperarTelaCarregada(page);
+      await esperarTelaCarregada(page, page.locator('main'));
 
       await page.goto('/ponto');
       await expect(page).toHaveURL(/\/ponto$/);
       await expect(page.getByRole('heading', { name: 'Controle de ponto' }).first()).toBeVisible({ timeout: 20000 });
-      await esperarTelaCarregada(page);
+      await esperarTelaCarregada(page, page.locator('#main-content').filter({ hasText: 'Registro de hoje' }));
 
       await page.goto('/loja');
       await expect(page).toHaveURL(/\/loja$/);
       await expect(page.getByRole('heading', { name: 'Loja' }).first()).toBeVisible({ timeout: 20000 });
-      await esperarTelaCarregada(page);
+      await esperarTelaCarregada(page, page.locator('main'));
 
       await page.goto('/');
       await expect(page.getByRole('region', { name: 'Estatísticas do usuário' })).toBeVisible({ timeout: 20000 });
