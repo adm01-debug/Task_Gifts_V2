@@ -258,3 +258,304 @@ BEGIN
   RAISE NOTICE 'CASO 6 erro no meio OK: nada pela metade; reenvio pagou 1x';
 END
 $meio$;
+-- 7) envelope invalido: sem tarefa_dono_id ou sem versao_dono -> 22023.
+DO $invalido$
+DECLARE
+  v_ok1 boolean := false; v_ok2 boolean := false;
+  v_r jsonb;
+BEGIN
+  BEGIN
+    v_r := public.aplicar_evento_tarefa(
+      'c0000007-0000-0000-0000-000000000001', 'tarefa.concluida', 'promo-tarefas', now(),
+      jsonb_build_object('dp_colaborador_id', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
+      jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 1, 'titulo', 'X', 'origem', 'regra'));
+  EXCEPTION WHEN SQLSTATE '22023' THEN v_ok1 := true; END;
+  IF NOT v_ok1 THEN RAISE EXCEPTION 'invalido: sem tarefa_dono_id deveria dar 22023'; END IF;
+  IF EXISTS (SELECT 1 FROM public.evento_inbox WHERE evento_id = 'c0000007-0000-0000-0000-000000000001') THEN
+    RAISE EXCEPTION 'invalido: inbox nao deveria guardar evento recusado por 22023';
+  END IF;
+
+  BEGIN
+    v_r := public.aplicar_evento_tarefa(
+      'c0000007-0000-0000-0000-000000000002', 'tarefa.concluida', 'promo-tarefas', now(),
+      jsonb_build_object('tarefa_dono_id', 'd0000007-0000-0000-0000-000000000001'),
+      jsonb_build_object('sistema_dono', 'promo-tarefas', 'titulo', 'X', 'origem', 'regra'));
+  EXCEPTION WHEN SQLSTATE '22023' THEN v_ok2 := true; END;
+  IF NOT v_ok2 THEN RAISE EXCEPTION 'invalido: sem versao_dono deveria dar 22023'; END IF;
+
+  RAISE NOTICE 'CASO 7 envelope invalido OK: 22023 nos dois casos';
+END
+$invalido$;
+
+-- 8) tarefa.criada: so registra a linha em aberto, nao pontua, nao cria registro de ponto.
+DO $criada$
+DECLARE
+  v_ev uuid := 'c0000008-0000-0000-0000-000000000001';
+  v_dono uuid := 'd0000008-0000-0000-0000-000000000001';
+  v_r jsonb;
+  v_et public.external_tasks%ROWTYPE;
+BEGIN
+  v_r := public.aplicar_evento_tarefa(
+    v_ev, 'tarefa.criada', 'promo-tarefas', now(),
+    jsonb_build_object('tarefa_dono_id', v_dono, 'dp_colaborador_id', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
+    jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 1, 'titulo', 'Nova tarefa',
+                       'tipo', 'regra', 'origem', 'regra', 'prazo', now() + interval '2 days'));
+  IF (v_r ->> 'aplicado')::boolean IS NOT TRUE THEN RAISE EXCEPTION 'criada: %', v_r; END IF;
+  IF (v_r ->> 'pontuou')::boolean IS NOT FALSE THEN RAISE EXCEPTION 'criada: nao deveria pontuar: %', v_r; END IF;
+  SELECT * INTO v_et FROM public.external_tasks WHERE tarefa_dono_id = v_dono;
+  IF NOT FOUND OR v_et.status <> 'pending' OR v_et.completed_at IS NOT NULL THEN
+    RAISE EXCEPTION 'criada: linha errada: %', row_to_json(v_et);
+  END IF;
+  IF EXISTS (SELECT 1 FROM public.tarefa_pontuada WHERE tarefa_dono_id = v_dono) THEN
+    RAISE EXCEPTION 'criada: nao deveria criar registro de ponto';
+  END IF;
+  IF (SELECT count(*) FROM public.economy_grants WHERE source_id = v_et.id::text) <> 0 THEN
+    RAISE EXCEPTION 'criada: nao deveria creditar';
+  END IF;
+  IF (SELECT xp FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111') <> 105 THEN
+    RAISE EXCEPTION 'criada: saldo mudou';
+  END IF;
+  RAISE NOTICE 'CASO 8 tarefa.criada OK: pending, sem ponto e sem credito';
+END
+$criada$;
+
+-- 9) Colaborador desconhecido: nao pontua, registra motivo, nao avanca estado nem marca inbox.
+DO $semresp$
+DECLARE
+  v_ev uuid := 'c0000009-0000-0000-0000-000000000001';
+  v_dono uuid := 'd0000009-0000-0000-0000-000000000001';
+  v_r jsonb;
+  v_tp public.tarefa_pontuada%ROWTYPE;
+  v_et public.external_tasks%ROWTYPE;
+BEGIN
+  v_r := public.aplicar_evento_tarefa(
+    v_ev, 'tarefa.concluida', 'promo-tarefas', now(),
+    jsonb_build_object('tarefa_dono_id', v_dono, 'dp_colaborador_id', 'cccccccc-cccc-cccc-cccc-cccccccccccc'),
+    jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 1, 'titulo', 'Sem vinculo',
+                       'tipo', 'regra', 'origem', 'regra', 'concluida_em', now()));
+  IF (v_r ->> 'aplicado')::boolean IS NOT FALSE THEN RAISE EXCEPTION 'sem_responsavel: deveria ser false: %', v_r; END IF;
+  IF v_r ->> 'motivo' <> 'sem_responsavel' THEN RAISE EXCEPTION 'sem_responsavel: motivo %', v_r ->> 'motivo'; END IF;
+  IF (v_r ->> 'pontuou')::boolean IS NOT FALSE THEN RAISE EXCEPTION 'sem_responsavel: pontuou'; END IF;
+  SELECT * INTO v_tp FROM public.tarefa_pontuada WHERE evento_id = v_ev;
+  IF v_tp.resultado <> 'nao_pontuado' OR v_tp.motivo <> 'sem_responsavel' OR v_tp.user_id IS NOT NULL THEN
+    RAISE EXCEPTION 'sem_responsavel: registro %', row_to_json(v_tp);
+  END IF;
+  IF v_tp.xp <> 0 OR v_tp.coins <> 0 THEN RAISE EXCEPTION 'sem_responsavel: pontos deveriam ser 0'; END IF;
+  IF EXISTS (SELECT 1 FROM public.tarefa_evento_estado WHERE tarefa_dono_id = v_dono) THEN
+    RAISE EXCEPTION 'sem_responsavel: estado nao deveria avancar';
+  END IF;
+  IF (SELECT processado_em FROM public.evento_inbox WHERE evento_id = v_ev) IS NOT NULL THEN
+    RAISE EXCEPTION 'sem_responsavel: inbox nao deveria ficar processado';
+  END IF;
+  SELECT * INTO v_et FROM public.external_tasks WHERE tarefa_dono_id = v_dono;
+  IF v_et.status <> 'pending' OR v_et.user_id IS NOT NULL THEN
+    RAISE EXCEPTION 'sem_responsavel: linha errada: %', row_to_json(v_et);
+  END IF;
+  RAISE NOTICE 'CASO 9 sem_responsavel OK: nao_pontuado/sem_responsavel, estado limpo, inbox pendente';
+END
+$semresp$;
+-- 10) sem_regra: config sem valor positivo registra a conclusao como nao pontuada.
+DO $semregra$
+DECLARE
+  v_ev uuid := 'c0000010-0000-0000-0000-000000000001';
+  v_dono uuid := 'd0000010-0000-0000-0000-000000000001';
+  v_r jsonb;
+  v_tp public.tarefa_pontuada%ROWTYPE;
+  v_xp_antes int;
+BEGIN
+  SELECT xp INTO v_xp_antes FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111';
+  UPDATE public.tarefa_pontuacao_config SET xp_padrao = 0, coins_padrao = 0 WHERE id;
+
+  v_r := public.aplicar_evento_tarefa(
+    v_ev, 'tarefa.concluida', 'promo-tarefas', now(),
+    jsonb_build_object('tarefa_dono_id', v_dono, 'dp_colaborador_id', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
+    jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 1, 'titulo', 'Sem regra',
+                       'tipo', 'regra', 'origem', 'regra', 'concluida_em', now()));
+  IF (v_r ->> 'aplicado')::boolean IS NOT FALSE THEN RAISE EXCEPTION 'sem_regra: deveria ser false: %', v_r; END IF;
+  IF v_r ->> 'motivo' <> 'sem_regra' THEN RAISE EXCEPTION 'sem_regra: motivo %', v_r ->> 'motivo'; END IF;
+  IF (v_r ->> 'pontuou')::boolean IS NOT FALSE THEN RAISE EXCEPTION 'sem_regra: pontuou'; END IF;
+  SELECT * INTO v_tp FROM public.tarefa_pontuada WHERE evento_id = v_ev;
+  IF v_tp.resultado <> 'nao_pontuado' OR v_tp.motivo <> 'sem_regra' OR v_tp.xp <> 0 OR v_tp.coins <> 0 THEN
+    RAISE EXCEPTION 'sem_regra: registro %', row_to_json(v_tp);
+  END IF;
+  IF (SELECT xp FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111') <> v_xp_antes THEN
+    RAISE EXCEPTION 'sem_regra: saldo mudou';
+  END IF;
+  IF EXISTS (SELECT 1 FROM public.tarefa_evento_estado WHERE tarefa_dono_id = v_dono) THEN
+    RAISE EXCEPTION 'sem_regra: estado nao deveria avancar';
+  END IF;
+  IF (SELECT processado_em FROM public.evento_inbox WHERE evento_id = v_ev) IS NOT NULL THEN
+    RAISE EXCEPTION 'sem_regra: inbox nao deveria ficar processado';
+  END IF;
+  IF (SELECT status FROM public.external_tasks WHERE tarefa_dono_id = v_dono) <> 'done' THEN
+    RAISE EXCEPTION 'sem_regra: a tarefa conclui mesmo sem ponto';
+  END IF;
+  UPDATE public.tarefa_pontuacao_config SET xp_padrao = 50, coins_padrao = 25 WHERE id;
+  RAISE NOTICE 'CASO 10 sem_regra OK: nao_pontuado/sem_regra, sem credito, estado e inbox limpos';
+END
+$semregra$;
+-- 11) fora_do_limite: valor fora da faixa aceita pela config (e 0/negativo) nunca paga; registra o motivo.
+DO $foralimite$
+DECLARE
+  v_ev uuid;
+  v_dono uuid;
+  v_r jsonb;
+  v_tp public.tarefa_pontuada%ROWTYPE;
+  v_xp_antes int;
+  v_caso int;
+  v_xp_cfg int;
+  v_coins_cfg int;
+BEGIN
+  SELECT xp INTO v_xp_antes FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111';
+  FOR v_caso IN 1..3 LOOP
+    v_ev := ('c0000011-0000-0000-0000-' || lpad(v_caso::text, 12, '0'))::uuid;
+    v_dono := ('d0000011-0000-0000-0000-' || lpad(v_caso::text, 12, '0'))::uuid;
+    IF v_caso = 1 THEN v_xp_cfg := 0; v_coins_cfg := 25; END IF;
+    IF v_caso = 2 THEN v_xp_cfg := -5; v_coins_cfg := 25; END IF;
+    IF v_caso = 3 THEN v_xp_cfg := 50; v_coins_cfg := 0; END IF;
+    BEGIN
+      UPDATE public.tarefa_pontuacao_config SET xp_padrao = v_xp_cfg, coins_padrao = v_coins_cfg WHERE id;
+    EXCEPTION WHEN check_violation THEN
+      RAISE NOTICE 'CASO 11 variacao % recusada pela propria config (check)', v_caso;
+      CONTINUE;
+    END;
+    v_r := public.aplicar_evento_tarefa(
+      v_ev, 'tarefa.concluida', 'promo-tarefas', now(),
+      jsonb_build_object('tarefa_dono_id', v_dono, 'dp_colaborador_id', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
+      jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 1, 'titulo', 'Fora do limite',
+                         'tipo', 'regra', 'origem', 'regra', 'concluida_em', now()));
+    RAISE NOTICE 'variacao % xp_cfg=% coins_cfg=% -> %', v_caso, v_xp_cfg, v_coins_cfg, left(v_r::text, 600);
+    SELECT * INTO v_tp FROM public.tarefa_pontuada WHERE evento_id = v_ev;
+    IF NOT FOUND THEN RAISE EXCEPTION 'fora_do_limite (var %): sem registro: %', v_caso, v_r; END IF;
+    IF (v_r ->> 'pontuou')::boolean IS TRUE THEN RAISE EXCEPTION 'fora_do_limite (var %): pontuou: %', v_caso, v_r; END IF;
+    IF (SELECT xp FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111') <> v_xp_antes THEN
+      RAISE EXCEPTION 'fora_do_limite (var %): saldo mudou', v_caso;
+    END IF;
+    IF v_tp.resultado <> 'nao_pontuado' OR v_tp.xp <> 0 OR v_tp.coins <> 0 THEN
+      RAISE EXCEPTION 'fora_do_limite (var %): registro %', v_caso, row_to_json(v_tp);
+    END IF;
+  END LOOP;
+  BEGIN
+    UPDATE public.tarefa_pontuacao_config SET xp_padrao = 50, coins_padrao = 25 WHERE id;
+  EXCEPTION WHEN check_violation THEN NULL; END;
+  RAISE NOTICE 'CASO 11 fora_do_limite OK';
+END
+$foralimite$;
+-- 12) origem propria (do proprio sistema): nao pontua, so registra a conclusao.
+DO $propria$
+DECLARE
+  v_ev uuid := 'c0000012-1000-0000-0000-000000000001';
+  v_dono uuid := 'd0000012-1000-0000-0000-000000000001';
+  v_r jsonb;
+  v_tp public.tarefa_pontuada%ROWTYPE;
+  v_xp_antes int;
+BEGIN
+  SELECT xp INTO v_xp_antes FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111';
+  v_r := public.aplicar_evento_tarefa(
+    v_ev, 'tarefa.concluida', 'promo-tarefas', now(),
+    jsonb_build_object('tarefa_dono_id', v_dono, 'dp_colaborador_id', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
+    jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 1, 'titulo', 'Tarefa propria',
+                       'tipo', 'propria', 'origem', 'propria', 'concluida_em', now()));
+  IF (v_r ->> 'aplicado')::boolean IS NOT TRUE THEN RAISE EXCEPTION 'origem_propria: deveria aplicar: %', v_r; END IF;
+  IF v_r ->> 'motivo' <> 'origem_propria' THEN RAISE EXCEPTION 'origem_propria: motivo %', v_r ->> 'motivo'; END IF;
+  IF (v_r ->> 'pontuou')::boolean IS NOT FALSE THEN RAISE EXCEPTION 'origem_propria: pontuou'; END IF;
+  SELECT * INTO v_tp FROM public.tarefa_pontuada WHERE evento_id = v_ev;
+  IF v_tp.resultado <> 'nao_pontuado' OR v_tp.motivo <> 'origem_propria' THEN
+    RAISE EXCEPTION 'origem_propria: registro %', row_to_json(v_tp);
+  END IF;
+  IF (SELECT xp FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111') <> v_xp_antes THEN
+    RAISE EXCEPTION 'origem_propria: saldo mudou';
+  END IF;
+  IF (SELECT status FROM public.external_tasks WHERE tarefa_dono_id = v_dono) <> 'done' THEN
+    RAISE EXCEPTION 'origem_propria: a tarefa deveria concluir';
+  END IF;
+  IF (SELECT count(*) FROM public.economy_grants WHERE source_id = (SELECT id::text FROM public.external_tasks WHERE tarefa_dono_id = v_dono)) <> 0 THEN
+    RAISE EXCEPTION 'origem_propria: nao deveria creditar';
+  END IF;
+  RAISE NOTICE 'CASO 12 origem_propria OK: nao_pontuado/origem_propria, sem credito';
+END
+$propria$;
+
+-- 13) Permissoes: anon nao le nem executa; authenticated so le o proprio; gestor le o time; ninguem escreve.
+DO $perm$
+DECLARE
+  v_n int;
+  v_ok boolean;
+  v_total_ana int;
+  v_total_bia int;
+  v_proprias int;
+BEGIN
+  IF has_function_privilege('anon', 'public.aplicar_evento_tarefa(uuid,text,text,timestamptz,jsonb,jsonb)', 'execute') THEN
+    RAISE EXCEPTION 'perm: anon executa aplicar_evento_tarefa';
+  END IF;
+  IF has_function_privilege('authenticated', 'public.aplicar_evento_tarefa(uuid,text,text,timestamptz,jsonb,jsonb)', 'execute') THEN
+    RAISE EXCEPTION 'perm: authenticated executa aplicar_evento_tarefa';
+  END IF;
+  IF NOT has_function_privilege('service_role', 'public.aplicar_evento_tarefa(uuid,text,text,timestamptz,jsonb,jsonb)', 'execute') THEN
+    RAISE EXCEPTION 'perm: service_role nao executa aplicar_evento_tarefa';
+  END IF;
+  IF has_function_privilege('anon', 'public.minhas_tarefas_pontuadas(integer)', 'execute') THEN
+    RAISE EXCEPTION 'perm: anon executa minhas_tarefas_pontuadas';
+  END IF;
+  IF NOT has_function_privilege('authenticated', 'public.minhas_tarefas_pontuadas(integer)', 'execute') THEN
+    RAISE EXCEPTION 'perm: authenticated nao executa minhas_tarefas_pontuadas';
+  END IF;
+  IF has_function_privilege('anon', 'public.tarefas_pontuadas_do_time(integer)', 'execute') THEN
+    RAISE EXCEPTION 'perm: anon executa tarefas_pontuadas_do_time';
+  END IF;
+  IF has_table_privilege('anon', 'public.tarefa_pontuada', 'select') THEN
+    RAISE EXCEPTION 'perm: anon le tarefa_pontuada';
+  END IF;
+  IF has_table_privilege('authenticated', 'public.tarefa_pontuada', 'insert')
+     OR has_table_privilege('authenticated', 'public.tarefa_pontuada', 'update')
+     OR has_table_privilege('authenticated', 'public.tarefa_pontuada', 'delete') THEN
+    RAISE EXCEPTION 'perm: authenticated escreve em tarefa_pontuada';
+  END IF;
+  IF NOT has_table_privilege('service_role', 'public.tarefa_pontuada', 'insert') THEN
+    RAISE EXCEPTION 'perm: service_role nao escreve em tarefa_pontuada';
+  END IF;
+  IF (SELECT count(*) FROM pg_policies WHERE schemaname = 'public' AND tablename = 'tarefa_pontuada' AND cmd <> 'SELECT') > 0 THEN
+    RAISE EXCEPTION 'perm: ha policy de escrita em tarefa_pontuada';
+  END IF;
+  IF (SELECT count(*) FROM pg_policies WHERE schemaname = 'public' AND tablename = 'tarefa_pontuada' AND cmd = 'SELECT') <> 2 THEN
+    RAISE EXCEPTION 'perm: deveria haver 2 policies de leitura';
+  END IF;
+
+  SELECT count(*) FILTER (WHERE user_id = '11111111-1111-1111-1111-111111111111'),
+         count(*) FILTER (WHERE user_id = '22222222-2222-2222-2222-222222222222')
+    INTO v_total_ana, v_total_bia FROM public.tarefa_pontuada;
+
+  -- Leitura como a Ana (colaboradora): so as proprias linhas.
+  PERFORM set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  SELECT count(*) INTO v_n FROM public.minhas_tarefas_pontuadas(50);
+  SELECT count(*) INTO v_proprias FROM public.tarefa_pontuada;
+  IF v_n <> v_total_ana OR v_proprias <> v_total_ana THEN
+    RAISE EXCEPTION 'perm: Ana deveria ver exatamente os proprios pontos (% / % vs %)', v_n, v_proprias, v_total_ana;
+  END IF;
+  IF v_total_bia = 0 THEN RAISE EXCEPTION 'perm: pre-condicao — Bia deveria ter registros'; END IF;
+  IF EXISTS (SELECT 1 FROM public.tarefa_pontuada WHERE user_id IS DISTINCT FROM '11111111-1111-1111-1111-111111111111') THEN
+    RAISE EXCEPTION 'perm: linha de outro colaborador apareceu para Ana';
+  END IF;
+
+  -- Gestor: le o time; colaboradora comum nao.
+  EXECUTE 'RESET ROLE';
+  PERFORM set_config('request.jwt.claim.sub', '33333333-3333-3333-3333-333333333333', true);
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  SELECT count(*) INTO v_n FROM public.tarefas_pontuadas_do_time(100);
+  IF v_n < v_total_ana + v_total_bia THEN
+    RAISE EXCEPTION 'perm: gestor deveria ver o time (% vs %)', v_n, v_total_ana + v_total_bia;
+  END IF;
+  EXECUTE 'RESET ROLE';
+  PERFORM set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  BEGIN
+    PERFORM count(*) FROM public.tarefas_pontuadas_do_time(100);
+    v_ok := false;
+  EXCEPTION WHEN SQLSTATE '42501' THEN v_ok := true; END;
+  IF NOT v_ok THEN RAISE EXCEPTION 'perm: colaboradora comum nao deveria ver o time'; END IF;
+  EXECUTE 'RESET ROLE';
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+  RAISE NOTICE 'CASO 13 permissoes OK: anon sem acesso, leitura propria, gestor ve time, sem escrita pelo cliente';
+END
+$perm$;
