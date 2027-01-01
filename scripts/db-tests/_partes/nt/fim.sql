@@ -27,4 +27,4 @@
   END IF;
 
   RETURN jsonb_build_object('aplicado', true, 'motivo', 'aplicado') || v_efeito;
-END;
+

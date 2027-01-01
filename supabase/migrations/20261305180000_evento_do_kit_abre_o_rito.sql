@@ -1,25 +1,3 @@
--- E456: o evento do kit abre e devolve o rito do atraso.
---
--- Ate aqui o receptor (`20261294000000`) so descontava XP no `tarefa.atrasada`:
--- o dossie do rito (`atraso_pendente_do_gestor`) nunca nascia pelo caminho real
--- do kit, e o `tarefa.reaberta` nao devolvia a perda proposta. Esta migration
--- liga os dois sem mexer na conta de XP que ja roda em producao.
---
--- Regras:
---   tarefa.atrasada   abre/atualiza o dossie (`abrir_atraso_do_gestor`). Se o
---                     dossie ainda esta em `proposta` e ainda nao ouviu ninguem,
---                     a pessoa esta vendo a proposta: marca `manifestado_em`
---                     (o sistema contou o atraso pelo evento), senao a regra de
---                     ouvida travaria a decisao do proprio gestor. Dossie ja
---                     em ouvida/decidido nao e tocado.
---   tarefa.reaberta   devolve a perda proposta e ainda nao decidida daquela
---                     tarefa (`estornar_perda_do_atraso`). Dossie decidido
---                     fica como esta: decisao de grau nao se desfaz por evento.
--- Falha aqui nao derruba o evento: o efeito do XP ja foi aplicado e volta no
--- JSON o motivo (`rito_erro`).
-
-BEGIN;
-
 CREATE OR REPLACE FUNCTION public.aplicar_evento_tarefa(
   p_evento_id uuid,
   p_tipo text,
@@ -58,7 +36,6 @@ DECLARE
   v_estado text;
   v_rito jsonb;
   v_atraso_id uuid;
-  v_dano smallint := 0;
 BEGIN
   v_dono := NULLIF(p_ids ->> 'tarefa_dono_id', '')::uuid;
   v_versao := NULLIF(p_dados ->> 'versao_dono', '')::integer;
@@ -171,6 +148,7 @@ BEGIN
     'tarefa_dono_id', v_dono, 'external_task_id', v_task.id, 'user_id', v_user);
 
   IF p_tipo = 'tarefa.criada' THEN
+    UPDATE public.external_tasks et
        SET title = COALESCE(NULLIF(v_titulo, ''), et.title),
            deadline_at = COALESCE(v_prazo, et.deadline_at),
            assignee_user_id = COALESCE(et.assignee_user_id, v_user),
@@ -182,11 +160,13 @@ BEGIN
            last_evento_id = p_evento_id,
            updated_at = now()
      WHERE et.id = v_task.id;
+    v_efeito := v_efeito || jsonb_build_object('pontuou', false);
 
   ELSIF p_tipo = 'tarefa.atrasada' THEN
     v_dia := COALESCE((NULLIF(p_dados ->> 'dia', '')::timestamptz AT TIME ZONE 'America/Sao_Paulo')::date,
                       (COALESCE(p_ocorrido_em, now()) AT TIME ZONE 'America/Sao_Paulo')::date);
     v_xp := 0;
+
     IF v_origem_efetiva <> 'propria' AND v_user IS NOT NULL THEN
       v_xp := LEAST(v_cfg.xp_padrao,
                     GREATEST(ROUND(COALESCE(v_horas, 0) * v_cfg.xp_por_hora_util_atraso)::integer, 1));
@@ -205,6 +185,31 @@ BEGIN
            updated_at = now()
      WHERE et.id = v_task.id;
 
+    IF v_xp > 0 THEN
+      INSERT INTO public.tarefa_penalidade_aplicada AS pa
+        (tarefa_dono_id, dia, user_id, xp_deducted, atraso_horas_uteis, evento_id)
+      VALUES (v_dono, v_dia, v_user, v_xp, v_horas, p_evento_id)
+      ON CONFLICT (tarefa_dono_id, dia) DO NOTHING;
+      GET DIAGNOSTICS v_ja = ROW_COUNT;
+
+      IF v_ja > 0 THEN
+        UPDATE public.profiles pr
+           SET xp = GREATEST(0, pr.xp - v_xp), updated_at = now()
+         WHERE pr.id = v_user;
+        INSERT INTO public.task_penalties (user_id, task_score_id, penalty_type, xp_deducted, reason)
+        VALUES (v_user, NULL, 'late', v_xp,
+                'Tarefa externa (' || v_sistema || '): ' || v_titulo
+                || ' - ' || COALESCE(v_horas, 0) || ' hora(s) util(eis) de atraso em ' || v_dia::text);
+      END IF;
+    END IF;
+
+    -- Sem responsavel nao ha de quem descontar. O evento continua registrado
+    -- (metadata + inbox) mas o efeito diz a verdade: nao aplicou. A edge
+    -- devolve 409 para o alerta aparecer em vez do falso `aplicado: true`.
+    v_efeito := v_efeito || jsonb_build_object(
+      'xp_penalty', v_xp, 'late_hours', COALESCE(v_horas, 0),
+      'is_late', true, 'dia', v_dia, 'already', v_xp > 0 AND v_ja = 0,
+      'sem_responsavel', (v_origem_efetiva <> 'propria' AND v_user IS NULL));
     -- Rito (E456): o atraso medido pelo kit abre/atualiza o dossie. Sem
     -- responsavel nao ha de quem cobrar, entao o dossie nao nasce.
     IF v_origem_efetiva <> 'propria' AND v_user IS NOT NULL THEN
@@ -236,13 +241,7 @@ BEGIN
         v_efeito := v_efeito || jsonb_build_object('rito_erro', SQLERRM);
       END;
     END IF;
-    -- Sem responsavel nao ha de quem descontar. O evento continua registrado
-    -- (metadata + inbox) mas o efeito diz a verdade: nao aplicou. A edge
-    -- devolve 409 para o alerta aparecer em vez do falso `aplicado: true`.
-    v_efeito := v_efeito || jsonb_build_object(
-      'xp_penalty', v_xp, 'late_hours', COALESCE(v_horas, 0),
-      'is_late', true, 'dia', v_dia, 'already', v_xp > 0 AND v_ja = 0,
-      'sem_responsavel', (v_origem_efetiva <> 'propria' AND v_user IS NULL));
+
   ELSIF p_tipo = 'tarefa.concluida' THEN
     -- Final repetido: o kit reemite a mesma `versao_dono` e o efeito ja esta
     -- aplicado. Repetir creditaria de novo por um `evento_id` novo. Fato novo
@@ -411,65 +410,6 @@ BEGIN
            updated_at = now()
      WHERE et.id = v_task.id;
   END IF;
-  ELSIF p_tipo IN ('tarefa.reaberta', 'tarefa.cancelada') THEN
-    -- Desfazer por lancamento: a reserva continua no historico, revogada.
-    IF v_user IS NOT NULL THEN
-      DECLARE
-        v_xp_pago integer;
-        v_coins_pago integer;
-      BEGIN
-        SELECT COALESCE(SUM(CASE WHEN g.credit = 'xp' THEN g.amount ELSE 0 END), 0),
-               COALESCE(SUM(CASE WHEN g.credit = 'coins' THEN g.amount ELSE 0 END), 0)
-          INTO v_xp_pago, v_coins_pago
-          FROM public.economy_grants g
-         WHERE g.user_id = v_user
-           AND g.kind = 'external_task'
-           AND g.source_id = v_task.id::text
-           AND g.revoked_at IS NULL;
-
-        IF v_xp_pago > 0 OR v_coins_pago > 0 THEN
-          -- `quests_completed` foi incrementado 1x na conclusao; desfazer o
-          -- credito tem de desfazer o contador tambem, senao ele mente.
-          UPDATE public.profiles pr
-             SET xp = GREATEST(0, pr.xp - v_xp_pago),
-                 coins = GREATEST(0, pr.coins - v_coins_pago),
-                 quests_completed = CASE WHEN v_xp_pago > 0
-                                         THEN GREATEST(0, pr.quests_completed - 1)
-                                         ELSE pr.quests_completed END,
-                 updated_at = now()
-           WHERE pr.id = v_user;
-        END IF;
-
-        -- `amount` NAO vai a zero: a trilha tem de mostrar quanto foi pago e
-        -- depois desfeito; `revoked_at` e quem diz que nao vale mais.
-        UPDATE public.economy_grants g
-           SET revoked_at = now(),
-               revoke_reason = p_tipo || ' v' || v_versao
-         WHERE g.user_id = v_user
-           AND g.kind = 'external_task'
-           AND g.source_id = v_task.id::text
-           AND g.revoked_at IS NULL
-           AND g.amount > 0;
-
-        v_efeito := v_efeito || jsonb_build_object(
-          'desfez_pontuacao', (v_xp_pago + v_coins_pago) > 0,
-          'xp_estornado', v_xp_pago, 'coins_estornados', v_coins_pago);
-      END;
-    ELSE
-      v_efeito := v_efeito || jsonb_build_object('desfez_pontuacao', false);
-    END IF;
-
-    UPDATE public.external_tasks et
-       SET status = CASE WHEN p_tipo = 'tarefa.cancelada' THEN 'cancelled' ELSE 'pending' END,
-           completed_at = NULL,
-           reopened_at = CASE WHEN p_tipo = 'tarefa.reaberta' THEN now() ELSE et.reopened_at END,
-           tarefa_dono_id = v_dono,
-           versao_dono = v_versao,
-           last_event = p_tipo,
-           last_evento_id = p_evento_id,
-           updated_at = now()
-     WHERE et.id = v_task.id;
-  END IF;
     -- Rito (E456): a tarefa voltou, entao a perda proposta e ainda nao
     -- decidida daquele dossie sai. Dossie decidido fica: decisao de grau nao
     -- se desfaz por evento, so por contestacao.
@@ -490,7 +430,6 @@ BEGIN
         v_efeito := v_efeito || jsonb_build_object('rito_erro', SQLERRM);
       END;
     END IF;
-  END IF;
 
   INSERT INTO public.tarefa_evento_estado AS e (
     tarefa_dono_id, versao_aplicada, ultimo_evento_id, ultimo_tipo, atualizado_em
@@ -521,8 +460,6 @@ BEGIN
   END IF;
 
   RETURN jsonb_build_object('aplicado', true, 'motivo', 'aplicado') || v_efeito;
-END;
-END;
 $fn$;
 
 COMMENT ON FUNCTION public.aplicar_evento_tarefa(uuid, text, text, timestamptz, jsonb, jsonb) IS

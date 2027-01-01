@@ -57,3 +57,4 @@
            updated_at = now()
      WHERE et.id = v_task.id;
   END IF;
+
