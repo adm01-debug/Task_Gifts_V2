@@ -193,13 +193,18 @@ test.describe("E456 - regra de peso, natureza do atraso e bonus", () => {
       }
       medido.push(`bonus_da_entrega ${casos.length} casos, ${divergencias} divergencias da conta a mao`);
 
-      // 3. Tela de pesos na versao publicada (rota de gestor; conta de gestor
-      //    nos segredos E2E_GESTOR_EMAIL/E2E_GESTOR_PASSWORD).
+      // 3. Tela de pesos na versao publicada. A rota e de gestor: a sessao de
+      //    gestor entra pelo mesmo storageState que o Playwright usa nos
+      //    testes de aplicacao (CI monta a partir dos segredos do dono, nunca
+      //    versionado); a conta de colaborador so mede o bloqueio.
       await page.goto("/admin/pesos-de-tarefa");
       await page.waitForLoadState("networkidle").catch(() => undefined);
       const caminhoDaTela = new URL(page.url()).pathname;
-      if (caminhoDaTela !== "/admin/pesos-de-tarefa") {
-        medido.push(`tela de pesos bloqueada para colaborador comum (rota redirecionou para ${caminhoDaTela})`);
+      const negado = normalizar(await page.locator("body").innerText()).includes("Acesso negado");
+      if (caminhoDaTela !== "/admin/pesos-de-tarefa" || negado) {
+        medido.push(
+          `tela de pesos bloqueada para esta sessao (rota ${caminhoDaTela}${negado ? ", acesso negado" : ""})`,
+        );
       } else {
         // 3a. Tabela de pesos: cada peso do banco (rotulo, peso e valor em
         //     pontos) tem que aparecer na tabela publicada.
