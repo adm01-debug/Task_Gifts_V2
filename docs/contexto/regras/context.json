@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d181fcc9fe4f0e932086f05ca9ebdbac0000afb9",
+  "sha": "e1a8e3e7f40dd9676ac89a5595a0ad2ca26be07d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 23:03 UTC",
+  "generated_at": "2027-01-01 01:18 UTC",
   "files_total": 2743,
   "code_files": 2542,
-  "code_lines": 414680
+  "code_lines": 414746
  },
  "version": "1.3.2",
- "facts_hash": "6f18f50122c92191",
+ "facts_hash": "248a107938070f40",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -66102,7 +66102,7 @@
   {
    "module": "src/test",
    "files": 759,
-   "lines": 84680,
+   "lines": 84693,
    "tables": [
     "enps_responses",
     "kudos",
@@ -66629,7 +66629,7 @@
   {
    "module": "tests",
    "files": 6,
-   "lines": 418,
+   "lines": 471,
    "tables": [],
    "exports": [
     "sessao.ts: E2E_EMAIL, E2E_PASSWORD, HAS_CREDENTIALS, entrar, signOutFromServer"
@@ -130973,6 +130973,10 @@
    {
     "file": "tests/e2e/autenticado.spec.ts",
     "name": "login abre o dashboard, a loja e as trilhas sem quebrar o JS"
+   },
+   {
+    "file": "tests/e2e/autenticado.spec.ts",
+    "name": "abre minhas missoes, ponto, a loja e o meu painel sem erro de JS"
    },
    {
     "file": "tests/e2e/happy-paths.spec.ts",
@@ -210127,7 +210131,7 @@
   },
   "src/test/oneOnOnePreparationService.test.ts": {
    "path": "src/test/oneOnOnePreparationService.test.ts",
-   "lines": 265,
+   "lines": 278,
    "is_test": true,
    "tests": [
     "oneOnOnePreparationService.generatePreparation",
@@ -224218,17 +224222,23 @@
   },
   "tests/e2e/autenticado.spec.ts": {
    "path": "tests/e2e/autenticado.spec.ts",
-   "lines": 58,
+   "lines": 111,
    "is_test": true,
    "rule_comments": [
     "publicada ficam de fora para este gate falhar apenas por regressão do PR."
    ],
    "temporal": [
+    "await expect(area.locator('.animate-pulse')).toHaveCount(0, { timeout: 20000 });",
+    "await expect(page.getByRole('button', { name: /Registrar (entrada|saída)/ }).first()).toBeVisible({ timeout: 20000 });",
+    "await expect(page.getByRole('heading', { name: 'Controle de ponto' }).first()).toBeVisible({ timeout: 20000 });",
+    "await expect(page.getByRole('heading', { name: 'Loja' }).first()).toBeVisible({ timeout: 20000 });",
+    "await expect(page.getByRole('heading', { name: 'Minhas missões' }).first()).toBeVisible({ timeout: 20000 });",
     "await expect(page.getByRole('region', { name: 'Estatísticas do usuário' })).toBeVisible({ timeout: 20000 });"
    ],
    "tests": [
     "Autenticado - Task Gifts",
-    "login abre o dashboard, a loja e as trilhas sem quebrar o JS"
+    "login abre o dashboard, a loja e as trilhas sem quebrar o JS",
+    "abre minhas missoes, ponto, a loja e o meu painel sem erro de JS"
    ]
   },
   "tests/e2e/happy-paths.spec.ts": {
@@ -224317,10 +224327,20 @@
   }
  },
  "git": {
-  "sha": "d181fcc9fe4f0e932086f05ca9ebdbac0000afb9",
+  "sha": "e1a8e3e7f40dd9676ac89a5595a0ad2ca26be07d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e1a8e3e",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "test(e513): prova logada de missoes, ponto, loja e painel sem erro de JS (#1314)",
+    "files": [
+     "src/test/oneOnOnePreparationService.test.ts",
+     "tests/e2e/autenticado.spec.ts"
+    ]
+   },
    {
     "sha": "d181fcc",
     "date": "2026-12-31",
@@ -224763,23 +224783,12 @@
     "author": "adm01-debug",
     "subject": "fix(banco): ensaio de banco volta a rodar como root e como postgres (#1280)",
     "files": []
-   },
-   {
-    "sha": "16bc2c6",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "test(e338): prova da porta 360 pelo caminho do consumidor vai para supabase/tests (#1284)",
-    "files": [
-     "scripts/db-tests/rodar.sh",
-     "scripts/db-tests/sugestao.yml",
-     "supabase/tests/e338-porta-360-consumidor.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db-tests/sugestao.yml",
-    8
+    7
    ],
    [
     "docs/plano-execucao-2026-12-25/etapas/onda-7-casa-em-ordem-4.md",
@@ -224826,6 +224835,14 @@
     2
    ],
    [
+    "src/test/oneOnOnePreparationService.test.ts",
+    1
+   ],
+   [
+    "tests/e2e/autenticado.spec.ts",
+    1
+   ],
+   [
     "docs/estado/23-registro-de-liberacoes-de-banco.md",
     1
    ],
@@ -224847,14 +224864,6 @@
    ],
    [
     "src/lib/routeChunks.ts",
-    1
-   ],
-   [
-    "src/lib/routes.ts",
-    1
-   ],
-   [
-    "src/pages/LiberacoesDeBanco.tsx",
     1
    ]
   ]

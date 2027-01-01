@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d181fcc9fe4f0e932086f05ca9ebdbac0000afb9",
+  "commit": "e1a8e3e7f40dd9676ac89a5595a0ad2ca26be07d",
   "branch": "main",
-  "data_commit": "2026-12-31T23:03:28Z",
+  "data_commit": "2026-12-31T22:18:13-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e1a8e3e",
+    "data": "2026-12-31",
+    "assunto": "test(e513): prova logada de missoes, ponto, loja e painel sem erro de JS (#1314)"
+   },
    {
     "sha": "d181fcc",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "9110ebc",
     "data": "2026-12-31",
     "assunto": "fix(design): textos com acento quebrado e ajustes desfeitos por engano (#1289)"
-   },
-   {
-    "sha": "dfc8469",
-    "data": "2026-12-31",
-    "assunto": "fix(gestor): volta o botao de enviar alertas de competencia (#1288)"
    }
   ],
-  "arquivos_mudados_7d": 992,
+  "arquivos_mudados_7d": 990,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -180,12 +180,12 @@
     "mudancas": 28
    },
    {
-    "pasta": "src/components/dashboard",
+    "pasta": "src/components/onboarding",
     "mudancas": 28
    },
    {
-    "pasta": "src/components/onboarding",
-    "mudancas": 28
+    "pasta": "src/components/dashboard",
+    "mudancas": 27
    },
    {
     "pasta": "src/components/mobile",
@@ -278,10 +278,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/DepartmentMissions.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/components/ui/card.tsx",
     "mudancas": 10
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/ManagerDashboard.tsx",
     "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/BehavioralBadgesWidget.tsx",
+    "mudancas": 9
    }
   ],
   "autores_30d": [
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2726,
   "arquivos_codigo": 2010,
-  "linhas_codigo": 338094,
+  "linhas_codigo": 338160,
   "rotas": 99,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 759,
-   "linhas": 84680
+   "linhas": 84693
   },
   "src/types": {
    "arquivos": 2,
@@ -456,7 +456,7 @@
   },
   "tests/e2e": {
    "arquivos": 5,
-   "linhas": 355
+   "linhas": 408
   },
   "vite.config.ts": {
    "arquivos": 1,

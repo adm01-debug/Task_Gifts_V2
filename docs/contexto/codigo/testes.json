@@ -4099,7 +4099,7 @@
   {
    "arquivo": "src/test/oneOnOnePreparationService.test.ts",
    "tipo": "unit",
-   "linhas": 265,
+   "linhas": 278,
    "testa": [
     "src/services/oneOnOnePreparationService.ts"
    ],
@@ -7176,9 +7176,9 @@
   {
    "arquivo": "tests/e2e/autenticado.spec.ts",
    "tipo": "e2e",
-   "linhas": 58,
+   "linhas": 111,
    "testa": [],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "tests/e2e/happy-paths.spec.ts",
