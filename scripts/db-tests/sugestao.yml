@@ -109,3 +109,9 @@
   migrations:
     - 20261305160000_rito_da_natureza_do_atraso.sql
     - 20261305180000_evento_do_kit_abre_o_rito.sql
+
+# E456: o rito da natureza do atraso (proposta, ouvida, decisao, estorno, extrato).
+- esquema: esquema-e456-pesos.sql
+  teste: e456-rito.sql
+  migrations:
+    - 20261305160000_rito_da_natureza_do_atraso.sql
