@@ -227,7 +227,7 @@ jobs:
             echo "::notice::sem E2E_EMAIL/E2E_PASSWORD neste repositorio: gate autenticado pulado."
             exit 0
           fi
-          bun playwright test --project=chromium tests/e2e/autenticado.spec.ts tests/e2e/e513-valores.spec.ts
+          bun playwright test --project=chromium tests/e2e/autenticado.spec.ts tests/e2e/e513-valores.spec.ts tests/e2e/e456-regra.spec.ts
 
       - name: E2E Nao-Bloqueante (happy paths exigem conta de teste dedicada)
         run: bun playwright test tests/e2e/happy-paths.spec.ts
