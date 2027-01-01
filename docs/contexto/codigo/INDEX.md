@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fb94565924ac9bf4978d6a55ad879f935fd05dd1` (2027-01-01T09:35:42-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `976e047bac4cea6ac03cfdab000e6cc2f2dbea0b` (2027-01-01T10:47:41-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2729 |
 | arquivos_codigo | 2013 |
-| linhas_codigo | 338907 |
+| linhas_codigo | 339031 |
 | rotas | 99 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -297,7 +297,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): CRON_SECRET, DEEPSEEK_API_KEY, EVOLUTION_API_FLAVOR, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_INSTANCE_TOKEN, EXTERNAL_SEND_SECRET, INTERNAL_FUNCTION_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENV, SLACK_ALERT_WEBHOOK_URL, TAREFA_EVENTOS_WEBHOOK_SECRETS, UPSTASH_REDIS_REST_TOKEN, UPSTASH_REDIS_REST_URL, VITE_SENTRY_DSN, WEBHOOK_HEALTH_MIN_SAMPLE, WEBHOOK_HEALTH_THRESHOLD, WEBHOOK_SECRET, ZAPP_MENSAGENS_CRON_SECRET
 
 ## Permissões / papéis
-- papéis no código: alert (29), status (23), admin (22), button (17), dialog (15), manager (14), user (11), alertdialog (6), progressbar (6), system (6), assistant (5), group (4), radiogroup (4), combobox (3), employee (3), listbox (3), mentor (3), menu (3), radio (3), tablist (3), tooltip (3), grid (2), img (2), slider (2), tab (2), Cargos (1), banner (1), checkbox (1), contentinfo (1), gridcell (1), link (1), list (1), listitem (1), long (1), menubar (1), menuitem (1), navigation (1), option (1), papel_fantasma (1), presentation (1), region (1), robot (1), role_assigned (1), searchbox (1), separator (1), short (1), super_admin (1), textbox (1)
+- papéis no código: alert (29), admin (23), status (23), button (17), dialog (15), manager (14), user (11), alertdialog (6), progressbar (6), system (6), assistant (5), group (4), radiogroup (4), combobox (3), employee (3), listbox (3), mentor (3), menu (3), radio (3), tablist (3), tooltip (3), grid (2), img (2), slider (2), tab (2), Cargos (1), banner (1), checkbox (1), contentinfo (1), gridcell (1), link (1), list (1), listitem (1), long (1), menubar (1), menuitem (1), navigation (1), option (1), papel_fantasma (1), presentation (1), region (1), robot (1), role_assigned (1), searchbox (1), separator (1), short (1), super_admin (1), textbox (1)
 - enums de papel: app_role: admin|manager|employee
 - guards: src/components/IpAccessGuard.tsx, src/components/engagement/diagnostics/AnonymityGuardNotice.tsx, src/components/rbac/AccessControl.tsx, src/components/rbac/ProtectedRoute.tsx, src/contexts/NavigationGuardContext.tsx · rotas protegidas: 20 · públicas: /, /*, /*, /admin/burn-rate, /admin/chaves-360, /admin/error-budget, /admin/executive-report, /admin/incident-metrics, /admin/liberacoes-de-banco, /admin/pesos-de-tarefa, /admin/postmortems, /admin/registros-excluidos, /admin/reliability, /admin/runbook/:type, /admin/security-digests, /admin/security-runbook, /admin/webhooks/:id, /admin/webhooks/executive, /admin/webhooks/new, /album, /analytics, /announcements, /audit, /bi, /bingo, /campanhas, /campanhas/:id, /campanhas/:id/ranking-equipes, /campanhas/equipes, /campanhas/historico, /checkins, /chefao, /clima, /conquistas, /duelos, /engajamento, /engajamento/diagnostico, /engajamento/nr1, /engajamento/opinioes, /estatisticas, /eventos/:eventId, /executivo, /feed, /feedback, /forgot-password, /goals, /guerra-departamentos, /leagues, /leilao, /loja, /manager, /memoria, /mentoria, /minhas-missoes, /minhas-tarefas, /notificacoes, /pdi, /pergunta-do-dia, /planos-acao, /ponto, /previsoes, /profile, /quest-builder, /quiz, /raspadinha, /relampago, /reports, /reset-password, /roleta, /security, /sequencia, /surveys, /tabuleiro, /torneios, /trails, /trails/:id, /verificar, /verificar/:code
 - feature flags: ENABLE_ANALYTICS
@@ -320,8 +320,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17703 nós · 44604 arestas · 1287 comunidades · grafo do commit `fb945659`
-- comunidades maiores: vitest (414), @tanstack/react-query (297), react (292), lucide-react (289), badge.tsx (169), formatNumber (161), PageShell.tsx (157), skeleton.tsx (154), cn (138), App.tsx (136), client.ts (136), framer-motion (128)
+- 17703 nós · 44609 arestas · 1276 comunidades · grafo do commit `976e047b`
+- comunidades maiores: vitest (370), lucide-react (253), react (228), @testing-library/react (205), Badge (192), skeleton.tsx (183), cn (145), badge.tsx (135), requestId.ts (131), react-router-dom (127), NotificationCenter.tsx (124), @tanstack/react-query (124)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -420,6 +420,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2027-01-01 `976e047` fix(vazios): memoria e incidentes dizem o proximo passo sem mandar ampliar no limite (#1323)
 - 2027-01-01 `fb94565` test(e513): compara o valor exibido em missoes, ponto, loja e painel com o banco (#1319)
 - 2027-01-01 `c48254d` chore: fecha #1315 e #1316 entregues juntas na #1321 (#1322)
 - 2027-01-01 `08e762b` chore: atualiza o grafo do Graphify [auto] (#1320)
@@ -434,7 +435,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `9995bae` docs(e183): fecha checklist com CI verde e merge na main (#1306)
 - 2026-12-31 `797b986` chore(e182): apaga textos, validadores, formatadores e tipos sem consumo (#1307)
 - 2026-12-31 `b1feb41` refactor(lib): E184 parte 2 - tira copias de regra e esquemas sem uso (#1311)
-- 2026-12-31 `f62242d` docs(e185): inventarios refletem a E183 (ActiveDuelsCard e useCatalogoDeCompetencias) (#1305)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

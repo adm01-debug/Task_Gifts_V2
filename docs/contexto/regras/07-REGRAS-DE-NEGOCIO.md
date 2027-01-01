@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fb94565924` · branch `main` · 2027-01-01 12:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `976e047bac` · branch `main` · 2027-01-01 13:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4214,7 +4214,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 | `manager` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 
-## K. Testes como especificação (6804 testes em 776 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6805 testes em 776 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4377,6 +4377,7 @@ _nenhum item encontrado_
 | `src/test/socialFeedService.test.ts` | 12 | socialFeedService · getRecentActivities · devolve vazio sem consultar perfis quando não há evento · junta o nome do autor ao evento de auditoria … |
 | `src/test/sus187.test.ts` | 12 | etapa 187 - SUS (System Usability Scale) · todas as notas 5 nas impares e 1 nas pares da 100 · todas as notas 1 nas impares e 5 nas pares da 0 · respostas neutras (3 em tudo) dao 50 … |
 | `src/test/useLoginLockout.test.ts` | 12 | useLoginLockout (contador local, S16) · até 4 falhas não bloqueia; a 5a bloqueia por 5 min · 7 falhas -> 15 min e 10 falhas -> 30 min · o prazo conta a partir da ÚLTIMA falha … |
+| `src/test/vaziosVerdadeirosEFalhas.test.tsx` | 12 | vazios verdadeiros e falhas de consulta · geo: ligado=%s, registrar tudo=%s não promete acesso liberado · alertas: consulta que falha não diz que não há alerta · integrações: filtro de rotação sem resultado não diz que não houve entrega … |
 | `src/test/wagerIntegrityReviewEventService.test.ts` | 12 | wagerIntegrityReviewEventService — leitura · filtra a janela, ordena do mais recente e limita · limite %s vira %s · normaliza a janela quando o banco devolve valor inesperado … |
 | `src/test/webVitals185.test.ts` | 12 | etapa 185 - Web Vitals por rota · classifica cada metrica pelas metas do Google · segmenta mobile e desktop pela largura · arredonda tempo em ms inteiro e CLS em 3 casas … |
 | `supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts` | 12 | trail-recommendations — parsing da resposta do modelo · extrai o JSON de um bloco markdown · devolve o texto puro quando nao ha bloco · trail-recommendations — normalizacao para o contrato … |
@@ -4399,7 +4400,6 @@ _nenhum item encontrado_
 | `src/test/seasonalEventsService.test.ts` | 11 | seasonalEventsService.incrementProgress · delega o incremento à RPC do banco · não escreve progresso pelo cliente · evento fora da janela não gera erro … |
 | `src/test/shopPurchaseRpc.test.ts` | 11 | compra da loja · usa a RPC transacional e manda só recompensa e quantidade · sem a RPC no banco, a compra falha em vez de cair no caminho inseguro · erro de negócio da RPC vira mensagem em português … |
 | `src/test/tradingCards.simulation.test.ts` | 11 | Álbum de cartas — simulação massiva · preserva invariantes de sorteio, garantia e contabilidade em 800 cenários · é determinístico e indiferente à ordem de chegada do pool · resiste a pool corrompido sem lançar exceção … |
-| `src/test/vaziosVerdadeirosEFalhas.test.tsx` | 11 | vazios verdadeiros e falhas de consulta · geo: ligado=%s, registrar tudo=%s não promete acesso liberado · alertas: consulta que falha não diz que não há alerta · integrações: filtro de rotação sem resultado não diz que não houve entrega … |
 | `src/test/xpBalancing.test.ts` | 11 | xpBalancingService · computeGini retorna 0 para distribuição uniforme · computeGini retorna alto para distribuição desigual · median e mean funcionam … |
 | `tests/e2e/smoke.spec.ts` | 11 | Smoke — bootstrap da aplicação · carrega /auth sem erros de console críticos · rota protegida redireciona para /auth quando deslogado · rota /previsoes da gamificacao e protegida e navega de verdade … |
 | `src/hooks/__tests__/useShop.test.tsx` | 10 | useShopRewards · busca a lista de recompensas · useUserPurchases · não busca sem usuário autenticado … |

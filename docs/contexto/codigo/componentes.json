@@ -3766,7 +3766,7 @@
     "LuckyWheelPayoutPanel"
    ],
    "export_default": null,
-   "linhas": 271,
+   "linhas": 306,
    "dominio": "components/luckywheel",
    "hooks_locais": [
     "useLuckyWheelAdminPrizes",
@@ -7051,7 +7051,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 134,
+   "usado_por": 135,
    "orfao": false
   },
   {
@@ -8912,7 +8912,7 @@
     "MemoryGamePage"
    ],
    "export_default": "MemoryGamePage",
-   "linhas": 317,
+   "linhas": 331,
    "dominio": "pages",
    "hooks_locais": [
     "useFinishMemorySession",

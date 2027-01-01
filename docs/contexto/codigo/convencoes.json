@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(vazios): memoria e incidentes dizem o proximo passo sem mandar ampliar no limite (#1323)",
    "test(e513): compara o valor exibido em missoes, ponto, loja e painel com o banco (#1319)",
    "chore: fecha #1315 e #1316 entregues juntas na #1321 (#1322)",
    "chore: atualiza o grafo do Graphify [auto] (#1320)",
-   "test(e513): prova logada de missoes, ponto, loja e painel sem erro de JS (#1314)",
-   "fix(banco): desfazer do registro de liberacoes roda em transacao (#1313)"
+   "test(e513): prova logada de missoes, ponto, loja e painel sem erro de JS (#1314)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

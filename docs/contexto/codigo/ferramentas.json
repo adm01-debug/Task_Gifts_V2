@@ -1054,12 +1054,12 @@
     "ocorrencias": 29
    },
    {
-    "papel": "status",
+    "papel": "admin",
     "ocorrencias": 23
    },
    {
-    "papel": "admin",
-    "ocorrencias": 22
+    "papel": "status",
+    "ocorrencias": 23
    },
    {
     "papel": "button",

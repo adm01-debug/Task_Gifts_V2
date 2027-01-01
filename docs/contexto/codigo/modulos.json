@@ -4670,7 +4670,7 @@
    "modulo": "components/luckywheel",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 1385,
+   "linhas": 1420,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13971,7 +13971,7 @@
    "modulo": "pages",
    "arquivos": 96,
    "testes": 0,
-   "linhas": 30154,
+   "linhas": 30178,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",

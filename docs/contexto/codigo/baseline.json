@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fb94565924ac9bf4978d6a55ad879f935fd05dd1",
+  "commit": "976e047bac4cea6ac03cfdab000e6cc2f2dbea0b",
   "branch": "main",
-  "data_commit": "2027-01-01T09:35:42-03:00",
+  "data_commit": "2027-01-01T10:47:41-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "976e047",
+    "data": "2027-01-01",
+    "assunto": "fix(vazios): memoria e incidentes dizem o proximo passo sem mandar ampliar no limite (#1323)"
+   },
    {
     "sha": "fb94565",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "4fd28ac",
     "data": "2026-12-31",
     "assunto": "fix(ajuda): botao de tours sai do topo e entra no cabecalho da tela (#1294)"
-   },
-   {
-    "sha": "69f2f49",
-    "data": "2026-12-31",
-    "assunto": "test(e513): horas de treino e relatorio executivo com prova que roda na suite (#1293)"
    }
   ],
-  "arquivos_mudados_7d": 994,
+  "arquivos_mudados_7d": 993,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -290,12 +290,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/ManagerDashboard.tsx",
+    "arquivo": "src/pages/IncidentMetrics.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/BehavioralBadgesWidget.tsx",
-    "mudancas": 9
+    "arquivo": "src/pages/ManagerDashboard.tsx",
+    "mudancas": 10
    }
   ],
   "autores_30d": [
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2729,
   "arquivos_codigo": 2013,
-  "linhas_codigo": 338907,
+  "linhas_codigo": 339031,
   "rotas": 99,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 514,
-   "linhas": 91219
+   "linhas": 91254
   },
   "src/contexts": {
    "arquivos": 7,
@@ -420,7 +420,7 @@
   },
   "src/pages": {
    "arquivos": 97,
-   "linhas": 30341
+   "linhas": 30365
   },
   "src/services": {
    "arquivos": 122,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 759,
-   "linhas": 84693
+   "linhas": 84758
   },
   "src/types": {
    "arquivos": 2,

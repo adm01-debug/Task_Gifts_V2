@@ -6844,15 +6844,17 @@
   {
    "arquivo": "src/test/vaziosVerdadeirosEFalhas.test.tsx",
    "tipo": "unit",
-   "linhas": 185,
+   "linhas": 250,
    "testa": [
     "src/components/admin/GeoBlockingManager.tsx",
     "src/components/board/BoardStuckPlayersPanel.tsx",
     "src/components/luckywheel/LuckyWheelPayoutPanel.tsx",
     "src/components/security/SecurityAlertsPanel.tsx",
+    "src/pages/IncidentMetrics.tsx",
+    "src/pages/MemoryGamePage.tsx",
     "src/pages/WebhooksAdmin.tsx"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "src/test/vercelRewrite155.test.ts",
@@ -7650,13 +7652,14 @@
   "src/pages/DepartmentWarPage.tsx": 1,
   "src/pages/Duels.tsx": 2,
   "src/pages/ErrorBudget.tsx": 1,
-  "src/pages/IncidentMetrics.tsx": 1,
+  "src/pages/IncidentMetrics.tsx": 2,
   "src/pages/Index.tsx": 1,
   "src/pages/Leagues.tsx": 3,
   "src/pages/LearningTrails.tsx": 2,
   "src/pages/LuckyWheelPage.tsx": 1,
   "src/pages/ManagerDashboard.tsx": 2,
   "src/pages/MemoryDeckAdminPage.tsx": 1,
+  "src/pages/MemoryGamePage.tsx": 1,
   "src/pages/MinhasMissoes.tsx": 3,
   "src/pages/MinhasTarefas.tsx": 2,
   "src/pages/NotFound.tsx": 6,
@@ -7830,7 +7833,6 @@
    "src/pages/Goals.tsx",
    "src/pages/LightningQuizPage.tsx",
    "src/pages/LuckyWheelAdmin.tsx",
-   "src/pages/MemoryGamePage.tsx",
    "src/pages/Mentoria.tsx",
    "src/pages/MissoesDepartamentoAdmin.tsx",
    "src/pages/Nr1Risks.tsx",
