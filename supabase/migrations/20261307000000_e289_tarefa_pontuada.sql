@@ -644,11 +644,24 @@ BEGIN
 
   -- E289: nao pontuou = evento nao aplicado. Nada avanca de versao nem fica
   -- marcado como processado, e a reemissao depois do acerto vale de novo.
-  IF v_pontuada_resultado = 'nao_pontuado' AND v_pontuada_motivo IN ('sem_responsavel', 'sem_regra') THEN
-    DELETE FROM public.tarefa_evento_estado
-     WHERE tarefa_dono_id = v_dono
-       AND ultimo_evento_id = p_evento_id
-       AND versao_aplicada = v_versao;
+  -- Mesmo desfazer para motivo de pontuacao (sem_responsavel, sem_regra) e para
+  -- efeito sem responsavel: a linha do estado volta a ser aceita.
+  IF v_pontuada_resultado = 'nao_pontuado'
+     AND v_pontuada_motivo IN ('sem_responsavel', 'sem_regra')
+     AND EXISTS (SELECT 1 FROM public.tarefa_evento_estado s
+                  WHERE s.tarefa_dono_id = v_dono
+                    AND s.ultimo_evento_id = p_evento_id
+                    AND s.versao_aplicada = v_versao)
+  THEN
+    BEGIN
+      DELETE FROM public.tarefa_evento_estado
+       WHERE tarefa_dono_id = v_dono
+         AND ultimo_evento_id = p_evento_id
+         AND versao_aplicada = v_versao;
+    EXCEPTION WHEN OTHERS THEN
+      -- Linha ja removida por outro caminho: o desfazer ja estava feito.
+      NULL;
+    END;
     UPDATE public.evento_inbox
        SET processado_em = NULL, efeito = v_efeito
      WHERE evento_id = p_evento_id;
@@ -660,10 +673,6 @@ BEGIN
   -- reemitir) e a linha nao avanca de versao, para a conclusao nao virar
   -- `fora_de_ordem` depois do vinculo.
   IF COALESCE((v_efeito ->> 'sem_responsavel')::boolean, false) THEN
-    DELETE FROM public.tarefa_evento_estado
-     WHERE tarefa_dono_id = v_dono
-       AND ultimo_evento_id = p_evento_id
-       AND versao_aplicada = v_versao;
     UPDATE public.evento_inbox
        SET processado_em = NULL, efeito = v_efeito
      WHERE evento_id = p_evento_id;
