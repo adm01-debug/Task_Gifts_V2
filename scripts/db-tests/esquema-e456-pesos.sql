@@ -56,6 +56,31 @@ create table if not exists public.extrato_pontos (
 
 
 
+-- --- tarefas do kit (20251223004907): o dossie do atraso le a tarefa que atrasou ---
+create table public.external_tasks (
+  id uuid primary key default gen_random_uuid(),
+  api_key_id uuid,
+  external_id text not null,
+  external_system text not null,
+  user_email text not null,
+  user_id uuid,
+  title text not null,
+  description text,
+  category text,
+  priority text default 'medium',
+  status text not null default 'pending',
+  xp_reward integer not null default 50,
+  coin_reward integer not null default 25,
+  xp_penalty_late integer not null default 25,
+  xp_penalty_rework integer not null default 50,
+  deadline_at timestamptz,
+  started_at timestamptz,
+  completed_at timestamptz,
+  metadata jsonb default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (external_system, external_id)
+);
 -- --- base: a migration 20261302120000 inteira, copiada para o banco descartavel ---
 -- E456 - peso por tarefa e por natureza do atraso, com bonus.
 --
