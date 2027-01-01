@@ -28,6 +28,9 @@ BEGIN;
 ALTER TABLE public.atraso_pendente_do_gestor
   ADD COLUMN IF NOT EXISTS etapa_do_rito text NOT NULL DEFAULT 'decidido',
   ADD COLUMN IF NOT EXISTS gestor_id uuid REFERENCES public.profiles(id) ON DELETE SET NULL,
+  ADD COLUMN IF NOT EXISTS nome_da_pessoa text,
+  ADD COLUMN IF NOT EXISTS simulado boolean NOT NULL DEFAULT false,
+  ADD COLUMN IF NOT EXISTS valor_perda integer NOT NULL DEFAULT 0,
   ADD COLUMN IF NOT EXISTS proposta_grau text,
   ADD COLUMN IF NOT EXISTS proposta_motivo text,
   ADD COLUMN IF NOT EXISTS proposta_evidencia text,
@@ -168,6 +171,7 @@ BEGIN
     RAISE EXCEPTION 'melhoria nao encontrada ou ja concluida' USING ERRCODE = 'P0002';
   END IF;
   RETURN jsonb_build_object('id', p_id, 'feito', true);
+END;
 $fn$;
 
 REVOKE ALL ON FUNCTION public.melhorias_do_rito_para_mim() FROM PUBLIC, anon;
@@ -223,8 +227,9 @@ SECURITY DEFINER
 SET search_path TO 'public'
 AS $fn$
   SELECT pr.id,
-         COALESCE(NULLIF(btrim(pr.display_name), ''),
-                  NULLIF(btrim(pr.email), ''),
+         COALESCE(NULLIF(btrim(to_jsonb(pr) ->> 'display_name'), ''),
+                  NULLIF(btrim(to_jsonb(pr) ->> 'email'), ''),
+                  NULLIF(btrim(to_jsonb(pr) ->> 'full_name'), ''),
                   'Pessoa da equipe')::text AS nome
     FROM public.profiles pr
    WHERE pr.id = ANY (COALESCE(p_ids, ARRAY[]::uuid[]));
@@ -468,7 +473,7 @@ BEGIN
     0, 1, COALESCE(p_origem, 'medido'), v_grau, NULL,
     now() + make_interval(days => v_dias), 'proposta'
   )
-  ON CONFLICT (sistema, tarefa_dono_id) DO UPDATE
+  ON CONFLICT (sistema, tarefa_dono_id) WHERE tarefa_dono_id IS NOT NULL DO UPDATE
     SET atraso_horas_uteis = GREATEST(a.atraso_horas_uteis, EXCLUDED.atraso_horas_uteis),
         dias_uteis_atraso  = GREATEST(a.dias_uteis_atraso, EXCLUDED.dias_uteis_atraso),
         fator_tempo        = GREATEST(a.fator_tempo, EXCLUDED.fator_tempo),
@@ -544,9 +549,10 @@ BEGIN
     FROM public.perfil_publico(ARRAY[a.user_id, a.gestor_id, a.proposto_por,
                                      a.confirmado_por, a.julgado_por]::uuid[]) p;
 
-  SELECT to_jsonb(t) - 'descricao' INTO v_tarefa
+  -- A tarefa do kit ja vem sem a descricao: o dossie nao repete o texto livre.
+  SELECT to_jsonb(t) - ARRAY['descricao', 'description'] INTO v_tarefa
     FROM public.external_tasks t
-   WHERE t.tarefa_dono_id = a.tarefa_dono_id
+   WHERE t.external_id = a.tarefa_dono_id::text
      AND t.external_system = a.sistema
    LIMIT 1;
 
@@ -646,7 +652,9 @@ CREATE OR REPLACE FUNCTION public.propor_grau_do_atraso(
   p_atraso_id uuid,
   p_grau text,
   p_motivo text,
-  p_evidencia text DEFAULT NULL
+  p_evidencia text DEFAULT NULL,
+  p_ha_causa_de_processo boolean DEFAULT NULL,
+  p_causa_de_processo_texto text DEFAULT NULL
 )
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -660,6 +668,7 @@ DECLARE
   v_motivo text := NULLIF(btrim(COALESCE(p_motivo, '')), '');
   v_dias integer;
   v_melhorias uuid[];
+  v_melhoria uuid;
 BEGIN
   IF v_uid IS NULL THEN
     RAISE EXCEPTION 'entre na sua conta para propor grau' USING ERRCODE = '42501';
@@ -688,8 +697,15 @@ BEGIN
   IF p_grau <> 'G0' AND NULLIF(btrim(COALESCE(p_evidencia, '')), '') IS NULL THEN
     RAISE EXCEPTION 'grau diferente de G0 exige evidencia (link, documento ou fato)' USING ERRCODE = '22023';
   END IF;
-  IF p_grau IN ('G3', 'G4') AND a.ha_causa_de_processo IS NULL THEN
+  IF p_grau IN ('G3', 'G4') AND p_ha_causa_de_processo IS NULL AND a.ha_causa_de_processo IS NULL THEN
     RAISE EXCEPTION 'reincidencia e caso intencional exigem responder antes se ha causa de processo' USING ERRCODE = '22023';
+  END IF;
+
+  -- G3 com causa de processo: quem propos respondeu e a falha e do processo.
+  IF p_grau = 'G3' AND COALESCE(p_ha_causa_de_processo, a.ha_causa_de_processo, false) THEN
+    p_grau := 'G1';
+    v_motivo := v_motivo || ' | reincidencia com causa de processo: volta a G1 e abre melhoria de processo';
+    p_evidencia := COALESCE(NULLIF(btrim(COALESCE(p_causa_de_processo_texto, '')), ''), p_evidencia);
   END IF;
 
   UPDATE public.atraso_pendente_do_gestor
@@ -698,7 +714,12 @@ BEGIN
          proposta_motivo = v_motivo,
          proposta_evidencia = p_evidencia,
          proposto_por = v_uid,
-         proposto_em = now()
+         proposto_em = now(),
+         ha_causa_de_processo = CASE WHEN p_grau IN ('G3', 'G4')
+                                     THEN COALESCE(p_ha_causa_de_processo, a.ha_causa_de_processo)
+                                     ELSE a.ha_causa_de_processo END,
+         causa_de_processo_texto = COALESCE(NULLIF(btrim(COALESCE(p_causa_de_processo_texto, '')), ''),
+                                            a.causa_de_processo_texto)
    WHERE id = p_atraso_id;
 
   -- G0 (causa de fora) e decisao imediata, sem perda.
@@ -731,8 +752,8 @@ BEGIN
                                                  motivo, vence_em)
     VALUES (p_atraso_id, a.sistema, a.tipo, a.user_id, v_uid, 'treinamento', v_motivo,
             now() + interval '5 days')
-    RETURNING id INTO v_dias;
-    UPDATE public.atraso_pendente_do_gestor SET melhoria_id = v_dias WHERE id = p_atraso_id;
+    RETURNING id INTO v_melhoria;
+    UPDATE public.atraso_pendente_do_gestor SET melhoria_id = v_melhoria WHERE id = p_atraso_id;
   END IF;
 
   RETURN jsonb_build_object('id', p_atraso_id, 'etapa', 'ouvida', 'grau', p_grau,
@@ -744,8 +765,9 @@ BEGIN
 END;
 $fn$;
 
-REVOKE ALL ON FUNCTION public.propor_grau_do_atraso(uuid, text, text, text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.propor_grau_do_atraso(uuid, text, text, text) TO authenticated, service_role;
+REVOKE ALL ON FUNCTION public.propor_grau_do_atraso(uuid, text, text, text, boolean, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.propor_grau_do_atraso(uuid, text, text, text, boolean, text) TO authenticated, service_role;
+DROP FUNCTION IF EXISTS public.propor_grau_do_atraso(uuid, text, text, text);
 
 -- 9) Manifestacao da pessoa ouvida (pode anexar evidencia e responder causa de processo)
 CREATE OR REPLACE FUNCTION public.manifestar_no_atraso(
@@ -855,15 +877,10 @@ BEGIN
 
   -- A pessoa precisa ser ouvida antes de G2b/G2c/G3/G4.
   IF public.grau_exige_ouvida(v_grau) THEN
-    IF a.etapa_do_rito = 'proposta' AND a.manifestado_em IS NULL
-       AND a.ouvir_ate IS NOT NULL AND now() < a.ouvir_ate THEN
+    IF a.manifestado_em IS NULL
+       AND (a.etapa_do_rito = 'proposta' OR a.ouvir_ate IS NULL OR now() < a.ouvir_ate) THEN
       RAISE EXCEPTION 'este grau exige ouvir a pessoa primeiro: o prazo para ela se manifestar vai ate %',
-        to_char(a.ouvir_ate AT TIME ZONE 'America/Sao_Paulo', 'DD/MM/YYYY HH24:MI')
-        USING ERRCODE = '22023';
-    END IF;
-    IF a.etapa_do_rito = 'proposta' AND a.ouvir_ate IS NOT NULL AND now() < a.ouvir_ate THEN
-      RAISE EXCEPTION 'este grau exige ouvir a pessoa primeiro (prazo ate %)',
-        to_char(a.ouvir_ate AT TIME ZONE 'America/Sao_Paulo', 'DD/MM/YYYY HH24:MI')
+        COALESCE(to_char(a.ouvir_ate AT TIME ZONE 'America/Sao_Paulo', 'DD/MM/YYYY HH24:MI'), 'o prazo')
         USING ERRCODE = '22023';
     END IF;
   END IF;
@@ -1134,6 +1151,7 @@ BEGIN
              ELSE 'Ninguem julgou a contestacao no prazo: vale a favor da pessoa, perda estornada.'
            END;
 
+  -- Sem perda lancada nao ha o que estornar, mas o rito fecha e a trilha fica.
   IF v_perda.id IS NOT NULL AND v_perda.pontos <> 0 THEN
     INSERT INTO public.extrato_pontos (
       user_id, tipo, pontos, atraso_id, estorna_id, pontos_brutos, pontos_cortados_pelo_teto,
@@ -1143,6 +1161,16 @@ BEGIN
       -v_perda.pontos_brutos, -v_perda.pontos_cortados_pelo_teto, false,
       v_txt || COALESCE(' Motivo: ' || p_motivo, ''),
       jsonb_build_object('resultado', p_resultado, 'grau', a.grau_decidido, 'etapa', 'encerrado'))
+    RETURNING id INTO v_novo;
+  ELSIF a.contestado_em IS NOT NULL THEN
+    INSERT INTO public.extrato_pontos (
+      user_id, tipo, pontos, atraso_id, estorna_id, pontos_brutos, pontos_cortados_pelo_teto,
+      vale_de_verdade, explicacao, conta_aberta)
+    VALUES (
+      a.user_id, 'estorno_perda', 0, a.id, NULL, 0, 0, false,
+      v_txt || COALESCE(' Motivo: ' || p_motivo, '') || ' (nada a devolver: o atraso nao tinha perda lancada)',
+      jsonb_build_object('resultado', p_resultado, 'grau', a.grau_decidido, 'etapa', 'encerrado',
+                         'sem_perda_lancada', true))
     RETURNING id INTO v_novo;
   END IF;
 
@@ -1220,6 +1248,7 @@ COMMIT;
 BEGIN;
 
 -- 15) Filas para o gestor/RH
+DROP FUNCTION IF EXISTS public.atrasos_a_classificar(integer);
 CREATE OR REPLACE FUNCTION public.atrasos_a_classificar(p_limite integer DEFAULT 30)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -1270,6 +1299,7 @@ BEGIN
   RETURN v_res;
 END;
 $fn$;
+
 
 REVOKE ALL ON FUNCTION public.atrasos_a_classificar(integer) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.atrasos_a_classificar(integer) TO authenticated, service_role;
@@ -1590,7 +1620,6 @@ BEGIN
     'sequencia_no_prazo', v_seq, 'proximo_bonus_em', v_dias_para, 'proximo_bonus_pct', v_prox_pct);
 END;
 $fn$;
-BEGIN;
 
 -- 20) Indicadores do gestor e o mapa de onde a empresa perde
 CREATE OR REPLACE FUNCTION public.indicadores_do_gestor(p_dias integer DEFAULT 90)
