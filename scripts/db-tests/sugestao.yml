@@ -21,6 +21,15 @@
     - 20261304090000_peso_inicial_bonus_e_estorno.sql
     - 20261304091100_pesos_corrigidos_bonus_e_estorno.sql
 
+# E456 (2.7): estorno com a origem trancada e um so estorno por ganho (#1272).
+# A mesma cadeia dos pesos, mais a cerca unica que a 20261306010000 cria.
+- esquema: esquema-e456-pesos.sql
+  teste: estorno-tranca-origem-e-um-por-ganho.sql
+  migrations:
+    - 20261304090000_peso_inicial_bonus_e_estorno.sql
+    - 20261304091100_pesos_corrigidos_bonus_e_estorno.sql
+    - 20261306010000_estorno_tranca_origem_e_um_por_ganho.sql
+
 # E338: porta indicadores-360 pelo caminho do consumidor (supabase/tests).
 - esquema: esquema-porta-360.sql
   teste: ../supabase/tests/e338-porta-360-consumidor.sql
