@@ -142,6 +142,7 @@ DECLARE
   v_pontuada_existente_motivo text;
   v_pontuada_anterior text;
   v_efeito_conclusao_antes jsonb;
+  v_efeito_conclusao jsonb;
   v_estado_antes text;
   v_efeito_antes jsonb;
   v_versao_antes integer;
@@ -577,6 +578,10 @@ BEGIN
   -- de novo e devolve o mesmo resultado sem erro. Reabertura/cancelamento nao
   -- apaga o registro nem estorna ponto.
   IF v_pontuada_resultado IS NOT NULL THEN
+    -- E289: efeito montado agora (o da conclusao/nova recusa). E o que volta
+    -- se o INSERT achar o registro ja existente: antes devolvia null e a
+    -- reemissao perdia a resposta.
+    v_efeito_conclusao := v_efeito;
     SELECT tp.resultado INTO v_pontuada_resultado_antes
       FROM public.tarefa_pontuada tp
      WHERE tp.origem = v_sistema AND tp.tarefa_id = v_task.id::text;
@@ -611,9 +616,15 @@ BEGIN
         v_pontuada_resultado := 'pontuado';
         v_pontuada_motivo := NULL;
       END IF;
-      v_efeito := v_efeito_antes;
-      v_estado := v_estado_antes;
-      v_versao_aplicada := v_versao_antes;
+      -- E289: o efeito desta entrega e o que foi montado agora (ordem,
+      -- sem_regra, sem_responsavel...) e nao o de antes do registro; antes
+      -- v_efeito_antes vinha nulo e a resposta das recusas saia vazia.
+      v_efeito := COALESCE(
+        v_efeito_conclusao || jsonb_build_object(
+          'pontuou', v_pontuada_resultado = 'pontuado',
+          'xp_earned', v_pontuada_xp,
+          'coins_earned', v_pontuada_coins),
+        v_efeito_antes, '{}'::jsonb);
     END IF;
     v_efeito := v_efeito || jsonb_build_object(
       'tarefa_pontuada_id', v_pontuada_id,
