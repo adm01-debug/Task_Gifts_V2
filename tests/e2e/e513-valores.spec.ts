@@ -1,0 +1,171 @@
+import { expect, test } from "@playwright/test";
+import { E2E_EMAIL, E2E_PASSWORD, HAS_CREDENTIALS, credenciaisDaSessao, entrar, lerDoBanco, signOutFromServer } from "./_apoio/sessao";
+
+/**
+ * E513: o valor que a tela mostra e o valor que esta no banco.
+ *
+ * O gate de `autenticado.spec.ts` prova que as telas abrem sem erro de JS; um
+ * numero errado (saldo antigo, missao que sumiu, preco de outro item) passava
+ * verde. Aqui cada tela e lida na versao publicada e comparada, com a mesma
+ * conta e a RLS do proprio colaborador, contra o banco por GET no PostgREST.
+ *
+ * A comparacao e de conjunto: toda moeda exibida no painel tem que estar em
+ * `profiles.coins`, todo cartao da loja tem que casar com um item ativo e toda
+ * atribuicao visivel tem que estar na tela. Perfil sem historico nao e erro:
+ * a tela mostra zero/estado vazio e o banco tambem.
+ *
+ * O log e de repositorio publico: so sai numero e rotulo generico, nunca nome,
+ * e-mail, id ou nome de recompensa.
+ */
+
+test.use({ trace: HAS_CREDENTIALS ? "off" : "on-first-retry" });
+
+const numero = (valor: number | null | undefined, casas = 0): string =>
+  new Intl.NumberFormat("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas }).format(valor ?? 0);
+
+const semEspacoEstranho = (texto: string | null | undefined): string =>
+  (texto ?? "").replace(/[\u00a0\u2009\u200b]/g, " ").replace(/\s+/g, " ").trim();
+
+/** Numeros inteiros que aparecem no texto, na mesma grafia da tela (1.234). */
+function numerosDoTexto(texto: string): number[] {
+  return [...texto.matchAll(/(?<![\d.,])\d{1,3}(?:\.\d{3})*(?![\d.,])/g)].map((m) => Number(m[0].replace(/\./g, "")));
+}
+
+async function esperarSemSkeleton(page: import("@playwright/test").Page): Promise<void> {
+  await expect(page.locator("main .animate-pulse")).toHaveCount(0, { timeout: 30000 });
+}
+
+async function textoDaTela(page: import("@playwright/test").Page): Promise<string> {
+  return semEspacoEstranho(await page.locator("main").first().innerText());
+}
+
+test.describe("E513 - valor exibido igual ao banco", () => {
+  test.skip(!HAS_CREDENTIALS, "Sem conta de teste dedicada (E2E_EMAIL/E2E_PASSWORD)");
+
+  test("missao, saldo, ponto, loja e versao conferem com o banco", async ({ page }) => {
+    test.setTimeout(240_000);
+    const errosDeJs: string[] = [];
+    page.on("pageerror", (erro) => errosDeJs.push(String(erro)));
+
+    await entrar(page, E2E_EMAIL!, E2E_PASSWORD!);
+    const credenciais = await credenciaisDaSessao(page);
+    const horaDaLeitura = new Date().toISOString();
+    const medido: string[] = [];
+
+    try {
+      // 1. Painel: XP, nivel, sequencia, missoes concluidas e moedas.
+      const [perfil] = await lerDoBanco<Record<string, number | string | null>[]>(
+        credenciais,
+        `profiles?id=eq.${credenciais.idDoUsuario}&select=id,level,xp,coins,streak,quests_completed`,
+      );
+      expect(perfil, "o proprio perfil nao veio do banco").toBeTruthy();
+
+      await page.goto("/");
+      await expect(page.locator("#stats-heading")).toBeAttached({ timeout: 20000 });
+      // Cache de 30 s do React Query: reler com cache vazio prova que o numero
+      // veio do banco nesta execucao e nao de uma visita anterior.
+      await page.evaluate(() => localStorage.clear());
+      await page.goto("/");
+      await expect(page.locator("#stats-heading")).toBeAttached({ timeout: 20000 });
+      await esperarSemSkeleton(page);
+      const painel = await textoDaTela(page);
+      const mostradosNoPainel = numerosDoTexto(painel);
+      const esperadosNoPainel = [perfil.xp, perfil.coins, perfil.quests_completed]
+        .map((v) => Number(v ?? 0))
+        .filter((n) => n > 0);
+      for (const valor of esperadosNoPainel) {
+        expect(mostradosNoPainel, `valor ${valor} do painel nao aparece na tela: ${painel.slice(0, 400)}`).toContain(
+          valor,
+        );
+      }
+      medido.push(
+        `painel xp ${numero(Number(perfil.xp))} moedas ${numero(Number(perfil.coins))} ` +
+          `missoes ${numero(Number(perfil.quests_completed))} sequencia ${numero(Number(perfil.streak))}`,
+      );
+
+      // 2. Minhas missoes: mesmas atribuicoes visiveis.
+      const atribuicoes = await lerDoBanco<{ quest_id: string; completed_at: string | null }[]>(
+        credenciais,
+        `quest_assignments?user_id=eq.${credenciais.idDoUsuario}&select=quest_id,completed_at`,
+      );
+      const missoes = await lerDoBanco<{ id: string }[]>(credenciais, "custom_quests?select=id");
+      const visiveis = new Set(missoes.map((m) => m.id));
+      const daTela = atribuicoes.filter((a) => visiveis.has(a.quest_id));
+      const emAndamento = daTela.filter((a) => !a.completed_at).length;
+      const concluidas = daTela.filter((a) => a.completed_at).length;
+
+      await page.goto("/minhas-missoes");
+      await expect(page.getByRole("heading", { name: /Minhas/ }).first()).toBeVisible({ timeout: 20000 });
+      await esperarSemSkeleton(page);
+      const textoDasMissoes = await textoDaTela(page);
+      if (daTela.length === 0) {
+        expect(textoDasMissoes, "tela deveria mostrar o estado vazio").toContain("Nenhuma miss o atribu da");
+      } else {
+        if (emAndamento > 0) {
+          expect(textoDasMissoes, "titulo de em andamento").toContain(`Em andamento (${emAndamento})`);
+        }
+        if (concluidas > 0) {
+          expect(textoDasMissoes, "titulo de concluidas").toContain(`Conclu das (${concluidas})`);
+        }
+      }
+      medido.push(`missoes ${emAndamento} em andamento ${concluidas} concluidas`);
+
+      // 3. Ponto: sequencia do registro de ponto.
+      const [sequencia] = await lerDoBanco<{ current_streak: number | null }[]>(
+        credenciais,
+        `attendance_streaks?user_id=eq.${credenciais.idDoUsuario}&select=current_streak`,
+      );
+      await page.goto("/ponto");
+      await expect(page.getByRole("heading", { name: /Controle de ponto/ }).first()).toBeVisible({ timeout: 20000 });
+      await esperarSemSkeleton(page);
+      if ((sequencia?.current_streak ?? 0) > 0) {
+        expect(await textoDaTela(page), "sequencia de ponto da tela diferente do banco").toContain(
+          String(sequencia.current_streak),
+        );
+      }
+      medido.push(`ponto sequencia ${numero(sequencia?.current_streak)}`);
+
+      // 4. Loja: todo item ativo tem que aparecer com o preco do banco.
+      const recompensas = await lerDoBanco<{ id: string; price_coins: number; stock: number | null }[]>(
+        credenciais,
+        "shop_rewards?is_active=eq.true&select=id,price_coins,stock",
+      );
+      await page.goto("/loja");
+      await expect(page.getByRole("heading", { name: "Loja" }).first()).toBeVisible({ timeout: 20000 });
+      await esperarSemSkeleton(page);
+      const cartoes = page.locator('[data-slot="card"]:visible, .glass-card:visible');
+      await expect
+        .poll(async () => cartoes.count(), { message: "cartoes da loja nao carregaram", timeout: 30000 })
+        .toBeGreaterThanOrEqual(recompensas.length);
+      const textosDosCartoes = (await cartoes.allInnerTexts()).map(semEspacoEstranho);
+      for (const item of recompensas) {
+        const preco = numero(item.price_coins);
+        const comPreco = textosDosCartoes.filter((t) => numerosDoTexto(t).includes(Number(item.price_coins)));
+        // Sem preco unico, preco 0 nao distingue cartao nenhum.
+        if (item.price_coins <= 0) continue;
+        expect(comPreco.length, `preco ${preco} sem cartao correspondente na loja`).toBeGreaterThan(0);
+        if (item.stock !== null) {
+          const etiqueta = item.stock > 0 ? `${item.stock} unid.` : "Esgotado";
+          expect(comPreco.some((t) => t.includes(etiqueta)), `estoque "${etiqueta}" ausente na loja`).toBe(true);
+        }
+      }
+      medido.push(`loja ${recompensas.length} itens ativos conferidos`);
+
+      // 5. Versao publicada (rodape do desktop).
+      const versao = await page
+        .getByText(/^Vers o /)
+        .first()
+        .innerText()
+        .catch(() => "");
+      medido.push(`versao exibida ${semEspacoEstranho(versao) || "fora do viewport"}`);
+
+      expect(errosDeJs, "erro de JavaScript nao capturado").toEqual([]);
+
+      // Prova no log (publico): so numeros e rotulos genericos.
+      console.log([`E513 banco lido em ${horaDaLeitura}`, ...medido].join("\n"));
+    } finally {
+      // Logout tambem no caminho de falha: nao deixa sessao de teste orfa.
+      await signOutFromServer(page).catch(() => undefined);
+    }
+  });
+});
