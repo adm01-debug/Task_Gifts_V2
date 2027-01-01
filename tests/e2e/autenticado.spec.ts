@@ -34,9 +34,8 @@ function coletarErrosDeJs(page: Page) {
  * Titulo aparece antes das consultas terminarem: enquanto carrega ha skeletons
  * (animate-pulse). Espera os skeletons da area sumirem, para que o erro de JS
  * na renderizacao dos dados aconteca antes de sair da tela e conferir os erros.
- * O escopo evita depender de widgets de fora da area (ex.: o card "Ponto do
- * time", que so carrega para admin/manager e pode ficar esperando a checagem
- * de papel na conta de teste).
+ * Em /ponto a espera e pelo botao do "Registro de hoje": o card "Ponto do time"
+ * (so admin/manager) carrega junto e pode ficar esperando a checagem de papel.
  */
 async function esperarTelaCarregada(page: Page, area: ReturnType<Page['locator']>) {
   await expect(area.locator('.animate-pulse')).toHaveCount(0, { timeout: 20000 });
@@ -88,7 +87,8 @@ test.describe('Autenticado - Task Gifts', () => {
       await page.goto('/ponto');
       await expect(page).toHaveURL(/\/ponto$/);
       await expect(page.getByRole('heading', { name: 'Controle de ponto' }).first()).toBeVisible({ timeout: 20000 });
-      await esperarTelaCarregada(page, page.locator('#main-content').filter({ hasText: 'Registro de hoje' }));
+      // O card "Ponto do time" (so admin/manager) carrega junto e nao faz parte desta tela; o botao de entrada so aparece quando o "Registro de hoje" terminou.
+      await expect(page.getByRole('button', { name: /Registrar (entrada|saída)/ }).first()).toBeVisible({ timeout: 20000 });
 
       await page.goto('/loja');
       await expect(page).toHaveURL(/\/loja$/);
