@@ -82,52 +82,22 @@ describe("departmentsService — leitura", () => {
   });
 });
 
-describe("departmentsService — escrita", () => {
-  it("cria com os campos informados", async () => {
-    h.ler("departments", { data: { id: "d1", name: "Novo" }, error: null });
-
-    const r = await departmentsService.create({ name: "Novo" } as any);
-
-    expect(r.id).toBe("d1");
-    expect(h.tabela("departments").find((c: any) => c.op === "insert").args[0]).toEqual({ name: "Novo" });
+describe("departmentsService — escrita bloqueada (E237: espelho do DP)", () => {
+  it("create rejeita com a mensagem do Departamento Pessoal e não toca no banco", async () => {
+    await expect(departmentsService.create({ name: "Novo" } as any)).rejects.toThrow("Departamento Pessoal");
+    expect(h.tabela("departments")).toHaveLength(0);
   });
 
-  it("create propaga erro de nome repetido", async () => {
-    h.ler("departments", { data: null, error: new Error("nome duplicado") });
-    await expect(departmentsService.create({ name: "X" } as any)).rejects.toThrow("nome duplicado");
+  it("update rejeita com a mensagem do Departamento Pessoal e não toca no banco", async () => {
+    await expect(departmentsService.update("d1", { name: "B" })).rejects.toThrow("Departamento Pessoal");
+    expect(h.tabela("departments")).toHaveLength(0);
   });
 
-  it("atualiza pelo id", async () => {
-    h.ler("departments", { data: { id: "d1", name: "B" }, error: null });
-
-    await departmentsService.update("d1", { name: "B" });
-
-    expect(h.tabela("departments").find((c: any) => c.op === "update").args[0]).toEqual({ name: "B" });
-    expect(h.tabela("departments").find((c: any) => c.op === "eq").args).toEqual(["id", "d1"]);
-  });
-
-  it("update propaga erro", async () => {
-    h.ler("departments", { data: null, error: new Error("boom") });
-    await expect(departmentsService.update("d1", { name: "B" })).rejects.toThrow("boom");
-  });
-
-  it("exclui em um único DELETE (metas saem por cascade)", async () => {
-    h.ler("departments", { data: null, error: null });
-
-    await expect(departmentsService.delete("d1")).resolves.toBeUndefined();
-
-    const c = h.tabela("departments");
-    expect(c.filter((x: any) => x.op === "delete")).toHaveLength(1);
-    expect(c.find((x: any) => x.op === "eq").args).toEqual(["id", "d1"]);
-    expect(h.tabela("department_goals")).toHaveLength(0);
-  });
-
-  it("delete propaga erro de FK", async () => {
-    h.ler("departments", { data: null, error: new Error("violação de chave") });
-    await expect(departmentsService.delete("d1")).rejects.toThrow("violação de chave");
+  it("delete rejeita com a mensagem do Departamento Pessoal e não toca no banco", async () => {
+    await expect(departmentsService.delete("d1")).rejects.toThrow("Departamento Pessoal");
+    expect(h.tabela("departments")).toHaveLength(0);
   });
 });
-
 describe("departmentsService — time", () => {
   it("lista membros do departamento", async () => {
     h.ler("team_members", { data: [{ id: "m1" }], error: null });

@@ -15,6 +15,21 @@ vi.mock("@/hooks/useDepartments", () => ({
   useUpdateDepartment: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useDeleteDepartment: () => ({ mutateAsync: vi.fn(), isPending: false }),
 }));
+vi.mock("@/hooks/useDpEspelhoRetrato", () => ({
+  useDpEspelhoRetrato: () => ({
+    data: {
+      origem: "departamento_pessoal",
+      departamentos: 1,
+      cargos: 0,
+      cargos_ativos: 0,
+      colaboradores: 0,
+      colaboradores_ativos: 0,
+      atualizado_em: "2026-12-04T10:00:00.000Z",
+      ultima_execucao: null,
+    },
+    isLoading: false,
+  }),
+}));
 vi.mock("@/hooks/useProfiles", () => ({
   useProfiles: () => ({ data: [{ id: "u2", display_name: "Ana Costa", email: "ana@exemplo.test" }] }),
 }));

@@ -44,6 +44,8 @@ export function useTeamMembers(departmentId: string) {
 }
 
 // Mutations
+// E237: os departamentos vem do Departamento Pessoal. Os hooks de escrita
+// continuam exportados, mas o servico recusa e a tela nao os usa mais.
 export function useCreateDepartment() {
   const queryClient = useQueryClient();
 
