@@ -241,7 +241,6 @@ BEGIN
         v_efeito := v_efeito || jsonb_build_object('rito_erro', SQLERRM);
       END;
     END IF;
-
   ELSIF p_tipo = 'tarefa.concluida' THEN
     -- Final repetido: o kit reemite a mesma `versao_dono` e o efeito ja esta
     -- aplicado. Repetir creditaria de novo por um `evento_id` novo. Fato novo
@@ -431,6 +430,7 @@ BEGIN
       END;
     END IF;
 
+  END IF;
   INSERT INTO public.tarefa_evento_estado AS e (
     tarefa_dono_id, versao_aplicada, ultimo_evento_id, ultimo_tipo, atualizado_em
   ) VALUES (v_dono, v_versao, p_evento_id, p_tipo, now())
@@ -460,10 +460,11 @@ BEGIN
   END IF;
 
   RETURN jsonb_build_object('aplicado', true, 'motivo', 'aplicado') || v_efeito;
+END;
 $fn$;
 
 COMMENT ON FUNCTION public.aplicar_evento_tarefa(uuid, text, text, timestamptz, jsonb, jsonb) IS
-  'Aplica um evento tarefa.* do kit promo-tarefas: inbox por evento_id, ordem por versao_dono, penalidade diaria de atraso, estorno por lancamento e o rito do atraso (abre no atrasada, devolve a perda proposta no reaberta).';
+  'Aplica um evento tarefa.* do kit promo-tarefas: inbox por evento_id, ordem por versao_dono, penalidade diaria de atraso e estorno por lancamento. Unica porta de escrita dos eventos do kit. E456: abre o dossie do atraso no tarefa.atrasada e devolve a perda proposta no tarefa.reaberta.';
 
 REVOKE ALL ON FUNCTION public.aplicar_evento_tarefa(uuid, text, text, timestamptz, jsonb, jsonb)
   FROM PUBLIC, anon, authenticated;
