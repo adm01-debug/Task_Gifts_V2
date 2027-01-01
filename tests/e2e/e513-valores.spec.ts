@@ -56,13 +56,12 @@ async function esperarHome(page: import("@playwright/test").Page): Promise<void>
  * um zero a esquerda do numero (nunca dois, que ja seria outro valor).
  */
 function grafiasDoNumero(i: number): RegExp {
-  return new RegExp(`(^|[^0-9.,])0*${i}(?=$|[^0-9.,])`);
+  if (i <= 0) return /$^/;
+  const inteiro = String(i);
+  const comMilhar = inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, "[.\u00a0\u202f]?");
+  return new RegExp(`(^|[^0-9.,])0*(?:${comMilhar})(?=$|[^0-9.,])`);
 }
 
-/** Cartao de estatistica com o rotulo e o valor lido no leitor de tela. */
-function cartaoDoPainel(page: import("@playwright/test").Page, rotulo: string): ReturnType<typeof page.locator> {
-  return page.locator('[data-tour="stats-grid"] > *').filter({ hasText: rotulo }).first();
-}
 
 test.describe("E513 - valor exibido igual ao banco", () => {
   test.skip(!HAS_CREDENTIALS, "Sem conta de teste dedicada (E2E_EMAIL/E2E_PASSWORD)");
@@ -90,43 +89,56 @@ test.describe("E513 - valor exibido igual ao banco", () => {
       // prova que o numero veio do banco nesta execucao.
       await page.goto("/");
       await esperarHome(page);
-      const xp = cartaoDoPainel(page, "XP");
-      await expect(xp).toBeVisible({ timeout: 30000 });
-      const cartaoSequencia = cartaoDoPainel(page, "Sequ ncia");
-      const cartaoMissoes = cartaoDoPainel(page, "Miss es");
-      // O cartao de XP desenha Skeletons ate o perfil chegar do banco: ler o
-      // valor antes disso devolveria o placeholder.
-      await expect(xp).toContainText(/\d/, { timeout: 60000 });
-      const doPainel = async () => ({
-        xp: await xp.innerText(),
-        sequencia: await cartaoSequencia.innerText(),
-        missoes: await cartaoMissoes.innerText(),
-      });
+      // Le a linha do tempo do painel a cada 250 ms ate os quatro cartoes
+      // mostrarem os valores do banco (o React Query pode servir o perfil em
+      // cache por ate 30 s antes de revalidar; a recarga no fim zera a memoria).
       const numeroEsperado = (v: number | string | null | undefined) => Number(v ?? 0);
-      const semQuebra = (s: string) => s.replace(/\n/g, " ");
-      let lido = await doPainel();
-      if (
-        numeroEsperado(perfil.xp) > 0 &&
-        !grafiasDoNumero(numeroEsperado(perfil.xp)).test(semQuebra(lido.xp))
-      ) {
-        // O React Query guarda o perfil por ate 30 s e a primeira home do
-        // login pode ter lido antes desta medicao: a recarga zera a memoria
-        // do provider e forca a leitura do banco de novo.
+      const cartoesDoPainel = async () =>
+        page.evaluate(() =>
+          Array.from(document.querySelectorAll('[data-tour="stats-grid"] > *'))
+            .map((c) => (c.textContent || "").replace(/\s+/g, " ").trim()),
+        );
+      const casa = (texto: string, valor: number) =>
+        valor <= 0 ? true : grafiasDoNumero(valor).test(texto);
+      const serve = (cartoes: string[]) =>
+        cartoes.length >= 4 &&
+        cartoes.every((c, i) => {
+          if (i === 0) return casa(c, numeroEsperado(perfil.xp));
+          if (i === 1) return casa(c, numeroEsperado(perfil.streak));
+          if (i === 3) {
+            return (
+              casa(c, numeroEsperado(perfil.quests_completed)) &&
+              casa(c, numeroEsperado(perfil.coins))
+            );
+          }
+          return true;
+        });
+      const lerCartoes = async (prazoMs: number) => {
+        const inicio = Date.now();
+        let cartoes = await cartoesDoPainel();
+        while (!serve(cartoes) && Date.now() - inicio < prazoMs) {
+          await page.waitForTimeout(250);
+          cartoes = await cartoesDoPainel();
+        }
+        return cartoes;
+      };
+      let cartoesDaTela = await lerCartoes(45_000);
+      if (!serve(cartoesDaTela)) {
         await page.reload();
         await esperarHome(page);
-        await expect(xp).toContainText(/\d/, { timeout: 60000 });
-        lido = await doPainel();
+        cartoesDaTela = await lerCartoes(45_000);
       }
+      expect(cartoesDaTela.length, "o painel nao mostrou os quatro cartoes").toBeGreaterThanOrEqual(4);
+      const [telaXp, telaSequencia, , telaMissoes] = cartoesDaTela;
       const conferir = (valor: number | string | null | undefined, texto: string, rotulo: string) => {
-        if (numeroEsperado(valor) <= 0) return;
-        expect(semQuebra(texto), `${rotulo} da tela diferente do banco (${valor})`).toMatch(
+        expect(texto, `${rotulo} da tela diferente do banco (${valor})`).toMatch(
           grafiasDoNumero(numeroEsperado(valor)),
         );
       };
-      conferir(perfil.xp, lido.xp, "XP");
-      conferir(perfil.streak, lido.sequencia, "sequencia");
-      conferir(perfil.quests_completed, lido.missoes, "missoes concluidas");
-      conferir(perfil.coins, lido.missoes, "moedas");
+      conferir(perfil.xp, telaXp, "XP");
+      conferir(perfil.streak, telaSequencia, "sequencia");
+      conferir(perfil.quests_completed, telaMissoes, "missoes concluidas");
+      conferir(perfil.coins, telaMissoes, "moedas");
       medido.push(
         `painel xp ${numero(Number(perfil.xp))} moedas ${numero(Number(perfil.coins))} ` +
           `missoes ${numero(Number(perfil.quests_completed))} sequencia ${numero(Number(perfil.streak))}`,
