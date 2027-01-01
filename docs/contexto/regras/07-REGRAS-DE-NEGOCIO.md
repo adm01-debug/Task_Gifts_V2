@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `976e047bac` · branch `main` · 2027-01-01 13:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `01842c5998` · branch `main` · 2027-01-01 16:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4213,6 +4213,10 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261304090000_peso_inicial_bonus_e_estorno.sql` |
 | `admin` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 | `manager` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
+| `admin` | `supabase/migrations/20261306010000_estorno_tranca_origem_e_um_por_ganho.sql` |
+| `manager` | `supabase/migrations/20261306010000_estorno_tranca_origem_e_um_por_ganho.sql` |
+| `admin` | `supabase/rollbacks/20261306010000_estorno_tranca_origem_e_um_por_ganho.down.sql` |
+| `manager` | `supabase/rollbacks/20261306010000_estorno_tranca_origem_e_um_por_ganho.down.sql` |
 
 ## K. Testes como especificação (6805 testes em 776 arquivos — nomes completos em `context.json`)
 

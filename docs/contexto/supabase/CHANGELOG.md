@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 16:47 UTC
+
+- **functions** alterado (2): `public.estornar_ganho_da_tarefa(p_user_id uuid, p_tipo text, p_motivo text)`, `public.has_role(_user_id uuid, _role app_role)`
+
 ## 2026-12-31 22:25 UTC
 
 - **functions** alterado (1): `public.has_role(_user_id uuid, _role app_role)`

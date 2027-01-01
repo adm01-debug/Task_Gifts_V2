@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 430,
+ "migrations": 431,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -15151,6 +15151,11 @@
     }
    ],
    "indices": [
+    {
+     "nome": "extrato_pontos_um_estorno_por_origem",
+     "colunas": "estorna_id",
+     "unico": true
+    },
     {
      "nome": "extrato_pontos_user_idx",
      "colunas": "user_id, criado_em DESC",

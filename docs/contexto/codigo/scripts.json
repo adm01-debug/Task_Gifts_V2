@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 91,
+ "total": 92,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -555,6 +555,15 @@
    "arquivo": "scripts/db-tests/esquema-segunda-leva.sql",
    "descricao": null,
    "linhas": 446,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/estorno-tranca-origem-e-um-por-ganho.sql",
+   "descricao": null,
+   "linhas": 170,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

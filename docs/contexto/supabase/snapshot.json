@@ -63095,9 +63095,13 @@
             {
               "file": "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
               "hits": 2
+            },
+            {
+              "file": "scripts/db-tests/estorno-tranca-origem-e-um-por-ganho.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -66964,7 +66968,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 190,
+          "code_total_files": 191,
           "cron": [],
           "db": [
             "public._require_admin",

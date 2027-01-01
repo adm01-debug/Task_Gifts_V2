@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "976e047bac4cea6ac03cfdab000e6cc2f2dbea0b",
+  "commit": "01842c5998b7e69175bda2e68391111dd7c4afe2",
   "branch": "main",
-  "data_commit": "2027-01-01T10:47:41-03:00",
+  "data_commit": "2027-01-01T13:46:47-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "01842c5",
+    "data": "2027-01-01",
+    "assunto": "fix(banco): estorno tranca a origem e garante um so estorno por ganho (#1272) (#1318)"
+   },
    {
     "sha": "976e047",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "baa6b7f",
     "data": "2026-12-31",
     "assunto": "fix(e043): tira da home os dois enfeites que fingiam informacao (#1299)"
-   },
-   {
-    "sha": "4fd28ac",
-    "data": "2026-12-31",
-    "assunto": "fix(ajuda): botao de tours sai do topo e entra no cabecalho da tela (#1294)"
    }
   ],
-  "arquivos_mudados_7d": 993,
+  "arquivos_mudados_7d": 986,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -254,6 +254,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "scripts/db-tests/sugestao.yml",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/components/LiveLeaderboard.tsx",
     "mudancas": 11
    },
@@ -272,10 +276,6 @@
    {
     "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
     "mudancas": 11
-   },
-   {
-    "arquivo": "scripts/db-tests/sugestao.yml",
-    "mudancas": 10
    },
    {
     "arquivo": "src/components/ui/card.tsx",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2729,
+  "arquivos_total": 2732,
   "arquivos_codigo": 2013,
   "linhas_codigo": 339031,
   "rotas": 99,
@@ -322,11 +322,11 @@
   "hooks": 190,
   "edge_functions": 26,
   "tabelas": 262,
-  "migrations": 430,
+  "migrations": 431,
   "cron_jobs": 49,
   "testes": 796,
   "workflows": 8,
-  "scripts": 91,
+  "scripts": 92,
   "docs_md": 130
  },
  "por_pasta": {

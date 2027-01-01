@@ -29,7 +29,7 @@
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-tests (68)",
+   "scripts/db-tests (69)",
    "scripts/ci (7)",
    "scripts/db-audit (4)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): estorno tranca a origem e garante um so estorno por ganho (#1272) (#1318)",
    "fix(vazios): memoria e incidentes dizem o proximo passo sem mandar ampliar no limite (#1323)",
    "test(e513): compara o valor exibido em missoes, ponto, loja e painel com o banco (#1319)",
    "chore: fecha #1315 e #1316 entregues juntas na #1321 (#1322)",
-   "chore: atualiza o grafo do Graphify [auto] (#1320)",
-   "test(e513): prova logada de missoes, ponto, loja e painel sem erro de JS (#1314)"
+   "chore: atualiza o grafo do Graphify [auto] (#1320)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
