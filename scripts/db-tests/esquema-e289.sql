@@ -1,0 +1,126 @@
+-- Ensaio da E289: o minimo que `20261294000000_receptor_tarefas_do_kit.sql`
+-- precisa para aplicar: papeis do Supabase, `auth.uid()`, perfis, papeis de
+-- usuario, a base de `external_tasks` e as tabelas de economia/desafios que
+-- `economy_credit` le. Vale so para o banco descartavel.
+
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF;
+END
+$$;
+
+CREATE SCHEMA IF NOT EXISTS auth;
+GRANT USAGE ON SCHEMA auth TO anon, authenticated, service_role;
+
+CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid
+LANGUAGE sql STABLE AS $$
+  SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid
+$$;
+
+CREATE OR REPLACE FUNCTION auth.role() RETURNS text
+LANGUAGE sql STABLE AS $$
+  SELECT COALESCE(NULLIF(current_setting('request.jwt.claim.role', true), ''), 'anon')
+$$;
+
+GRANT EXECUTE ON FUNCTION auth.uid() TO anon, authenticated, service_role;
+GRANT EXECUTE ON FUNCTION auth.role() TO anon, authenticated, service_role;
+
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'app_role') THEN
+    CREATE TYPE public.app_role AS ENUM ('admin', 'manager', 'user');
+  END IF;
+END
+$$;
+
+CREATE TABLE IF NOT EXISTS public.profiles (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  email text NOT NULL DEFAULT '',
+  display_name text,
+  xp integer NOT NULL DEFAULT 0,
+  level integer NOT NULL DEFAULT 1,
+  coins integer NOT NULL DEFAULT 0,
+  quests_completed integer NOT NULL DEFAULT 0,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS public.user_roles (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+  role public.app_role NOT NULL,
+  UNIQUE (user_id, role)
+);
+
+CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role public.app_role)
+RETURNS boolean
+LANGUAGE sql STABLE
+AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM public.user_roles ur
+     WHERE ur.user_id = _user_id AND ur.role = _role
+  )
+$$;
+
+GRANT EXECUTE ON FUNCTION public.has_role(uuid, public.app_role) TO anon, authenticated, service_role;
+
+CREATE TABLE IF NOT EXISTS public.external_tasks (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  external_system text NOT NULL,
+  external_id text NOT NULL,
+  title text,
+  description text,
+  category text,
+  priority text,
+  status text NOT NULL DEFAULT 'pending',
+  xp_reward integer DEFAULT 50,
+  coin_reward integer DEFAULT 25,
+  xp_penalty_late integer,
+  xp_penalty_rework integer,
+  metadata jsonb DEFAULT '{}'::jsonb,
+  user_email text NOT NULL DEFAULT '',
+  user_id uuid REFERENCES public.profiles(id) ON DELETE SET NULL,
+  deadline_at timestamptz,
+  completed_at timestamptz,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (external_system, external_id)
+);
+
+CREATE TABLE IF NOT EXISTS public.economy_grants (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+  kind text NOT NULL,
+  source_id text,
+  credit text NOT NULL,
+  amount integer NOT NULL DEFAULT 0,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS public.task_penalties (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+  task_score_id uuid,
+  penalty_type text,
+  xp_deducted integer NOT NULL DEFAULT 0,
+  coins_deducted integer NOT NULL DEFAULT 0,
+  reason text,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- Leituras de `economy_credit` para o combo/power-up vigente: vazias de
+-- proposito, o ensaio mede o valor base.
+CREATE TABLE IF NOT EXISTS public.user_combos (
+  user_id uuid,
+  data date,
+  multiplicador numeric DEFAULT 1,
+  combo_atual integer DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS public.user_power_ups (
+  user_id uuid,
+  ativo boolean DEFAULT false,
+  multiplicador numeric DEFAULT 1,
+  expira_em timestamptz
+);

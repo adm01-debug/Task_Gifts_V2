@@ -137,6 +137,11 @@ DECLARE
   v_sem_regra boolean := false;
   v_fora_limite boolean := false;
   v_pontuada_resultado_antes text;
+  v_pontuada_existente_id uuid;
+  v_pontuada_existente_resultado text;
+  v_pontuada_existente_motivo text;
+  v_pontuada_anterior text;
+  v_efeito_conclusao_antes jsonb;
   v_estado_antes text;
   v_efeito_antes jsonb;
   v_versao_antes integer;
@@ -336,6 +341,14 @@ BEGIN
       RETURN v_efeito;
     END IF;
 
+    v_efeito_conclusao_antes := v_efeito;
+    v_estado_antes := v_estado;
+    v_versao_antes := v_versao_aplicada;
+    v_pontuada_anterior := NULL;
+    SELECT tp.resultado INTO v_pontuada_anterior
+      FROM public.tarefa_pontuada tp
+     WHERE tp.origem = v_sistema AND tp.tarefa_id = v_task.id::text;
+    v_pontuada_resultado_antes := COALESCE(v_pontuada_anterior, v_pontuada_resultado_antes);
     IF v_origem_efetiva = 'propria' THEN
       UPDATE public.external_tasks et
          SET status = 'done',
@@ -580,9 +593,16 @@ BEGIN
     IF v_pontuada_id IS NOT NULL THEN
       v_pontuada_registrou := true;
     ELSE
-      SELECT tp.id, tp.resultado, tp.motivo INTO v_pontuada_id, v_pontuada_resultado, v_pontuada_motivo
+      v_pontuada_id := NULL;
+      v_pontuada_resultado := NULL;
+      v_pontuada_motivo := NULL;
+      SELECT tp.id, tp.resultado, tp.motivo
+        INTO v_pontuada_existente_id, v_pontuada_existente_resultado, v_pontuada_existente_motivo
         FROM public.tarefa_pontuada tp
        WHERE tp.origem = v_sistema AND tp.tarefa_id = v_task.id::text;
+      v_pontuada_id := v_pontuada_existente_id;
+      v_pontuada_resultado := v_pontuada_existente_resultado;
+      v_pontuada_motivo := v_pontuada_existente_motivo;
     END IF;
     -- E289: evento recusado nao apaga nem desfaz o ponto de uma conclusao ja
     -- lancada (o registro e unico por origem + tarefa).
