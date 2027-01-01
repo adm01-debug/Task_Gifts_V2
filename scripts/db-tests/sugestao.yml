@@ -101,3 +101,11 @@
   teste: aviso-de-clima.sql
   migrations:
     - 20261304094000_aviso_de_clima_abre_a_pesquisa.sql
+
+# E456: o evento do kit (tarefa.atrasada) abre o dossie do rito e o
+# tarefa.reaberta encerra o dossie proposto. Rito quebrado nao derruba o evento.
+- esquema: esquema-e456-receptor.sql
+  teste: e456-receptor-rito.sql
+  migrations:
+    - 20261305160000_rito_da_natureza_do_atraso.sql
+    - 20261305180000_evento_do_kit_abre_o_rito.sql
