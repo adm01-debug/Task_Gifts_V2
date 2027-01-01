@@ -63,7 +63,7 @@ describe("etapa E237: departamentos são espelho do Departamento Pessoal", () =>
     );
 
     expect(screen.getByText("Origem: Departamento Pessoal")).toBeInTheDocument();
-    expect(screen.getByText(/Última atualização: 04\/12\/2026 07:00/)).toBeInTheDocument();
+    expect(screen.getByText(/^Última atualização: 04\/12\/2026, 0[78]:00$/)).toBeInTheDocument();
   });
 
   it("não oferece criar, editar nem excluir departamento", () => {

@@ -185,6 +185,7 @@ DECLARE
   v_dep_id uuid;
   v_car_id text;
   v_count_dep int := 0;
+  v_qtd int;
   v_count_car int := 0;
   v_count_col int := 0;
   v_grav_dep int := 0;
@@ -231,7 +232,7 @@ BEGIN
     END IF;
 
     -- ---- departamentos ----
-    FOR v_dep IN SELECT value FROM jsonb_array_elements(coalesce(p_dados -> 'departamentos', '[]'::jsonb)) LOOP
+    FOR v_dep IN SELECT value FROM jsonb_array_elements(coalesce(nullif(p_dados -> 'departamentos', 'null'::jsonb), '[]'::jsonb)) LOOP
       v_linha := v_linha + 1;
       IF jsonb_typeof(v_dep) <> 'object' THEN
         RAISE EXCEPTION 'departamento %: precisa ser um objeto', v_linha USING ERRCODE = '22023';
@@ -245,6 +246,28 @@ BEGIN
         RAISE EXCEPTION 'departamento %: nome vazio ou curto demais', v_id USING ERRCODE = '22023';
       END IF;
       v_count_dep := v_count_dep + 1;
+
+      -- Primeira ligacao: departamento que ja existe aqui sem vinculo com o DP
+      -- e adotado pelo nome (sem diferenciar maiusculas nem espacos nas pontas),
+      -- preservando o id interno e os vinculos. So adota se houver exatamente
+      -- um candidato; zero segue para o INSERT, mais de um e ambiguidade: nao
+      -- duplica nem escolhe no chute, a carga para e nada e gravado.
+      IF NOT EXISTS (SELECT 1 FROM public.departments WHERE dp_departamento_id = v_id) THEN
+        SELECT count(*) INTO v_qtd
+          FROM public.departments
+         WHERE dp_departamento_id IS NULL
+           AND lower(btrim(name)) = lower(v_nome);
+        IF v_qtd > 1 THEN
+          RAISE EXCEPTION 'departamento %: mais de um departamento sem vinculo com o mesmo nome', v_id
+            USING ERRCODE = '23505';
+        ELSIF v_qtd = 1 THEN
+          UPDATE public.departments
+             SET dp_departamento_id = v_id,
+                 atualizado_em = now()
+           WHERE dp_departamento_id IS NULL
+             AND lower(btrim(name)) = lower(v_nome);
+        END IF;
+      END IF;
 
       INSERT INTO public.departments AS d (dp_departamento_id, name, description, color, origem, atualizado_em)
       VALUES (
@@ -266,7 +289,7 @@ BEGIN
     END LOOP;
 
     -- ---- cargos ----
-    FOR v_car IN SELECT value FROM jsonb_array_elements(coalesce(p_dados -> 'cargos', '[]'::jsonb)) LOOP
+    FOR v_car IN SELECT value FROM jsonb_array_elements(coalesce(nullif(p_dados -> 'cargos', 'null'::jsonb), '[]'::jsonb)) LOOP
       v_linha := v_linha + 1;
       IF jsonb_typeof(v_car) <> 'object' THEN
         RAISE EXCEPTION 'cargo %: precisa ser um objeto', v_linha USING ERRCODE = '22023';
@@ -295,7 +318,7 @@ BEGIN
     END LOOP;
 
     -- ---- colaboradores ----
-    FOR v_col IN SELECT value FROM jsonb_array_elements(coalesce(p_dados -> 'colaboradores', '[]'::jsonb)) LOOP
+    FOR v_col IN SELECT value FROM jsonb_array_elements(coalesce(nullif(p_dados -> 'colaboradores', 'null'::jsonb), '[]'::jsonb)) LOOP
       v_linha := v_linha + 1;
       IF jsonb_typeof(v_col) <> 'object' THEN
         RAISE EXCEPTION 'colaborador %: precisa ser um objeto', v_linha USING ERRCODE = '22023';
