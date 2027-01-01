@@ -286,13 +286,19 @@ test.describe("E513 - valor exibido igual ao banco", () => {
       }
       medido.push(`loja ${recompensas.length} itens ativos conferidos`);
 
-      // 5. Versao publicada (rodape do desktop).
-      const versao = await page
-        .getByText(/^Vers o /)
-        .first()
-        .innerText()
-        .catch(() => "");
-      medido.push(`versao exibida ${semEspacoEstranho(versao) || "fora do viewport"}`);
+      // 5. Versao publicada (rodape do desktop, so na home; oculto no mobile).
+      await page.goto("/");
+      await esperarHome(page);
+      const rodape = page.getByRole("contentinfo").filter({ hasText: "Vers" });
+      await expect(rodape, "rodape com a versao nao apareceu").toBeVisible({ timeout: 30000 });
+      const textoRodape = semEspacoEstranho(await rodape.innerText());
+      const versao = /Vers[a-z?]*\s+(\S+)/i.exec(textoRodape)?.[1] ?? "";
+      expect(versao, `rodape sem a versao publicada: "${textoRodape.slice(0, 120)}"`).not.toBe("");
+      // VITE_APP_VERSION pode ser o SHA curto do commit (Vercel) ou o numero
+      // da release; "dev" nao e versao publicada e precisa falhar.
+      expect(versao, "versao do rodape e o valor de desenvolvimento").not.toMatch(/^dev$/i);
+      expect(versao, "versao do rodape nao e commit nem numero de versao").toMatch(/^[0-9a-f]{7,40}$|^v?\d+\.\d+\.\d+/i);
+      medido.push(`versao exibida ${versao}`);
 
       expect(errosDeJs, "erro de JavaScript nao capturado").toEqual([]);
 
