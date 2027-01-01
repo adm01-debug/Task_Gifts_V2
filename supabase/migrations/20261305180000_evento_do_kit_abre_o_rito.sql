@@ -409,7 +409,7 @@ BEGIN
            last_evento_id = p_evento_id,
            updated_at = now()
      WHERE et.id = v_task.id;
-  END IF;
+
     -- Rito (E456): a tarefa voltou, entao a perda proposta e ainda nao
     -- decidida daquele dossie sai. Dossie decidido fica: decisao de grau nao
     -- se desfaz por evento, so por contestacao.
