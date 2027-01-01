@@ -39,6 +39,17 @@ async function textoDaTela(page: import("@playwright/test").Page): Promise<strin
   return semEspacoEstranho(await page.locator("main").first().innerText());
 }
 
+/**
+ * O painel fica atras do ProtectedRoute e do SegundoFatorGate: um recarrega o
+ * auth (AppShellSkeleton) e o outro confirma a verificacao em duas etapas na
+ * sessao nova. Por isso a espera e pelo conteudo do painel aparecer, e nao por
+ * um prazo curto depois de `goto`.
+ */
+async function esperarHome(page: import("@playwright/test").Page): Promise<void> {
+  await expect(page.locator("#stats-heading")).toBeAttached({ timeout: 60000 });
+  await esperarSemSkeleton(page);
+}
+
 test.describe("E513 - valor exibido igual ao banco", () => {
   test.skip(!HAS_CREDENTIALS, "Sem conta de teste dedicada (E2E_EMAIL/E2E_PASSWORD)");
 
@@ -60,14 +71,13 @@ test.describe("E513 - valor exibido igual ao banco", () => {
       );
       expect(perfil, "o proprio perfil nao veio do banco").toBeTruthy();
 
+      // Cache de 30 s do React Query: a primeira home do login pode ter lido o
+      // perfil antes de o teste sair; a visita recarregada (memoria zerada)
+      // prova que o numero veio do banco nesta execucao.
       await page.goto("/");
-      await expect(page.locator("#stats-heading")).toBeAttached({ timeout: 20000 });
-      // Cache de 30 s do React Query: reler com cache vazio prova que o numero
-      // veio do banco nesta execucao e nao de uma visita anterior.
-      await page.evaluate(() => localStorage.clear());
-      await page.goto("/");
-      await expect(page.locator("#stats-heading")).toBeAttached({ timeout: 20000 });
-      await esperarSemSkeleton(page);
+      await esperarHome(page);
+      await page.reload();
+      await esperarHome(page);
       const painel = await textoDaTela(page);
       const mostradosNoPainel = numerosDoTexto(painel);
       const esperadosNoPainel = [perfil.xp, perfil.coins, perfil.quests_completed]
