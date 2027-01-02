@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f7e586d7d96132cf53a3ddde679164b5ffc95b42",
+  "commit": "affe504e33737284f0ec6246b53e71e0ba30a8ff",
   "branch": "main",
-  "data_commit": "2027-01-02T07:21:01-03:00",
+  "data_commit": "2027-01-02T14:43:21-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "affe504",
+    "data": "2027-01-02",
+    "assunto": "fix(db-audit): tira public.tarefa_pontuada das pendencias ja aplicadas (#1336)"
+   },
    {
     "sha": "f7e586d",
     "data": "2027-01-02",
@@ -126,14 +131,9 @@
     "sha": "30e8508",
     "data": "2026-12-31",
     "assunto": "security(pesquisas): pesquisa rapida anonima nao mostra mais quem respondeu (#1295)"
-   },
-   {
-    "sha": "3863cb9",
-    "data": "2026-12-31",
-    "assunto": "docs(garimpo): fecha o inventario do trabalho descartado e atualiza o mapa (#1300)"
    }
   ],
-  "arquivos_mudados_7d": 886,
+  "arquivos_mudados_7d": 830,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",

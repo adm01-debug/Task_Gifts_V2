@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "f7e586d7d96132cf53a3ddde679164b5ffc95b42",
+  "sha": "affe504e33737284f0ec6246b53e71e0ba30a8ff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2027-01-02 10:22 UTC",
+  "generated_at": "2027-01-02 18:13 UTC",
   "files_total": 2755,
   "code_files": 2553,
   "code_lines": 418226
@@ -224640,10 +224640,19 @@
   }
  },
  "git": {
-  "sha": "f7e586d7d96132cf53a3ddde679164b5ffc95b42",
+  "sha": "affe504e33737284f0ec6246b53e71e0ba30a8ff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "affe504",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(db-audit): tira public.tarefa_pontuada das pendencias ja aplicadas (#1336)",
+    "files": [
+     "scripts/db-audit/migration-pendentes.json"
+    ]
+   },
    {
     "sha": "f7e586d",
     "date": "2027-01-02",
@@ -225071,19 +225080,6 @@
     "files": [
      "docs/garimpo/INVENTARIO.md"
     ]
-   },
-   {
-    "sha": "d82e414",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(notificacoes): aviso de pesquisa abre a tela e o interruptor de clima funciona (#1290)",
-    "files": [
-     "src/components/SurveyNotificationPreferences.tsx",
-     "src/lib/notificationUrl.ts",
-     "src/services/notificationTemplatesService.ts",
-     "src/test/notificationUrl.test.ts",
-     "src/test/surveyNotificationPreferences.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -225100,12 +225096,12 @@
     5
    ],
    [
-    "docs/estado/03-hooks-services-lib.md",
+    "scripts/db-audit/migration-pendentes.json",
     3
    ],
    [
-    "scripts/db-audit/migration-pendentes.json",
-    2
+    "docs/estado/03-hooks-services-lib.md",
+    3
    ],
    [
     "src/integrations/supabase/types.ts",
