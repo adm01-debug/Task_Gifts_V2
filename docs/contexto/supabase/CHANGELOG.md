@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-02 18:34 UTC
+
+- **functions** alterado (2): `public.indicadores_360_gifts(p_chave text)`, `public.indicadores_360_registrar_uso(p_chave text)`
+- **migrations** adicionado (1): `20261309000000_porta_360_gifts_aceita_pelo_coletor`
+
 ## 2027-01-02 11:10 UTC
 
 - **colunas** adicionado (13): `public.tarefa_pontuada.coins`, `public.tarefa_pontuada.concluida_em`, `public.tarefa_pontuada.criada_em`, `public.tarefa_pontuada.evento_id`, `public.tarefa_pontuada.external_task_id`, `public.tarefa_pontuada.id`, `public.tarefa_pontuada.motivo`, `public.tarefa_pontuada.origem`, `public.tarefa_pontuada.resultado`, `public.tarefa_pontuada.tarefa_dono_id`, `public.tarefa_pontuada.tarefa_id`, `public.tarefa_pontuada.user_id`, `public.tarefa_pontuada.xp`

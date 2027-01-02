@@ -3,6 +3,7 @@ CREATE OR REPLACE FUNCTION public.indicadores_360_gifts(p_chave text)
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'pg_catalog', 'public'
+ SET "TimeZone" TO 'America/Sao_Paulo'
 AS $function$
 DECLARE
   -- Data de estreia (Q55): antes dela o dado não é real e não entra na conta.
@@ -11,6 +12,7 @@ DECLARE
   c_estreia    constant date := DATE '2027-01-05';
   v_empresa    text;
   v_nome       text;
+  c_sistema    constant text := 'https://task-gifts-v2.vercel.app';
   v_itens      jsonb := '[]'::jsonb;
   v_fuso       constant text := 'America/Sao_Paulo';
   v_agora      constant date := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
@@ -38,55 +40,63 @@ BEGIN
   -- ---- 2. P10.F5.I01 tarefas concluídas no mês, por pessoa ----
   -- Só conta tarefa que a pessoa concluiu (quest_assignments.completed_at).
   FOR v_rec IN
-    SELECT qa.user_id, count(*) AS qtd
+    SELECT v.dp_colaborador_id AS pessoa, count(*) AS qtd
       FROM public.quest_assignments qa
+      LEFT JOIN LATERAL (SELECT cv.dp_colaborador_id FROM public.colaborador_vinculo cv
+                          WHERE cv.user_id = qa.user_id
+                          ORDER BY cv.vinculado_em DESC, cv.dp_colaborador_id LIMIT 1) v ON true
      WHERE qa.completed_at IS NOT NULL
        AND (qa.completed_at AT TIME ZONE v_fuso)::date BETWEEN GREATEST(v_inicio_mes, c_estreia) AND v_fim_mes
-     GROUP BY 1
+     GROUP BY GROUPING SETS ((v.dp_colaborador_id), ())
+    HAVING count(*) > 0 AND (GROUPING(v.dp_colaborador_id) = 1 OR v.dp_colaborador_id IS NOT NULL)
   LOOP
     v_itens := v_itens || jsonb_build_object(
       'codigo', 'P10.F5.I01',
-      'recorte', jsonb_build_object('empresa', v_empresa, 'setor', NULL, 'pessoa', v_rec.user_id, 'cliente', NULL, 'ramo', NULL, 'produto', NULL),
+      'recorte', jsonb_build_object('empresa', v_empresa, 'setor', NULL, 'pessoa', v_rec.pessoa, 'cliente', NULL, 'ramo', NULL, 'produto', NULL),
       'periodo', jsonb_build_object('tipo', 'mes', 'inicio', GREATEST(v_inicio_mes, c_estreia), 'fim', v_fim_mes),
       'valor', v_rec.qtd,
       'unidade', 'tarefas',
       'n_amostra', v_rec.qtd,
-      'referencia_abrir', '/quests'
+      'referencia_abrir', c_sistema || '/minhas-missoes'
     );
   END LOOP;
 
   -- ---- 3. P10.F5.I03 tarefas abertas e atrasadas hoje, por pessoa ----
   -- Aberta = começou e não concluiu. Atrasada = passou do prazo da missão.
   FOR v_rec IN
-    SELECT qa.user_id,
+    SELECT v.dp_colaborador_id AS pessoa,
            count(*) AS abertas,
            count(*) FILTER (WHERE co.deadline_days IS NOT NULL
                               AND (qa.started_at AT TIME ZONE v_fuso)::date + co.deadline_days < v_agora) AS atrasadas
       FROM public.quest_assignments qa
       JOIN public.custom_quests co ON co.id = qa.quest_id
+      LEFT JOIN LATERAL (SELECT cv.dp_colaborador_id FROM public.colaborador_vinculo cv
+                          WHERE cv.user_id = qa.user_id
+                          ORDER BY cv.vinculado_em DESC, cv.dp_colaborador_id LIMIT 1) v ON true
      WHERE qa.completed_at IS NULL
        AND qa.started_at IS NOT NULL
        AND (qa.started_at AT TIME ZONE v_fuso)::date >= c_estreia
-     GROUP BY 1
+     GROUP BY GROUPING SETS ((v.dp_colaborador_id), ())
+    HAVING count(*) > 0 AND (GROUPING(v.dp_colaborador_id) = 1 OR v.dp_colaborador_id IS NOT NULL)
   LOOP
     v_itens := v_itens || jsonb_build_object(
       'codigo', 'P10.F5.I03',
-      'recorte', jsonb_build_object('empresa', v_empresa, 'setor', NULL, 'pessoa', v_rec.user_id, 'cliente', NULL, 'ramo', NULL, 'produto', NULL),
+      'recorte', jsonb_build_object('empresa', v_empresa, 'setor', NULL, 'pessoa', v_rec.pessoa, 'cliente', NULL, 'ramo', NULL, 'produto', NULL),
       'periodo', jsonb_build_object('tipo', 'agora', 'inicio', c_estreia, 'fim', v_agora),
       'valor', v_rec.abertas,
       'unidade', 'tarefas',
       'n_amostra', v_rec.abertas,
-      'referencia_abrir', '/quests?filtro=abertas'
+      'referencia_abrir', c_sistema || '/minhas-missoes'
     );
     IF v_rec.atrasadas > 0 THEN
       v_itens := v_itens || jsonb_build_object(
         'codigo', 'P10.F5.I03',
-        'recorte', jsonb_build_object('empresa', v_empresa, 'setor', NULL, 'pessoa', v_rec.user_id, 'cliente', NULL, 'ramo', NULL, 'produto', NULL),
+        'recorte', jsonb_build_object('empresa', v_empresa, 'setor', NULL, 'pessoa', v_rec.pessoa, 'cliente', NULL, 'ramo', NULL, 'produto', NULL, 'etapa', 'atrasadas'),
         'periodo', jsonb_build_object('tipo', 'agora', 'inicio', c_estreia, 'fim', v_agora),
         'valor', v_rec.atrasadas,
         'unidade', 'tarefas',
         'n_amostra', v_rec.atrasadas,
-        'referencia_abrir', '/quests?filtro=atrasadas'
+        'referencia_abrir', c_sistema || '/minhas-missoes'
       );
     END IF;
   END LOOP;
@@ -111,7 +121,7 @@ BEGIN
       'valor', v_rec.dias,
       'unidade', 'dias',
       'n_amostra', v_rec.qtd,
-      'referencia_abrir', '/quests'
+      'referencia_abrir', c_sistema || '/minhas-missoes'
     );
   END LOOP;
 
@@ -129,7 +139,7 @@ BEGIN
         'valor', v_rec.qtd,
         'unidade', 'elogios',
         'n_amostra', v_rec.pessoas,
-        'referencia_abrir', '/kudos'
+        'referencia_abrir', c_sistema || '/feed'
       );
     END IF;
   END LOOP;
@@ -148,7 +158,7 @@ BEGIN
         'valor', v_rec.qtd,
         'unidade', 'certificados',
         'n_amostra', v_rec.pessoas,
-        'referencia_abrir', '/trilhas'
+        'referencia_abrir', c_sistema || '/trails'
       );
     END IF;
   END LOOP;
@@ -168,7 +178,7 @@ BEGIN
         'valor', v_rec.qtd,
         'unidade', 'trilhas',
         'n_amostra', v_rec.pessoas,
-        'referencia_abrir', '/trilhas'
+        'referencia_abrir', c_sistema || '/trails'
       );
     END IF;
   END LOOP;
@@ -176,8 +186,8 @@ BEGIN
   RETURN jsonb_build_object(
     'contrato_versao', '1',
     'fonte', 'gifts',
-    'gerado_em', to_char(now(), 'YYYY-MM-DD"T"HH24:MI:SSOF'),
-    'sinal_de_vida', to_char(now(), 'YYYY-MM-DD"T"HH24:MI:SSOF'),
+    'gerado_em', to_char(now(), 'YYYY-MM-DD"T"HH24:MI:SSTZH:TZM'),
+    'sinal_de_vida', to_char(now(), 'YYYY-MM-DD"T"HH24:MI:SSTZH:TZM'),
     'data_de_estreia', to_char(c_estreia, 'YYYY-MM-DD'),
     'itens', v_itens
   );

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `affe504e33737284f0ec6246b53e71e0ba30a8ff` (2027-01-02T14:43:21-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bad7b308284b228b5022df2fee50beccd81c10d9` (2027-01-02T15:33:33-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1981), SQL (533), Markdown (130), JavaScript (28), JSON (19), YAML (12), Shell (7), Python (5)
+- linguagens: TypeScript (1981), SQL (536), Markdown (130), JavaScript (28), JSON (19), YAML (12), Shell (7), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2738 |
+| arquivos_total | 2741 |
 | arquivos_codigo | 2013 |
 | linhas_codigo | 338640 |
 | rotas | 99 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 189 |
 | edge_functions | 26 |
 | tabelas | 263 |
-| migrations | 432 |
+| migrations | 433 |
 | cron_jobs | 49 |
-| testes | 797 |
+| testes | 798 |
 | workflows | 8 |
 | scripts | 96 |
 | docs_md | 130 |
@@ -320,8 +320,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17760 nós · 44649 arestas · 1311 comunidades · grafo do commit `affe504e`
-- comunidades maiores: vitest (377), lucide-react (338), button.tsx (337), badge.tsx (223), cn (202), react (200), @testing-library/react (162), @tanstack/react-query (150), react-router-dom (146), profilesService.ts (145), client.ts (140), AdminPanel.tsx (128)
+- 17778 nós · 44664 arestas · 1296 comunidades · grafo do commit `bad7b308`
+- comunidades maiores: lucide-react (386), vitest (386), react (348), badge.tsx (289), skeleton.tsx (288), cn (285), formatNumber (197), @testing-library/react (195), profilesService.ts (135), @tanstack/react-query (133), Shop.tsx (124), client.ts (121)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), getErrorMessage() (src/lib/errorMessages.ts), showErrorToast() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -420,6 +420,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2027-01-02 `bad7b30` fix(banco): porta 360 do Task Gifts responde no formato que o coletor aceita (#1334)
 - 2027-01-02 `affe504` fix(db-audit): tira public.tarefa_pontuada das pendencias ja aplicadas (#1336)
 - 2027-01-02 `f7e586d` feat(e289): ponto por tarefa concluída em outro sistema, com telas só de leitura (#1327)
 - 2027-01-01 `01842c5` fix(banco): estorno tranca a origem e garante um so estorno por ganho (#1272) (#1318)
@@ -434,7 +435,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `788ab6e` fix(clima): aviso da pesquisa no celular abre a pesquisa e nao a tela inicial (#1296)
 - 2026-12-31 `efeb8d4` security(anonimato): opinioes, pesquisa continua e enps nao mostram mais o autor (#1298)
 - 2026-12-31 `fe02dc2` feat(e041): XP mensal e o ganho do mes, datas de Brasilia e painel de quiz do gestor (#1297)
-- 2026-12-31 `db77a4d` refactor(e184): pilares do clima saem do servico para a lib e a lib nao importa mais services (#1310)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

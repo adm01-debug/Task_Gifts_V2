@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 797,
+ "total": 798,
  "por_tipo": {
   "contrato": 4,
   "e2e": 9,
@@ -7238,6 +7238,7 @@
   "supabase/tests/climate/assertions.sql",
   "supabase/tests/climate/stubs.sql",
   "supabase/tests/e338-porta-360-consumidor.sql",
+  "supabase/tests/porta-360-coletor-aceita.sql",
   "supabase/tests/porta-indicadores-360.sql"
  ],
  "cobertura_por_arquivo": {

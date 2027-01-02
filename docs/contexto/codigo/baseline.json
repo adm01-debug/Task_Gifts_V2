@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "affe504e33737284f0ec6246b53e71e0ba30a8ff",
+  "commit": "bad7b308284b228b5022df2fee50beccd81c10d9",
   "branch": "main",
-  "data_commit": "2027-01-02T14:43:21-03:00",
+  "data_commit": "2027-01-02T15:33:33-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "bad7b30",
+    "data": "2027-01-02",
+    "assunto": "fix(banco): porta 360 do Task Gifts responde no formato que o coletor aceita (#1334)"
+   },
    {
     "sha": "affe504",
     "data": "2027-01-02",
@@ -126,14 +131,9 @@
     "sha": "0cdc9ff",
     "data": "2026-12-31",
     "assunto": "fix(e183): retira geradores de arquivo de relatorio restantes (#1301)"
-   },
-   {
-    "sha": "30e8508",
-    "data": "2026-12-31",
-    "assunto": "security(pesquisas): pesquisa rapida anonima nao mostra mais quem respondeu (#1295)"
    }
   ],
-  "arquivos_mudados_7d": 830,
+  "arquivos_mudados_7d": 833,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2738,
+  "arquivos_total": 2741,
   "arquivos_codigo": 2013,
   "linhas_codigo": 338640,
   "rotas": 99,
@@ -322,9 +322,9 @@
   "hooks": 189,
   "edge_functions": 26,
   "tabelas": 263,
-  "migrations": 432,
+  "migrations": 433,
   "cron_jobs": 49,
-  "testes": 797,
+  "testes": 798,
   "workflows": 8,
   "scripts": 96,
   "docs_md": 130

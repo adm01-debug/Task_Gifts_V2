@@ -67875,10 +67875,11 @@
         },
         "comment": null,
         "config": [
-          "search_path=pg_catalog, public"
+          "search_path=pg_catalog, public",
+          "TimeZone=America/Sao_Paulo"
         ],
         "definition": null,
-        "definition_sha": "4698b74a07ed750c",
+        "definition_sha": "2c4f4105dacdd506",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -67935,9 +67936,13 @@
             {
               "file": "supabase/migrations/20261230140000_gestao_chaves_indicadores_360.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261309000000_porta_360_gifts_aceita_pelo_coletor.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.indicadores_360_gifts"
@@ -97328,6 +97333,11 @@
         "name": "e289_tarefa_pontuada",
         "statements": null,
         "version": "20261307000000"
+      },
+      {
+        "name": "porta_360_gifts_aceita_pelo_coletor",
+        "statements": null,
+        "version": "20261309000000"
       }
     ],
     "policies": [

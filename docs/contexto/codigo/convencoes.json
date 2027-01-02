@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): porta 360 do Task Gifts responde no formato que o coletor aceita (#1334)",
    "fix(db-audit): tira public.tarefa_pontuada das pendencias ja aplicadas (#1336)",
    "feat(e289): ponto por tarefa concluída em outro sistema, com telas só de leitura (#1327)",
    "fix(banco): estorno tranca a origem e garante um so estorno por ganho (#1272) (#1318)",
-   "fix(vazios): memoria e incidentes dizem o proximo passo sem mandar ampliar no limite (#1323)",
-   "test(e513): compara o valor exibido em missoes, ponto, loja e painel com o banco (#1319)"
+   "fix(vazios): memoria e incidentes dizem o proximo passo sem mandar ampliar no limite (#1323)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
