@@ -674,6 +674,10 @@ Uso e tamanho em `stats.md`.
 | public.tarefa_evento_estado | tarefa_evento_estado_pkey | btree | tarefa_dono_id | sim | sim |  |
 | public.tarefa_penalidade_aplicada | tarefa_penalidade_aplicada_pkey | btree | tarefa_dono_id, dia | sim | sim |  |
 | public.tarefa_pontuacao_config | tarefa_pontuacao_config_pkey | btree | id | sim | sim |  |
+| public.tarefa_pontuada | tarefa_pontuada_evento_key | btree | evento_id | sim | sim |  |
+| public.tarefa_pontuada | tarefa_pontuada_origem_tarefa_key | btree | origem, tarefa_id | sim | sim |  |
+| public.tarefa_pontuada | tarefa_pontuada_pkey | btree | id | sim | sim |  |
+| public.tarefa_pontuada | tarefa_pontuada_user_idx | btree | user_id, concluida_em | não | sim |  |
 | public.task_penalties | idx_task_penalties_task_score_id | btree | task_score_id | não | sim |  |
 | public.task_penalties | task_penalties_pkey | btree | id | sim | sim |  |
 | public.task_scores | idx_task_scores_status_date | btree | status, assigned_at | não | sim |  |

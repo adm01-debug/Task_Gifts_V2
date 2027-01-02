@@ -460,6 +460,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.tarefa_penalidade_aplicada | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.tarefa_pontuacao_config | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.tarefa_pontuacao_config | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_pontuada | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.tarefa_pontuada | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.task_penalties | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.task_penalties | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.task_scores | authenticated | DELETE, INSERT, SELECT, UPDATE |

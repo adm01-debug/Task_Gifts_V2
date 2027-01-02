@@ -70,6 +70,7 @@
 | public.league_history | league_history_user_id_fkey | user_id | CASCADE |
 | public.shop_purchases | shop_purchases_user_id_fkey | user_id | CASCADE |
 | public.tarefa_penalidade_aplicada | tarefa_penalidade_aplicada_user_id_fkey | user_id | CASCADE |
+| public.tarefa_pontuada | tarefa_pontuada_user_id_fkey | user_id | SET NULL |
 | public.user_leagues | user_leagues_user_id_fkey | user_id | CASCADE |
 | public.user_power_ups | user_power_ups_user_id_fkey | user_id | CASCADE |
 | public.zapp_mensagens | zapp_mensagens_solicitante_id_fkey | solicitante_id | SET NULL |

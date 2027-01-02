@@ -24,9 +24,25 @@ DECLARE
   v_coins integer;
   v_bonus integer;
   v_grant jsonb;
+  v_grant_moedas jsonb;
+  v_pagou boolean := false;
   v_ja bigint;
   v_efeito jsonb;
   v_estado text;
+  -- E289: registro enxuto do ponto por tarefa concluida (sem conteudo da tarefa).
+  v_pontuada_id uuid;
+  v_pontuada_resultado text;
+  v_pontuada_motivo text;
+  v_pontuada_xp integer := 0;
+  v_pontuada_coins integer := 0;
+  v_pontuada_registrou boolean := false;
+  v_conclusao timestamptz;
+  v_sem_regra boolean := false;
+  v_fora_limite boolean := false;
+  v_pontuada_resultado_antes text;
+  v_pontuada_existente_id uuid;
+  v_pontuada_existente_resultado text;
+  v_pontuada_existente_motivo text;
 BEGIN
   v_dono := NULLIF(p_ids ->> 'tarefa_dono_id', '')::uuid;
   v_versao := NULLIF(p_dados ->> 'versao_dono', '')::integer;
@@ -34,7 +50,14 @@ BEGIN
   -- Trava 1: reentrega do mesmo evento nao aplica nada.
   INSERT INTO public.evento_inbox AS ei (evento_id, tipo, origem, ocorrido_em, ids, dados)
   VALUES (p_evento_id, p_tipo, p_origem, p_ocorrido_em,
-          COALESCE(p_ids, '{}'::jsonb), COALESCE(p_dados, '{}'::jsonb))
+          COALESCE(p_ids, '{}'::jsonb),
+          -- E289: so os campos que pontuam. Titulo, descricao, prazo e qualquer
+          -- outro conteudo da tarefa nao sao guardados.
+          (SELECT COALESCE(jsonb_object_agg(d.key, d.value), '{}'::jsonb)
+             FROM jsonb_each(COALESCE(p_dados, '{}'::jsonb)) d
+            WHERE d.key IN ('versao_dono', 'sistema_dono', 'origem', 'tipo', 'concluida_em',
+                            'atraso_horas_uteis', 'dias_uteis_atraso', 'dia',
+                            'responsavel_colaborador_id')))
   ON CONFLICT (evento_id) DO NOTHING;
   GET DIAGNOSTICS v_ja = ROW_COUNT;
   IF v_ja = 0 THEN
@@ -50,6 +73,10 @@ BEGIN
     RAISE EXCEPTION 'envelope sem ids.tarefa_dono_id ou dados.versao_dono'
       USING ERRCODE = '22023';
   END IF;
+
+  -- E289: avisos da mesma tarefa entram um por vez, inclusive o primeiro (ainda
+  -- sem linha de estado): o segundo so le depois do commit do primeiro.
+  PERFORM pg_advisory_xact_lock(hashtextextended('e289:' || v_dono::text, 0));
 
   -- Trava 3: ordem por versao_dono. Descarta so versao MENOR que a aplicada
   -- (`<`, nao `<=`): reemitir a mesma versao com o MESMO evento cai na trava 1
@@ -84,8 +111,9 @@ BEGIN
 
   v_origem_tarefa := NULLIF(p_dados ->> 'origem', '');
   v_sistema := COALESCE(NULLIF(p_dados ->> 'sistema_dono', ''), NULLIF(p_origem, ''), 'promo-tarefas');
-  v_titulo := COALESCE(NULLIF(p_dados ->> 'titulo', ''), 'Tarefa');
-  v_prazo := NULLIF(p_dados ->> 'prazo', '')::timestamptz;
+  -- E289: a tarefa e do sistema dono; aqui fica um rotulo neutro e sem prazo.
+  v_titulo := 'Tarefa';
+  v_prazo := NULL;
   v_colab := NULLIF(COALESCE(p_ids ->> 'dp_colaborador_id',
                              p_dados ->> 'responsavel_colaborador_id'), '')::uuid;
   v_horas := NULLIF(p_dados ->> 'atraso_horas_uteis', '')::numeric;
@@ -114,6 +142,8 @@ BEGIN
 
   -- Garante a linha: `tarefa.criada` nao chega a este sistema pelo contrato,
   -- entao a primeira noticia de uma tarefa pode ser a conclusao ou o atraso.
+  -- E289: nada do evento antigo e desfeito se o evento que chega for recusado
+  -- (sem responsavel ou sem regra): o ponto ja lancado continua de pe.
   IF v_task.id IS NULL THEN
     -- `user_email` e NOT NULL na tabela da main: vem do perfil vinculado.
     INSERT INTO public.external_tasks (
@@ -140,8 +170,7 @@ BEGIN
 
   IF p_tipo = 'tarefa.criada' THEN
     UPDATE public.external_tasks et
-       SET title = COALESCE(NULLIF(v_titulo, ''), et.title),
-           deadline_at = COALESCE(v_prazo, et.deadline_at),
+       SET deadline_at = COALESCE(v_prazo, et.deadline_at),
            assignee_user_id = COALESCE(et.assignee_user_id, v_user),
            user_id = COALESCE(et.user_id, v_user),
            tarefa_dono_id = v_dono,
@@ -217,6 +246,9 @@ BEGIN
       RETURN v_efeito;
     END IF;
 
+    SELECT tp.resultado INTO v_pontuada_resultado_antes
+      FROM public.tarefa_pontuada tp
+     WHERE tp.origem = v_sistema AND tp.tarefa_id = v_task.id::text;
     IF v_origem_efetiva = 'propria' THEN
       UPDATE public.external_tasks et
          SET status = 'done',
@@ -225,6 +257,9 @@ BEGIN
              last_event = p_tipo, last_evento_id = p_evento_id, updated_at = now()
        WHERE et.id = v_task.id;
       v_efeito := v_efeito || jsonb_build_object('pontuou', false, 'motivo', 'origem_propria');
+      -- E289: so registra que a tarefa foi concluida; ponto nao e deste sistema.
+      v_pontuada_resultado := 'nao_pontuado';
+      v_pontuada_motivo := 'origem_propria';
 
     ELSIF v_user IS NULL THEN
       -- Sem responsavel nao ha de quem creditar. NAO derruba a transacao: o
@@ -249,6 +284,9 @@ BEGIN
       v_efeito := v_efeito || jsonb_build_object(
         'pontuou', false, 'sem_responsavel', true,
         'aviso', 'conclusao sem responsavel: vincule o colaborador do DP (colaborador_vinculo)');
+      -- E289: conclusao registrada como nao pontuada; o motivo vai para a tela.
+      v_pontuada_resultado := 'nao_pontuado';
+      v_pontuada_motivo := 'sem_responsavel';
 
     ELSE
       IF v_horas IS NULL OR v_horas = 0 THEN
@@ -269,11 +307,13 @@ BEGIN
 
       -- O valor pago fica na linha: `economy_reward_source('external_task')`
       -- le daqui, entao o cliente nunca decide quanto entra.
+      -- E289: a coluna tem teto proprio; acima dele quem responde e o ramo
+      -- `fora_do_limite` abaixo, que zera e nao paga.
       UPDATE public.external_tasks et
          SET status = 'done',
              completed_at = COALESCE(NULLIF(p_dados ->> 'concluida_em', '')::timestamptz, now()),
-             xp_reward = v_xp,
-             coin_reward = v_coins,
+             xp_reward = LEAST(v_xp, 10000),
+             coin_reward = LEAST(v_coins, 10000),
              user_id = v_user,
              assignee_user_id = COALESCE(et.assignee_user_id, v_user),
              tarefa_dono_id = v_dono,
@@ -289,28 +329,99 @@ BEGIN
              updated_at = now()
        WHERE et.id = v_task.id;
 
-      SELECT to_jsonb(c) INTO v_grant
-        FROM public.economy_credit(v_user, 'external_task', v_task.id::text, 'xp', 0) c;
-      IF v_coins > 0 THEN
-        PERFORM public.economy_credit(v_user, 'external_task', v_task.id::text, 'coins', 0);
+      -- E289: dados registrados deste ponto (conclusao, pontos, resultado).
+      v_conclusao := COALESCE(NULLIF(p_dados ->> 'concluida_em', '')::timestamptz,
+                              p_ocorrido_em, now());
+
+      -- E289: "sem regra" e nao ter pontuacao definida. Regra = config da
+      -- tarefa com pelo menos um valor positivo, e nunca acima do teto de
+      -- pontos. Sem regra, nao inventa valor: registra a conclusao como nao
+      -- pontuada com o motivo.
+      v_sem_regra := COALESCE(v_xp, 0) <= 0 AND COALESCE(v_coins, 0) <= 0;
+      v_fora_limite := NOT v_sem_regra AND (v_xp > 10000 OR v_coins > 10000 OR v_xp < 0 OR v_coins < 0);
+      IF v_sem_regra THEN
+        UPDATE public.external_tasks et
+           SET status = 'done',
+               completed_at = v_conclusao,
+               xp_reward = 0, coin_reward = 0,
+               user_id = v_user,
+               assignee_user_id = COALESCE(et.assignee_user_id, v_user),
+               tarefa_dono_id = v_dono, versao_dono = v_versao,
+               origem_tarefa = COALESCE(v_origem_tarefa, et.origem_tarefa),
+               deadline_at = COALESCE(v_prazo, et.deadline_at),
+               metadata = et.metadata || jsonb_build_object(
+                 'ultima_conclusao', jsonb_build_object(
+                   'versao_dono', v_versao, 'evento_id', p_evento_id, 'sem_regra', true)),
+               last_event = p_tipo, last_evento_id = p_evento_id, updated_at = now()
+         WHERE et.id = v_task.id;
+        v_grant := NULL;
+        v_pontuada_resultado := 'nao_pontuado';
+        v_pontuada_motivo := 'sem_regra';
+      ELSIF v_fora_limite THEN
+        -- Fora do limite de pontos aceito pela regra: nao paga nada.
+        UPDATE public.external_tasks et
+           SET status = 'done',
+               completed_at = v_conclusao,
+               xp_reward = 0, coin_reward = 0,
+               user_id = v_user,
+               assignee_user_id = COALESCE(et.assignee_user_id, v_user),
+               tarefa_dono_id = v_dono, versao_dono = v_versao,
+               origem_tarefa = COALESCE(v_origem_tarefa, et.origem_tarefa),
+               deadline_at = COALESCE(v_prazo, et.deadline_at),
+               metadata = et.metadata || jsonb_build_object(
+                 'ultima_conclusao', jsonb_build_object(
+                   'versao_dono', v_versao, 'evento_id', p_evento_id, 'fora_do_limite', true)),
+               last_event = p_tipo, last_evento_id = p_evento_id, updated_at = now()
+         WHERE et.id = v_task.id;
+        v_grant := NULL;
+        v_pontuada_resultado := 'nao_pontuado';
+        v_pontuada_motivo := 'fora_do_limite';
+      ELSE
+        -- Um pagamento por tarefa: com credito valido (xp ou moedas) nao ha
+        -- novo lancamento, mesmo que a regra tenha mudado.
+        IF NOT EXISTS (SELECT 1 FROM public.economy_grants g
+                        WHERE g.kind = 'external_task' AND g.source_id = v_task.id::text
+                          AND g.revoked_at IS NULL AND g.amount > 0) THEN
+          SELECT to_jsonb(c) INTO v_grant
+            FROM public.economy_credit(v_user, 'external_task', v_task.id::text, 'xp', 0) c;
+          IF v_coins > 0 THEN
+            SELECT to_jsonb(c) INTO v_grant_moedas
+              FROM public.economy_credit(v_user, 'external_task', v_task.id::text, 'coins', 0) c;
+          END IF;
+
+          IF NOT COALESCE((v_grant ->> 'already')::boolean, false) THEN
+            UPDATE public.profiles pr
+               SET quests_completed = pr.quests_completed + 1, updated_at = now()
+             WHERE pr.id = v_user;
+          END IF;
+        END IF;
+
+        v_pontuada_resultado := 'pontuado';
+        v_pontuada_motivo := NULL;
       END IF;
 
-      IF NOT COALESCE((v_grant ->> 'already')::boolean, false) THEN
-        UPDATE public.profiles pr
-           SET quests_completed = pr.quests_completed + 1, updated_at = now()
-         WHERE pr.id = v_user;
-      END IF;
+      v_pontuada_xp := CASE WHEN v_pontuada_resultado = 'pontuado'
+                            THEN COALESCE((v_grant ->> 'amount')::integer, 0) ELSE 0 END;
+      v_pontuada_coins := CASE WHEN v_pontuada_resultado = 'pontuado'
+                               THEN COALESCE((v_grant_moedas ->> 'amount')::integer, 0) ELSE 0 END;
+      v_pagou := v_pontuada_xp + v_pontuada_coins > 0;
 
       v_efeito := v_efeito || jsonb_build_object(
-        'pontuou', true,
-        'xp_earned', COALESCE((v_grant ->> 'amount')::integer, 0),
+        'pontuou', v_pagou,
+        'xp_earned', v_pontuada_xp,
         'early_bonus', v_bonus,
-        'coins_earned', v_coins,
+        'coins_earned', v_pontuada_coins,
         'late_hours', COALESCE(v_horas, 0),
         'is_late', COALESCE(v_horas, 0) > 0,
-        'already', COALESCE((v_grant ->> 'already')::boolean, false));
+        'already', v_pontuada_resultado = 'pontuado' AND NOT v_pagou);
+      IF v_pontuada_resultado <> 'pontuado' THEN
+        v_efeito := v_efeito || jsonb_build_object('motivo', v_pontuada_motivo, 'aviso',
+          CASE v_pontuada_motivo
+            WHEN 'sem_regra' THEN 'conclusao registrada sem pontuacao: a tarefa nao tem regra de pontuacao definida'
+            ELSE 'conclusao registrada sem pontuacao: pontos fora do limite aceito pela regra'
+          END);
+      END IF;
     END IF;
-
   ELSIF p_tipo IN ('tarefa.reaberta', 'tarefa.cancelada') THEN
     -- Desfazer por lancamento: a reserva continua no historico, revogada.
     IF v_user IS NOT NULL THEN
@@ -371,28 +482,105 @@ BEGIN
      WHERE et.id = v_task.id;
   END IF;
 
-  INSERT INTO public.tarefa_evento_estado AS e (
-    tarefa_dono_id, versao_aplicada, ultimo_evento_id, ultimo_tipo, atualizado_em
-  ) VALUES (v_dono, v_versao, p_evento_id, p_tipo, now())
-  ON CONFLICT (tarefa_dono_id) DO UPDATE
-    SET versao_aplicada = GREATEST(e.versao_aplicada, EXCLUDED.versao_aplicada),
-        ultimo_evento_id = EXCLUDED.ultimo_evento_id,
-        ultimo_tipo = EXCLUDED.ultimo_tipo,
-        atualizado_em = now();
+  -- E289: registro enxuto do ponto (origem, identificador, colaborador, data
+  -- da conclusao, pontos e resultado). Unico por origem + tarefa do dono:
+  -- conclusao repetida (mesmo evento, mesmo numero ou concorrente) nao pontua
+  -- de novo e devolve o mesmo resultado sem erro. Reabertura/cancelamento nao
+  -- apaga o registro nem estorna ponto.
+  IF v_pontuada_resultado IS NOT NULL THEN
+    INSERT INTO public.tarefa_pontuada (
+      evento_id, origem, tarefa_id, tarefa_dono_id, external_task_id, user_id,
+      concluida_em, xp, coins, resultado, motivo
+    ) VALUES (
+      p_evento_id, v_sistema, v_task.id::text, v_dono, v_task.id, v_user,
+      COALESCE(v_conclusao, now()), v_pontuada_xp, v_pontuada_coins,
+      v_pontuada_resultado, v_pontuada_motivo
+    )
+    ON CONFLICT (origem, tarefa_id) DO UPDATE
+      SET evento_id = EXCLUDED.evento_id, user_id = EXCLUDED.user_id,
+          concluida_em = EXCLUDED.concluida_em, xp = EXCLUDED.xp,
+          coins = EXCLUDED.coins, resultado = EXCLUDED.resultado,
+          motivo = EXCLUDED.motivo
+      -- So troca o registro nao pontuado, o ponto que voltou a valer, ou o ponto
+      -- ja estornado quando a nova conclusao e recusada.
+      WHERE public.tarefa_pontuada.resultado = 'nao_pontuado'
+         OR (public.tarefa_pontuada.resultado = 'pontuado' AND EXCLUDED.resultado = 'pontuado'
+             AND v_pagou)
+         OR (public.tarefa_pontuada.resultado = 'pontuado' AND EXCLUDED.resultado = 'nao_pontuado'
+             AND NOT EXISTS (SELECT 1 FROM public.economy_grants g
+                              WHERE g.kind = 'external_task'
+                                AND g.source_id = public.tarefa_pontuada.tarefa_id
+                                AND g.revoked_at IS NULL AND g.amount > 0))
+    RETURNING id INTO v_pontuada_id;
+    IF v_pontuada_id IS NOT NULL THEN
+      v_pontuada_registrou := true;
+    ELSE
+      v_pontuada_id := NULL;
+      v_pontuada_resultado := NULL;
+      v_pontuada_motivo := NULL;
+      SELECT tp.id, tp.resultado, tp.motivo
+        INTO v_pontuada_existente_id, v_pontuada_existente_resultado, v_pontuada_existente_motivo
+        FROM public.tarefa_pontuada tp
+       WHERE tp.origem = v_sistema AND tp.tarefa_id = v_task.id::text;
+      v_pontuada_id := v_pontuada_existente_id;
+      v_pontuada_resultado := v_pontuada_existente_resultado;
+      v_pontuada_motivo := v_pontuada_existente_motivo;
+    END IF;
+    -- E289: evento recusado nao apaga nem desfaz o ponto de uma conclusao ja
+    -- lancada (o registro e unico por origem + tarefa).
+    IF NOT v_pontuada_registrou THEN
+      IF v_pontuada_resultado_antes = 'pontuado' AND v_pontuada_resultado = 'nao_pontuado' THEN
+        v_pontuada_resultado := 'pontuado';
+        v_pontuada_motivo := NULL;
+      END IF;
+      v_efeito := COALESCE(v_efeito, '{}'::jsonb) - 'motivo' - 'aviso'
+        || jsonb_build_object(
+          'pontuou', false, 'xp_earned', 0, 'coins_earned', 0);
+      IF v_pontuada_resultado <> 'pontuado' THEN
+        v_efeito := v_efeito || jsonb_build_object('motivo', v_pontuada_motivo);
+      END IF;
+    END IF;
+    v_efeito := v_efeito || jsonb_build_object(
+      'tarefa_pontuada_id', v_pontuada_id,
+      'resultado', v_pontuada_resultado,
+      'motivo_pontuacao', v_pontuada_motivo,
+      'pontuada_agora', v_pontuada_registrou);
+  END IF;
+  -- E289: conclusao recusada por motivo de pontuacao nao mexe no estado: a
+  -- versao ja aplicada continua valendo contra aviso fora de ordem.
+  IF NOT COALESCE(v_pontuada_resultado = 'nao_pontuado'
+       AND v_pontuada_motivo IN ('sem_responsavel', 'sem_regra', 'fora_do_limite'), false)
+  THEN
+    INSERT INTO public.tarefa_evento_estado AS e (
+      tarefa_dono_id, versao_aplicada, ultimo_evento_id, ultimo_tipo, atualizado_em
+    ) VALUES (v_dono, v_versao, p_evento_id, p_tipo, now())
+    ON CONFLICT (tarefa_dono_id) DO UPDATE
+      SET versao_aplicada = GREATEST(e.versao_aplicada, EXCLUDED.versao_aplicada),
+          ultimo_evento_id = EXCLUDED.ultimo_evento_id,
+          ultimo_tipo = EXCLUDED.ultimo_tipo,
+          atualizado_em = now();
+  END IF;
 
   UPDATE public.evento_inbox
      SET processado_em = now(), efeito = v_efeito
    WHERE evento_id = p_evento_id;
+
+  -- E289: nao pontuou = evento nao aplicado. Nada avanca de versao nem fica
+  -- marcado como processado, e a reemissao depois do acerto vale de novo.
+  IF v_pontuada_resultado = 'nao_pontuado'
+     AND v_pontuada_motivo IN ('sem_responsavel', 'sem_regra', 'fora_do_limite')
+  THEN
+    UPDATE public.evento_inbox
+       SET processado_em = NULL, efeito = v_efeito
+     WHERE evento_id = p_evento_id;
+    RETURN jsonb_build_object('aplicado', false, 'motivo', v_pontuada_motivo) || v_efeito;
+  END IF;
 
   -- Efeito sem responsavel: a trilha fica no inbox, mas o evento e marcado
   -- como RECUSADO (volta a valer se o colaborador for vinculado e o dono
   -- reemitir) e a linha nao avanca de versao, para a conclusao nao virar
   -- `fora_de_ordem` depois do vinculo.
   IF COALESCE((v_efeito ->> 'sem_responsavel')::boolean, false) THEN
-    DELETE FROM public.tarefa_evento_estado e
-     WHERE e.tarefa_dono_id = v_dono
-       AND e.ultimo_evento_id = p_evento_id
-       AND e.versao_aplicada = v_versao;
     UPDATE public.evento_inbox
        SET processado_em = NULL, efeito = v_efeito
      WHERE evento_id = p_evento_id;

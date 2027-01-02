@@ -5,7 +5,7 @@ URL base: `https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/<slug>`. Metada
 | slug | nome | status | versão | verify_jwt | entrypoint |
 |---|---|---|---|---|---|
 | admin-alerts | admin-alerts | ACTIVE | 34 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/admin-alerts/index.ts |
-| ai-coach | ai-coach | ACTIVE | 47 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/ai-coach/index.ts |
+| ai-coach | ai-coach | ACTIVE | 48 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/ai-coach/index.ts |
 | ai-course-builder | ai-course-builder | ACTIVE | 38 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/ai-course-builder/index.ts |
 | burn-rate-monitor | burn-rate-monitor | ACTIVE | 96 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/burn-rate-monitor/index.ts |
 | churn-prediction | churn-prediction | ACTIVE | 36 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/churn-prediction/index.ts |
@@ -22,7 +22,7 @@ URL base: `https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/<slug>`. Metada
 | reward-approval-review | reward-approval-review | ACTIVE | 35 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/reward-approval-review/index.ts |
 | security-weekly-digest | security-weekly-digest | ACTIVE | 93 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/security-weekly-digest/index.ts |
 | send-campaign-push | send-campaign-push | ACTIVE | 33 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/send-campaign-push/index.ts |
-| tarefa-eventos | tarefa-eventos | ACTIVE | 29 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/tarefa-eventos/index.ts |
+| tarefa-eventos | tarefa-eventos | ACTIVE | 30 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/tarefa-eventos/index.ts |
 | trail-recommendations | trail-recommendations | ACTIVE | 41 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/trail-recommendations/index.ts |
 | verify-ip | verify-ip | ACTIVE | 37 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/verify-ip/index.ts |
 | webhook-dispatcher | webhook-dispatcher | ACTIVE | 37 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-dispatcher/index.ts |

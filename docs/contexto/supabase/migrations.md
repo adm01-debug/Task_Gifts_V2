@@ -435,3 +435,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261304095000 | [anonimato_em_opinioes_engajamento_e_enps](migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql) | 0 |
 | 20261305150000 | [e041_xp_do_mes_e_dia_de_brasilia](migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql) | 0 |
 | 20261306010000 | [estorno_tranca_origem_e_um_por_ganho](migrations/20261306010000_estorno_tranca_origem_e_um_por_ganho.sql) | 0 |
+| 20261307000000 | [e289_tarefa_pontuada](migrations/20261307000000_e289_tarefa_pontuada.sql) | 0 |

@@ -311,9 +311,9 @@
         "name": "ai-coach",
         "slug": "ai-coach",
         "status": "ACTIVE",
-        "updated_at": 1798745244628,
+        "updated_at": 1798886266749,
         "verify_jwt": "[REDACTED]",
-        "version": 47
+        "version": 48
       },
       {
         "created_at": 1785958694074,
@@ -515,9 +515,9 @@
         "name": "tarefa-eventos",
         "slug": "tarefa-eventos",
         "status": "ACTIVE",
-        "updated_at": 1798658954295,
+        "updated_at": 1798886266749,
         "verify_jwt": "[REDACTED]",
-        "version": 29
+        "version": 30
       },
       {
         "created_at": 1794660104303,
@@ -32286,6 +32286,175 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "evento_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "uuid"
+      },
+      {
+        "comment": "Sistema dono da tarefa (ex.: promo-tarefas, zapp). O mesmo identificador em outra origem e outra tarefa.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tarefa_id",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tarefa_dono_id",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "external_task_id",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "concluida_em",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "xp",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "coins",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "integer"
+      },
+      {
+        "comment": "pontuado = pontos lancados; nao_pontuado = conclusao registrada com motivo em `motivo` (sem_responsavel, sem_regra, fora_do_limite, origem_propria).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resultado",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criada_em",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "task_penalties",
         "type": "uuid"
       },
@@ -52768,6 +52937,128 @@
       },
       {
         "columns": [
+          "coins"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (coins >= 0)",
+        "name": "tarefa_pontuada_coins_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "evento_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (evento_id)",
+        "name": "tarefa_pontuada_evento_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "origem",
+          "tarefa_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (origem, tarefa_id)",
+        "name": "tarefa_pontuada_origem_tarefa_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "tarefa_pontuada_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "resultado"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (resultado = ANY (ARRAY['pontuado'::text, 'nao_pontuado'::text]))",
+        "name": "tarefa_pontuada_resultado_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE SET NULL",
+        "name": "tarefa_pontuada_user_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "xp"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (xp >= 0)",
+        "name": "tarefa_pontuada_xp_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -58197,12 +58488,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Aplica um evento tarefa.* do kit promo-tarefas: inbox por evento_id, ordem por versao_dono, penalidade diaria de atraso e estorno por lancamento. Unica porta de escrita dos eventos do kit.",
+        "comment": "Aplica um evento tarefa.* do kit promo-tarefas: inbox por evento_id, ordem por versao_dono, penalidade diaria de atraso, estorno por lancamento e registro do ponto (tarefa_pontuada) na mesma transacao. Unica porta de escrita dos eventos do kit.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "821bb8649c6c9da3",
+        "definition_sha": "918e5b3552e8e561",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -67258,6 +67549,7 @@
             "public.start_tournament",
             "public.sync_department_war_headcount",
             "public.tarefa_pontuacao_salvar",
+            "public.tarefas_pontuadas_do_time",
             "public.transition_prediction_market",
             "public.unblock_board_players",
             "public.weekly_challenge_settle",
@@ -69035,6 +69327,45 @@
         "name": "minhas_tarefas_externas",
         "owner": "postgres",
         "returns": "TABLE(id uuid, external_system text, tarefa_dono_id uuid, title text, status text, deadline_at timestamp with time zone, completed_at timestamp with time zone, xp_reward integer, coin_reward integer, atraso_horas_uteis numeric, is_late boolean)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_limite integer",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/db-tests/e289-pontos.sql",
+              "hits": 8
+            },
+            {
+              "file": "src/services/tarefaPontuadaService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f8ca2fa509084774",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "minhas_tarefas_pontuadas",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, evento_id uuid, origem text, tarefa_id text, tarefa_dono_id uuid, concluida_em timestamp with time zone, xp integer, coins integer, resultado text, motivo text, criada_em timestamp with time zone, estornada boolean)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -73114,6 +73445,45 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_limite integer",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/db-tests/e289-pontos.sql",
+              "hits": 6
+            },
+            {
+              "file": "src/services/tarefaPontuadaService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "d807dbeb7362035f",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_pontuadas_do_time",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, evento_id uuid, origem text, tarefa_id text, user_id uuid, concluida_em timestamp with time zone, xp integer, coins integer, resultado text, motivo text, criada_em timestamp with time zone, estornada boolean)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -78702,6 +79072,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "tarefa_pontuacao_config"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "tarefa_pontuada"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "tarefa_pontuada"
         },
         {
           "grantee": "authenticated",
@@ -88992,6 +89374,64 @@
       },
       {
         "columns": [
+          "evento_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX tarefa_pontuada_evento_key ON public.tarefa_pontuada USING btree (evento_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "tarefa_pontuada_evento_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "tarefa_pontuada"
+      },
+      {
+        "columns": [
+          "origem",
+          "tarefa_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX tarefa_pontuada_origem_tarefa_key ON public.tarefa_pontuada USING btree (origem, tarefa_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "tarefa_pontuada_origem_tarefa_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "tarefa_pontuada"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX tarefa_pontuada_pkey ON public.tarefa_pontuada USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "tarefa_pontuada_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "tarefa_pontuada"
+      },
+      {
+        "columns": [
+          "user_id",
+          "concluida_em"
+        ],
+        "definition": "CREATE INDEX tarefa_pontuada_user_idx ON public.tarefa_pontuada USING btree (user_id, concluida_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "tarefa_pontuada_user_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "tarefa_pontuada"
+      },
+      {
+        "columns": [
           "task_score_id"
         ],
         "definition": "CREATE INDEX idx_task_penalties_task_score_id ON public.task_penalties USING btree (task_score_id)",
@@ -93917,6 +94357,18 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.tarefa_pontuada.tarefa_pontuada_dono_le",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.tarefa_pontuada.tarefa_pontuada_gestor_le",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.task_penalties.Admins can manage penalties",
         "severity": "BAIXA"
       },
@@ -96871,6 +97323,11 @@
         "name": "estorno_tranca_origem_e_um_por_ganho",
         "statements": null,
         "version": "20261306010000"
+      },
+      {
+        "name": "e289_tarefa_pontuada",
+        "statements": null,
+        "version": "20261307000000"
       }
     ],
     "policies": [
@@ -102239,6 +102696,30 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "tarefa_pontuada_dono_le",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "using": "(user_id = auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "tarefa_pontuada_gestor_le",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "tarefa_pontuada",
+        "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Admins can manage penalties",
         "permissive": "PERMISSIVE",
@@ -107130,6 +107611,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "tarefa_pontuacao_config",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "E289: um registro por tarefa concluida em outro sistema. Guarda origem, identificador, colaborador, data da conclusao, pontos e resultado; nunca o conteudo da tarefa. Unico por origem + identificador: a mesma conclusao nao pontua duas vezes.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "tarefa_pontuada",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

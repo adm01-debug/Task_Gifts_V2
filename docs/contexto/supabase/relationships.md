@@ -263,6 +263,7 @@
 | public.shop_purchases | reward_id | public.shop_rewards | id | CASCADE | NO ACTION |
 | public.shop_purchases | user_id | public.profiles | id | CASCADE | NO ACTION |
 | public.tarefa_penalidade_aplicada | user_id | public.profiles | id | CASCADE | NO ACTION |
+| public.tarefa_pontuada | user_id | public.profiles | id | SET NULL | NO ACTION |
 | public.task_penalties | task_score_id | public.task_scores | id | CASCADE | NO ACTION |
 | public.task_scores | task_template_id | public.position_task_templates | id | SET NULL | NO ACTION |
 | public.team_members | department_id | public.departments | id | CASCADE | NO ACTION |

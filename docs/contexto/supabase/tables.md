@@ -220,6 +220,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.tarefa_evento_estado](tables/public/tarefa_evento_estado.md) | table | sim | 0 | 5 | não | Maior versao_dono aplicada por tarefa do dono: evento de versao menor/igual nao repete efeito economico. |
 | [public.tarefa_penalidade_aplicada](tables/public/tarefa_penalidade_aplicada.md) | table | sim | 0 | 7 | não | Uma linha por tarefa e dia util: garante que a penalidade de atraso nao seja cobrada duas vezes no mesmo dia (reentrega ou evento repetido). |
 | [public.tarefa_pontuacao_config](tables/public/tarefa_pontuacao_config.md) | table | sim | 1 | 9 | não |  |
+| [public.tarefa_pontuada](tables/public/tarefa_pontuada.md) | table | sim | 2 | 13 | não | E289: um registro por tarefa concluida em outro sistema. Guarda origem, identificador, colaborador, data da conclusao, pontos e resultado; nunca o conteudo da tarefa. Unico por origem + identificador: a mesma conclusao nao pontua duas vezes. |
 | [public.task_penalties](tables/public/task_penalties.md) | table | sim | 3 | 9 | não |  |
 | [public.task_scores](tables/public/task_scores.md) | table | sim | 5 | 19 | não | Pontuacoes de tasks completadas pelos usuarios — core da mecanica de gamificacao com XP e deadlines. |
 | [public.team_members](tables/public/team_members.md) | table | sim | 3 | 5 | não |  |

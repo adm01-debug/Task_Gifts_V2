@@ -452,6 +452,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.shop_rewards | Everyone can view active rewards | SELECT | PERMISSIVE | public | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.sla_targets | Admins manage SLA targets | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.tarefa_pontuacao_config | tarefa_pontuacao_config_leitura | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.tarefa_pontuada | tarefa_pontuada_dono_le | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
+| public.tarefa_pontuada | tarefa_pontuada_gestor_le | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.task_penalties | Admins can manage penalties | ALL | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.task_penalties | Managers can view all penalties | SELECT | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.task_penalties | Users can view own penalties | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |

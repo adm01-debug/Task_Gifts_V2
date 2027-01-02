@@ -2,6 +2,20 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-02 11:10 UTC
+
+- **colunas** adicionado (13): `public.tarefa_pontuada.coins`, `public.tarefa_pontuada.concluida_em`, `public.tarefa_pontuada.criada_em`, `public.tarefa_pontuada.evento_id`, `public.tarefa_pontuada.external_task_id`, `public.tarefa_pontuada.id`, `public.tarefa_pontuada.motivo`, `public.tarefa_pontuada.origem`, `public.tarefa_pontuada.resultado`, `public.tarefa_pontuada.tarefa_dono_id`, `public.tarefa_pontuada.tarefa_id`, `public.tarefa_pontuada.user_id`, `public.tarefa_pontuada.xp`
+- **constraints** adicionado (7): `public.tarefa_pontuada.tarefa_pontuada_coins_check`, `public.tarefa_pontuada.tarefa_pontuada_evento_key`, `public.tarefa_pontuada.tarefa_pontuada_origem_tarefa_key`, `public.tarefa_pontuada.tarefa_pontuada_pkey`, `public.tarefa_pontuada.tarefa_pontuada_resultado_check`, `public.tarefa_pontuada.tarefa_pontuada_user_id_fkey`, `public.tarefa_pontuada.tarefa_pontuada_xp_check`
+- **edge functions** alterado (2): `ai-coach`, `tarefa-eventos`
+- **functions** adicionado (2): `public.minhas_tarefas_pontuadas(p_limite integer)`, `public.tarefas_pontuadas_do_time(p_limite integer)`
+- **functions** alterado (2): `public.aplicar_evento_tarefa(p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`, `public.has_role(_user_id uuid, _role app_role)`
+- **grants** adicionado (2): `public.tarefa_pontuada:authenticated`, `public.tarefa_pontuada:service_role`
+- **indexes** adicionado (4): `public.tarefa_pontuada_evento_key`, `public.tarefa_pontuada_origem_tarefa_key`, `public.tarefa_pontuada_pkey`, `public.tarefa_pontuada_user_idx`
+- **lints** adicionado (2): `policy_auth_fn_not_wrapped:public.tarefa_pontuada.tarefa_pontuada_dono_le`, `policy_auth_fn_not_wrapped:public.tarefa_pontuada.tarefa_pontuada_gestor_le`
+- **migrations** adicionado (1): `20261307000000_e289_tarefa_pontuada`
+- **policies (RLS)** adicionado (2): `public.tarefa_pontuada.tarefa_pontuada_dono_le`, `public.tarefa_pontuada.tarefa_pontuada_gestor_le`
+- **tabelas** adicionado (1): `public.tarefa_pontuada`
+
 ## 2027-01-02 10:22 UTC
 
 - **functions** alterado (6): `public.aplicar_evento_tarefa(p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`, `public.complete_task_score(p_task_score_id uuid, p_status task_completion_status)`, `public.economy_credit(p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer)`, `public.economy_reward_source(p_kind text, p_source_id text)`, `public.has_role(_user_id uuid, _role app_role)`, `public.minhas_tarefas_externas()`
