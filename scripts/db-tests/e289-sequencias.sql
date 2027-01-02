@@ -105,7 +105,7 @@ BEGIN
           SELECT array_agg(id) INTO ant_g FROM public.economy_grants WHERE user_id = c_user;
           SELECT array_agg(id) INTO ant_p FROM public.tarefa_pontuada WHERE tarefa_dono_id = v_dono;
           SELECT array_agg(id) INTO ant_t FROM public.external_tasks WHERE tarefa_dono_id = v_dono;
-          SELECT array_agg(evento_id) INTO ant_i FROM public.evento_inbox WHERE ids ->> 'tarefa_dono_id' = v_dono::text;
+          SELECT array_agg(ei.evento_id) INTO ant_i FROM public.evento_inbox ei WHERE ei.ids ->> 'tarefa_dono_id' = v_dono::text;
 
           velho := NOT repetido AND m_v IS NOT NULL AND (v < m_v OR (tipo = 'tarefa.concluida' AND v <= m_v
                    AND m_t IN ('tarefa.concluida','tarefa.cancelada')));
