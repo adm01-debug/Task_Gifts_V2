@@ -140,7 +140,6 @@ DECLARE
   v_pontuada_existente_id uuid;
   v_pontuada_existente_resultado text;
   v_pontuada_existente_motivo text;
-  v_pontuada_anterior text;
 BEGIN
   v_dono := NULLIF(p_ids ->> 'tarefa_dono_id', '')::uuid;
   v_versao := NULLIF(p_dados ->> 'versao_dono', '')::integer;
@@ -273,8 +272,7 @@ BEGIN
 
   IF p_tipo = 'tarefa.criada' THEN
     UPDATE public.external_tasks et
-       SET title = COALESCE(NULLIF(v_titulo, ''), et.title),
-           deadline_at = COALESCE(v_prazo, et.deadline_at),
+       SET deadline_at = COALESCE(v_prazo, et.deadline_at),
            assignee_user_id = COALESCE(et.assignee_user_id, v_user),
            user_id = COALESCE(et.user_id, v_user),
            tarefa_dono_id = v_dono,
@@ -350,8 +348,7 @@ BEGIN
       RETURN v_efeito;
     END IF;
 
-    v_pontuada_anterior := NULL;
-    SELECT tp.resultado, tp.motivo INTO v_pontuada_resultado_antes, v_pontuada_anterior
+    SELECT tp.resultado INTO v_pontuada_resultado_antes
       FROM public.tarefa_pontuada tp
      WHERE tp.origem = v_sistema AND tp.tarefa_id = v_task.id::text;
     IF v_origem_efetiva = 'propria' THEN
@@ -412,11 +409,13 @@ BEGIN
 
       -- O valor pago fica na linha: `economy_reward_source('external_task')`
       -- le daqui, entao o cliente nunca decide quanto entra.
+      -- E289: a coluna tem teto proprio; acima dele quem responde e o ramo
+      -- `fora_do_limite` abaixo, que zera e nao paga.
       UPDATE public.external_tasks et
          SET status = 'done',
              completed_at = COALESCE(NULLIF(p_dados ->> 'concluida_em', '')::timestamptz, now()),
-             xp_reward = v_xp,
-             coin_reward = v_coins,
+             xp_reward = LEAST(v_xp, 10000),
+             coin_reward = LEAST(v_coins, 10000),
              user_id = v_user,
              assignee_user_id = COALESCE(et.assignee_user_id, v_user),
              tarefa_dono_id = v_dono,
@@ -479,14 +478,6 @@ BEGIN
         v_grant := NULL;
         v_pontuada_resultado := 'nao_pontuado';
         v_pontuada_motivo := 'fora_do_limite';
-      ELSIF v_pontuada_anterior IN ('sem_regra', 'fora_do_limite') THEN
-        -- E289: conclusao ja registrada como nao pontuada por falta de regra.
-        -- A reemissao nao paga retroativo: devolve o registro guardado.
-        -- `sem_responsavel` segue adiante (o vinculo feito depois paga) e a
-        -- tarefa reaberta e refeita tambem: `economy_credit` impede pagar duas
-        -- vezes e reativa o lancamento estornado.
-        v_grant := NULL;
-        v_pontuada_resultado := 'nao_pontuado';
       ELSE
         SELECT to_jsonb(c) INTO v_grant
           FROM public.economy_credit(v_user, 'external_task', v_task.id::text, 'xp', 0) c;
@@ -603,8 +594,8 @@ BEGIN
           concluida_em = EXCLUDED.concluida_em, xp = EXCLUDED.xp,
           coins = EXCLUDED.coins, resultado = EXCLUDED.resultado,
           motivo = EXCLUDED.motivo
-      -- So troca o registro que esperava vinculo, ou o ponto que voltou a valer.
-      WHERE (public.tarefa_pontuada.motivo = 'sem_responsavel' AND EXCLUDED.user_id IS NOT NULL)
+      -- So troca o registro nao pontuado, ou o ponto que voltou a valer.
+      WHERE public.tarefa_pontuada.resultado = 'nao_pontuado'
          OR (public.tarefa_pontuada.resultado = 'pontuado' AND EXCLUDED.resultado = 'pontuado'
              AND NOT COALESCE((v_grant ->> 'already')::boolean, false))
     RETURNING id INTO v_pontuada_id;
@@ -661,10 +652,10 @@ BEGIN
 
   -- E289: nao pontuou = evento nao aplicado. Nada avanca de versao nem fica
   -- marcado como processado, e a reemissao depois do acerto vale de novo.
-  -- Mesmo desfazer para motivo de pontuacao (sem_responsavel, sem_regra) e para
-  -- efeito sem responsavel: a linha do estado volta a ser aceita.
+  -- Mesmo desfazer para motivo de pontuacao (sem_responsavel, sem_regra,
+  -- fora_do_limite) e para efeito sem responsavel: a linha do estado volta a ser aceita.
   IF v_pontuada_resultado = 'nao_pontuado'
-     AND v_pontuada_motivo IN ('sem_responsavel', 'sem_regra')
+     AND v_pontuada_motivo IN ('sem_responsavel', 'sem_regra', 'fora_do_limite')
      AND EXISTS (SELECT 1 FROM public.tarefa_evento_estado s
                   WHERE s.tarefa_dono_id = v_dono
                     AND s.ultimo_evento_id = p_evento_id
