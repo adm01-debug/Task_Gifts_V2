@@ -267,6 +267,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.learning_trails | Managers and admins can create trails | INSERT | PERMISSIVE | public |  | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | public.level_configs | Admins can manage level configs | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.level_configs | Everyone can view level configs | SELECT | PERMISSIVE | public | `true` |  |
+| public.liberacoes_de_banco | liberacoes_de_banco_admin_le | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.liberacoes_de_banco | liberacoes_de_banco_admin_registra | INSERT | PERMISSIVE | authenticated |  | `(has_role(auth.uid(), 'admin'::app_role) AND (autor_id = auth.uid()))` |
 | public.lightning_quiz_answers | lightning_quiz_answers_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.lightning_quiz_answers | lightning_quiz_answers_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.lightning_quiz_answers | lightning_quiz_answers_user_select | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |

@@ -125,6 +125,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.leagues](tables/public/leagues.md) | table | sim | 2 | 14 | não |  |
 | [public.learning_trails](tables/public/learning_trails.md) | table | sim | 4 | 15 | não |  |
 | [public.level_configs](tables/public/level_configs.md) | table | sim | 2 | 10 | não |  |
+| [public.liberacoes_de_banco](tables/public/liberacoes_de_banco.md) | table | sim | 2 | 10 | não | Trilha permanente de liberacoes de banco (quem liberou, qual PR, qual commit, com que evidencia). Substitui a descricao efemera do status de commit. |
 | [public.lightning_quiz_answers](tables/public/lightning_quiz_answers.md) | table | sim | 3 | 9 | não |  |
 | [public.lightning_quiz_questions](tables/public/lightning_quiz_questions.md) | table | sim | 2 | 9 | não |  |
 | [public.lightning_quiz_sessions](tables/public/lightning_quiz_sessions.md) | table | sim | 2 | 17 | não |  |

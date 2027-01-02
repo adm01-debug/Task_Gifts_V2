@@ -262,6 +262,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.level_configs | anon | SELECT |
 | public.level_configs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.level_configs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.liberacoes_de_banco | authenticated | INSERT, SELECT |
+| public.liberacoes_de_banco | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lightning_quiz_answers | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.lightning_quiz_answers | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lightning_quiz_questions | authenticated | DELETE, INSERT, SELECT, UPDATE |

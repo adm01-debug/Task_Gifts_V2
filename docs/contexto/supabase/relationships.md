@@ -167,6 +167,7 @@
 | public.learning_trails | department_id | public.departments | id | SET NULL | NO ACTION |
 | public.level_configs | rank_id | public.custom_ranks | id | SET NULL | NO ACTION |
 | public.level_configs | theme_id | public.gamification_themes | id | CASCADE | NO ACTION |
+| public.liberacoes_de_banco | autor_id | auth.users | id | SET NULL | NO ACTION |
 | public.lightning_quiz_answers | question_id | public.lightning_quiz_questions | id | CASCADE | NO ACTION |
 | public.lightning_quiz_answers | session_id | public.lightning_quiz_sessions | id | CASCADE | NO ACTION |
 | public.lightning_quiz_answers | user_id | auth.users | id | CASCADE | NO ACTION |

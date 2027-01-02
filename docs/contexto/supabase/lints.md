@@ -53,8 +53,8 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | fk_without_index | public.entity_versions.entity_versions_changed_by_fkey | FK sem índice nas colunas ['changed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.external_tasks.external_tasks_assignee_user_id_fkey | FK sem índice nas colunas ['assignee_user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.extrato_pontos.extrato_pontos_atraso_id_fkey | FK sem índice nas colunas ['atraso_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.extrato_pontos.extrato_pontos_estorna_id_fkey | FK sem índice nas colunas ['estorna_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.goal_templates.goal_templates_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.liberacoes_de_banco.liberacoes_de_banco_autor_id_fkey | FK sem índice nas colunas ['autor_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.lightning_quiz_answers.lightning_quiz_answers_question_id_fkey | FK sem índice nas colunas ['question_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.lucky_wheel_prize_audit.lucky_wheel_prize_audit_changed_by_fkey | FK sem índice nas colunas ['changed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.lucky_wheel_prizes.lucky_wheel_prizes_achievement_id_fkey | FK sem índice nas colunas ['achievement_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
@@ -323,6 +323,8 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | policy_auth_fn_not_wrapped | public.learning_trails.Everyone can view published trails | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.learning_trails.Managers and admins can create trails | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.level_configs.Admins can manage level configs | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
+| BAIXA | policy_auth_fn_not_wrapped | public.liberacoes_de_banco.liberacoes_de_banco_admin_le | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
+| BAIXA | policy_auth_fn_not_wrapped | public.liberacoes_de_banco.liberacoes_de_banco_admin_registra | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.lightning_quiz_answers.lightning_quiz_answers_admin_all | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.lightning_quiz_answers.lightning_quiz_answers_admin_select | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.lightning_quiz_answers.lightning_quiz_answers_user_select | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |

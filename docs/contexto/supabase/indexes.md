@@ -308,6 +308,7 @@ Uso e tamanho em `stats.md`.
 | public.external_tasks | idx_external_tasks_api_key_id | btree | api_key_id | não | sim |  |
 | public.external_tasks | idx_external_tasks_status | btree | status | não | sim |  |
 | public.extrato_pontos | extrato_pontos_pkey | btree | id | sim | sim |  |
+| public.extrato_pontos | extrato_pontos_um_estorno_por_origem | btree | estorna_id | sim | sim | `(estorna_id IS NOT NULL)` |
 | public.extrato_pontos | extrato_pontos_user_idx | btree | user_id, criado_em | não | sim |  |
 | public.feedback_cycles | feedback_cycles_pkey | btree | id | sim | sim |  |
 | public.feedback_cycles | idx_feedback_cycles_department_id | btree | department_id | não | sim |  |
@@ -382,6 +383,9 @@ Uso e tamanho em `stats.md`.
 | public.level_configs | idx_level_configs_theme | btree | theme_id | não | sim |  |
 | public.level_configs | level_configs_pkey | btree | id | sim | sim |  |
 | public.level_configs | level_configs_theme_id_level_key | btree | theme_id, level | sim | sim |  |
+| public.liberacoes_de_banco | liberacoes_de_banco_criado_em_idx | btree | criado_em | não | sim |  |
+| public.liberacoes_de_banco | liberacoes_de_banco_pkey | btree | id | sim | sim |  |
+| public.liberacoes_de_banco | liberacoes_de_banco_pr_commit_key | btree | pr_numero, commit_sha | sim | sim |  |
 | public.lightning_quiz_answers | idx_lightning_quiz_answers_session | btree | session_id | não | sim |  |
 | public.lightning_quiz_answers | lightning_answers_user_idx | btree | user_id, created_at | não | sim |  |
 | public.lightning_quiz_answers | lightning_quiz_answers_pkey | btree | id | sim | sim |  |

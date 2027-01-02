@@ -423,6 +423,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261301300000 | [missao_e_kudos_sem_forja](migrations/20261301300000_missao_e_kudos_sem_forja.sql) | 0 |
 | 20261301400000 | [certificado_pelo_servidor](migrations/20261301400000_certificado_pelo_servidor.sql) | 0 |
 | 20261301500000 | [lembrete_de_ponto_na_tabela_real](migrations/20261301500000_lembrete_de_ponto_na_tabela_real.sql) | 0 |
+| 20261302100000 | [registro_liberacoes_de_banco](migrations/20261302100000_registro_liberacoes_de_banco.sql) | 0 |
 | 20261302110000 | [porta_indicadores_360_gifts](migrations/20261302110000_porta_indicadores_360_gifts.sql) | 0 |
 | 20261302120000 | [peso_de_tarefa_e_natureza_do_atraso](migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql) | 0 |
 | 20261303090000 | [trilha_nas_tabelas_tecnicas](migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql) | 0 |
@@ -433,3 +434,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261304094000 | [aviso_de_clima_abre_a_pesquisa](migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql) | 0 |
 | 20261304095000 | [anonimato_em_opinioes_engajamento_e_enps](migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql) | 0 |
 | 20261305150000 | [e041_xp_do_mes_e_dia_de_brasilia](migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql) | 0 |
+| 20261306010000 | [estorno_tranca_origem_e_um_por_ganho](migrations/20261306010000_estorno_tranca_origem_e_um_por_ganho.sql) | 0 |

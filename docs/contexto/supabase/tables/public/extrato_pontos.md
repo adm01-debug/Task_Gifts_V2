@@ -55,6 +55,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | extrato_pontos_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX extrato_pontos_pkey ON public.extrato_pontos USING btree (id)` |
+| extrato_pontos_um_estorno_por_origem | btree | estorna_id | sim | sim | `(estorna_id IS NOT NULL)` | `CREATE UNIQUE INDEX extrato_pontos_um_estorno_por_origem ON public.extrato_pontos USING btree (estorna_id) WHERE (estorna_id IS NOT NULL)` |
 | extrato_pontos_user_idx | btree | user_id, criado_em | não | sim |  | `CREATE INDEX extrato_pontos_user_idx ON public.extrato_pontos USING btree (user_id, criado_em DESC)` |
 
 

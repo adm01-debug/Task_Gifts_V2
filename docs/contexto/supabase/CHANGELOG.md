@@ -2,6 +2,20 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-02 00:28 UTC
+
+- **colunas** adicionado (10): `public.liberacoes_de_banco.ambiente`, `public.liberacoes_de_banco.autor`, `public.liberacoes_de_banco.autor_id`, `public.liberacoes_de_banco.commit_sha`, `public.liberacoes_de_banco.criado_em`, `public.liberacoes_de_banco.evidencia`, `public.liberacoes_de_banco.id`, `public.liberacoes_de_banco.migrations_aplicadas`, `public.liberacoes_de_banco.motivo`, `public.liberacoes_de_banco.pr_numero`
+- **constraints** adicionado (3): `public.liberacoes_de_banco.liberacoes_de_banco_ambiente_check`, `public.liberacoes_de_banco.liberacoes_de_banco_autor_id_fkey`, `public.liberacoes_de_banco.liberacoes_de_banco_pkey`
+- **functions** adicionado (1): `public.registrar_liberacao_de_banco(p_pr_numero integer, p_commit_sha text, p_motivo text, p_evidencia text)`
+- **functions** alterado (2): `public.estornar_ganho_da_tarefa(p_user_id uuid, p_tipo text, p_motivo text)`, `public.has_role(_user_id uuid, _role app_role)`
+- **grants** adicionado (2): `public.liberacoes_de_banco:authenticated`, `public.liberacoes_de_banco:service_role`
+- **indexes** adicionado (4): `public.extrato_pontos_um_estorno_por_origem`, `public.liberacoes_de_banco_criado_em_idx`, `public.liberacoes_de_banco_pkey`, `public.liberacoes_de_banco_pr_commit_key`
+- **lints** adicionado (3): `fk_without_index:public.liberacoes_de_banco.liberacoes_de_banco_autor_id_fkey`, `policy_auth_fn_not_wrapped:public.liberacoes_de_banco.liberacoes_de_banco_admin_le`, `policy_auth_fn_not_wrapped:public.liberacoes_de_banco.liberacoes_de_banco_admin_registra`
+- **lints** removido (1): `fk_without_index:public.extrato_pontos.extrato_pontos_estorna_id_fkey`
+- **migrations** adicionado (2): `20261302100000_registro_liberacoes_de_banco`, `20261306010000_estorno_tranca_origem_e_um_por_ganho`
+- **policies (RLS)** adicionado (2): `public.liberacoes_de_banco.liberacoes_de_banco_admin_le`, `public.liberacoes_de_banco.liberacoes_de_banco_admin_registra`
+- **tabelas** adicionado (1): `public.liberacoes_de_banco`
+
 ## 2027-01-01 16:47 UTC
 
 - **functions** alterado (2): `public.estornar_ganho_da_tarefa(p_user_id uuid, p_tipo text, p_motivo text)`, `public.has_role(_user_id uuid, _role app_role)`
