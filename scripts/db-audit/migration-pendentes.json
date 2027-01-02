@@ -3,6 +3,7 @@
   "_quando_adicionar": "Ao abrir PR com CREATE TABLE nova (DDL de producao, regra 8) cujo merge ainda depende de autorizacao do dono. A tabela entra aqui para o CI medir o resto do drift, e sai na mesma PR que aplica a migration.",
   "_formato": "chave = schema.tabela (minusculo, como no catalogo); valor = motivo legivel + referencia da branch/PR",
   "tabelas": {
-    "public.tarefa_pontuada": "registro de ponto por tarefa concluida em outro sistema (E289); migration 20261307000000_e289_tarefa_pontuada.sql; PR #1327"
+    "public.dp_cargos": "cargo do Departamento Pessoal (copia de leitura) do espelho do DP (E237); migration 20261306090000_e237_espelho_dp_departamentos_cargos_colaboradores.sql; PR #1332",
+    "public.dp_espelho_execucoes": "registro de cada execucao de dp_espelho_atualizar (E237); migration 20261306090000_e237_espelho_dp_departamentos_cargos_colaboradores.sql; PR #1332"
   }
 }
