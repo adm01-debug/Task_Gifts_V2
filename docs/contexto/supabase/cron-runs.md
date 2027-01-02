@@ -7,18 +7,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-02 02:00:00 | succeeded | 0.11 | 1 row |
+| 2027-01-02 01:00:00 | succeeded | 0.03 | 1 row |
 | 2027-01-02 00:00:00 | succeeded | 0.05 | 1 row |
-| 2027-01-01 23:00:00 | succeeded | 0.04 | 1 row |
-| 2027-01-01 22:00:00 | succeeded | 0.06 | 1 row |
 
 
 ## 2 · cleanup-idempotency-keys
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-02 02:00:00 | succeeded | 0.10 | 1 row |
 | 2027-01-02 00:00:00 | succeeded | 0.03 | 1 row |
 | 2027-01-01 22:00:00 | succeeded | 0.04 | 1 row |
-| 2027-01-01 20:00:00 | succeeded | 0.05 | 1 row |
 
 
 ## 3 · cleanup-old-security-logs
@@ -39,9 +39,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-02 01:30:00 | succeeded | 0.06 | 0 rows |
+| 2027-01-02 00:30:00 | succeeded | 0.04 | 0 rows |
 | 2027-01-01 23:30:00 | succeeded | 0.03 | 0 rows |
-| 2027-01-01 22:30:00 | succeeded | 0.07 | 0 rows |
-| 2027-01-01 21:30:00 | succeeded | 0.05 | 0 rows |
 
 
 ## 6 · check-overdue-postmortems
@@ -74,45 +74,45 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-02 00:25:00 | succeeded | 0.27 | REFRESH MATERIALIZED VIEW |
-| 2027-01-02 00:20:00 | succeeded | 0.07 | REFRESH MATERIALIZED VIEW |
-| 2027-01-02 00:15:00 | succeeded | 0.17 | REFRESH MATERIALIZED VIEW |
+| 2027-01-02 02:15:00 | succeeded | 0.22 | REFRESH MATERIALIZED VIEW |
+| 2027-01-02 02:10:00 | succeeded | 0.07 | REFRESH MATERIALIZED VIEW |
+| 2027-01-02 02:05:00 | succeeded | 0.25 | REFRESH MATERIALIZED VIEW |
 
 
 ## 13 · auto-lock-prediction-markets
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-02 00:25:00 | succeeded | 0.03 | 1 row |
-| 2027-01-02 00:20:00 | succeeded | 0.03 | 1 row |
-| 2027-01-02 00:15:00 | succeeded | 0.03 | 1 row |
+| 2027-01-02 02:15:00 | succeeded | 0.02 | 1 row |
+| 2027-01-02 02:10:00 | succeeded | 0.02 | 1 row |
+| 2027-01-02 02:05:00 | succeeded | 0.04 | 1 row |
 
 
 ## 14 · close-expired-auctions
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-02 00:25:00 | succeeded | 0.06 | 1 row |
-| 2027-01-02 00:20:00 | succeeded | 0.03 | 1 row |
-| 2027-01-02 00:15:00 | succeeded | 0.06 | 1 row |
+| 2027-01-02 02:15:00 | succeeded | 0.05 | 1 row |
+| 2027-01-02 02:10:00 | succeeded | 0.01 | 1 row |
+| 2027-01-02 02:05:00 | succeeded | 0.09 | 1 row |
 
 
 ## 15 · push-outbox-health-snapshot
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-02 00:15:00 | succeeded | 0.09 | 1 row |
-| 2027-01-02 00:00:00 | succeeded | 0.08 | 1 row |
-| 2027-01-01 23:45:00 | succeeded | 0.08 | 1 row |
+| 2027-01-02 02:15:00 | succeeded | 0.11 | 1 row |
+| 2027-01-02 02:00:00 | succeeded | 0.10 | 1 row |
+| 2027-01-02 01:45:00 | succeeded | 0.10 | 1 row |
 
 
 ## 16 · check-prediction-markets-health
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-02 00:15:00 | succeeded | 0.06 | 1 row |
-| 2027-01-02 00:00:00 | succeeded | 0.05 | 1 row |
-| 2027-01-01 23:45:00 | succeeded | 0.06 | 1 row |
+| 2027-01-02 02:15:00 | succeeded | 0.10 | 1 row |
+| 2027-01-02 02:00:00 | succeeded | 0.03 | 1 row |
+| 2027-01-02 01:45:00 | succeeded | 0.04 | 1 row |
 
 
 ## 17 · lucky-wheel-payout-snapshot
@@ -217,18 +217,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-02 00:28:00 | succeeded | 0.02 | 1 row |
-| 2027-01-02 00:27:00 | succeeded | 0.00 | 1 row |
-| 2027-01-02 00:26:00 | succeeded | 0.01 | 1 row |
+| 2027-01-02 02:15:00 | succeeded | 0.03 | 1 row |
+| 2027-01-02 02:14:00 | succeeded | 0.02 | 1 row |
+| 2027-01-02 02:13:00 | succeeded | 0.01 | 1 row |
 
 
 ## 31 · burn-rate-monitor-5min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-02 00:25:00 | succeeded | 0.03 | 1 row |
-| 2027-01-02 00:20:00 | succeeded | 0.03 | 1 row |
-| 2027-01-02 00:15:00 | succeeded | 0.03 | 1 row |
+| 2027-01-02 02:15:00 | succeeded | 0.02 | 1 row |
+| 2027-01-02 02:10:00 | succeeded | 0.02 | 1 row |
+| 2027-01-02 02:05:00 | succeeded | 0.08 | 1 row |
 
 
 ## 32 · error-budget-monitor-daily
@@ -251,18 +251,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-02 00:15:00 | succeeded | 0.03 | 1 row |
-| 2027-01-02 00:00:00 | succeeded | 0.06 | 1 row |
-| 2027-01-01 23:45:00 | succeeded | 0.02 | 1 row |
+| 2027-01-02 02:15:00 | succeeded | 0.02 | 1 row |
+| 2027-01-02 02:00:00 | succeeded | 0.02 | 1 row |
+| 2027-01-02 01:45:00 | succeeded | 0.06 | 1 row |
 
 
 ## 35 · expire-climate-surveys
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-02 00:15:00 | succeeded | 0.05 | 1 row |
-| 2027-01-02 00:00:00 | succeeded | 0.05 | 1 row |
-| 2027-01-01 23:45:00 | succeeded | 0.06 | 1 row |
+| 2027-01-02 02:15:00 | succeeded | 0.07 | 1 row |
+| 2027-01-02 02:00:00 | succeeded | 0.03 | 1 row |
+| 2027-01-02 01:45:00 | succeeded | 0.09 | 1 row |
 
 
 ## 36 · climate-survey-reminders
@@ -301,9 +301,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-02 00:15:00 | succeeded | 0.07 | 1 row |
-| 2027-01-02 00:00:00 | succeeded | 0.08 | 1 row |
-| 2027-01-01 23:45:00 | succeeded | 0.07 | 1 row |
+| 2027-01-02 02:15:00 | succeeded | 0.10 | 1 row |
+| 2027-01-02 02:00:00 | succeeded | 0.10 | 1 row |
+| 2027-01-02 01:45:00 | succeeded | 0.09 | 1 row |
 
 
 ## 69 · weekly-challenge-settle
@@ -328,9 +328,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-02 00:25:00 | succeeded | 0.01 | 1 row |
-| 2027-01-02 00:20:00 | succeeded | 0.03 | 1 row |
-| 2027-01-02 00:15:00 | succeeded | 0.02 | 1 row |
+| 2027-01-02 02:15:00 | succeeded | 0.01 | 1 row |
+| 2027-01-02 02:10:00 | succeeded | 0.01 | 1 row |
+| 2027-01-02 02:05:00 | succeeded | 0.08 | 1 row |
 
 
 ## 84 · checkin_reminder_diario
