@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { E2E_EMAIL, E2E_PASSWORD, HAS_CREDENTIALS, credenciaisDaSessao, entrar, lerDoBanco, signOutFromServer } from "./_apoio/sessao";
+import { cartaoMostraMoedas, grafiasDoNumero } from "./_apoio/grafias";
 
 /**
  * E513: o valor que a tela mostra e o valor que esta no banco.
@@ -49,20 +50,6 @@ async function esperarHome(page: import("@playwright/test").Page): Promise<void>
   await expect(page.locator("#stats-heading")).toBeAttached({ timeout: 60000 });
 }
 
-/**
- * Numero inteiro i grafado como a tela mostra no pt-BR: 1.234 ou 1234.
- * O texto do Locator escapa cada digito e ponto ("2\\.345"): por isso a
- * fronteira so olha o que nao e digito, ponto ou virgula, e `0*` deixa passar
- * um zero a esquerda do numero (nunca dois, que ja seria outro valor).
- */
-function grafiasDoNumero(i: number): RegExp {
-  if (i <= 0) return /$^/;
-  const inteiro = String(i);
-  const comMilhar = inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, "[.\u00a0\u202f]?");
-  return new RegExp(`(^|[^0-9.,])0*(?:${comMilhar})(?=$|[^0-9.,])`);
-}
-
-
 test.describe("E513 - valor exibido igual ao banco", () => {
   test.skip(!HAS_CREDENTIALS, "Sem conta de teste dedicada (E2E_EMAIL/E2E_PASSWORD)");
 
@@ -98,8 +85,9 @@ test.describe("E513 - valor exibido igual ao banco", () => {
           Array.from(document.querySelectorAll('[data-tour="stats-grid"] > *'))
             .map((c) => (c.textContent || "").replace(/\s+/g, " ").trim()),
         );
-      const casa = (texto: string, valor: number) =>
-        valor <= 0 ? true : grafiasDoNumero(valor).test(texto);
+      // Zero tambem tem que aparecer: aceitar qualquer texto deixava passar o
+      // cartao ainda em esqueleto (vazio), antes de o banco chegar na tela.
+      const casa = (texto: string, valor: number) => grafiasDoNumero(valor).test(texto);
       const serve = (cartoes: string[]) =>
         cartoes.length >= 4 &&
         cartoes.every((c, i) => {
@@ -108,7 +96,7 @@ test.describe("E513 - valor exibido igual ao banco", () => {
           if (i === 3) {
             return (
               casa(c, numeroEsperado(perfil.quests_completed)) &&
-              casa(c, numeroEsperado(perfil.coins))
+              cartaoMostraMoedas(c, numeroEsperado(perfil.coins))
             );
           }
           return true;
@@ -138,7 +126,10 @@ test.describe("E513 - valor exibido igual ao banco", () => {
       conferir(perfil.xp, telaXp, "XP");
       conferir(perfil.streak, telaSequencia, "sequencia");
       conferir(perfil.quests_completed, telaMissoes, "missoes concluidas");
-      conferir(perfil.coins, telaMissoes, "moedas");
+      expect(
+        cartaoMostraMoedas(telaMissoes, numeroEsperado(perfil.coins)),
+        `moedas da tela diferente do banco (${perfil.coins})`,
+      ).toBe(true);
       medido.push(
         `painel xp ${numero(Number(perfil.xp))} moedas ${numero(Number(perfil.coins))} ` +
           `missoes ${numero(Number(perfil.quests_completed))} sequencia ${numero(Number(perfil.streak))}`,

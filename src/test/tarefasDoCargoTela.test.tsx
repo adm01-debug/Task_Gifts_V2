@@ -1,14 +1,21 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor, within } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { TaskExecutionTab } from "@/components/admin/positions/TaskExecutionTab";
 import type { TaskScore } from "@/services/positionsService";
 
-const concluirSpy = vi.fn((_dados: { id: string; status: string }) => Promise.resolve());
-const atribuirSpy = vi.fn((_dados: Record<string, unknown>) => Promise.resolve());
 const penalidadeSpy = vi.fn((_dados: Record<string, unknown>) => Promise.resolve());
 
 Element.prototype.scrollIntoView = () => undefined;
+
+vi.mock("@/hooks/useTarefasPontuadas", () => ({
+  useTarefasPontuadasDoTime: () => ({
+    data: [{ id: "p1", origem: "promo-tarefas", tarefa_id: "x1", user_id: "u1", concluida_em: "2026-12-20T18:00:00.000Z", xp: 55, coins: 25, resultado: "pontuado", motivo: null, estornada: false }],
+    isLoading: false,
+    isError: false,
+    refetch: vi.fn(),
+  }),
+}));
 
 const agora = Date.now();
 const ontem = new Date(agora - 86400000).toISOString();
@@ -70,19 +77,9 @@ function renderizar(overrides: Partial<React.ComponentProps<typeof TaskExecution
     <TaskExecutionTab
       taskScores={TAREFAS}
       profiles={PROFILES}
-      taskTemplates={[{ id: "tpl1", title: "Relatório semanal", deadline_hours: 24 }]}
-      onAssign={atribuirSpy}
-      onComplete={concluirSpy}
-      isAssigning={false}
-      isCompleting={false}
       {...overrides}
     />
   );
-}
-
-async function abrirConclusao(titulo: string, usuario: ReturnType<typeof userEvent.setup>) {
-  const linha = screen.getByText(titulo).closest("div.flex") as HTMLElement;
-  await usuario.click(within(linha).getByRole("button", { name: /Concluir/i }));
 }
 
 let usuario: ReturnType<typeof userEvent.setup>;
@@ -103,58 +100,15 @@ describe("execução das tarefas do cargo", () => {
     expect(screen.getByText("No prazo")).toBeInTheDocument();
   });
 
-  it("concluir no prazo registra a entrega sem pedir confirmação", async () => {
+  it("não oferece criar, editar nem concluir tarefa", () => {
     renderizar();
-
-    await abrirConclusao("Relatório semanal", usuario);
-    await usuario.click(await screen.findByText("Concluir no prazo"));
-
-    await waitFor(() => expect(concluirSpy).toHaveBeenCalledWith({ id: "t1", status: "on_time" }));
+    expect(screen.queryByRole("button", { name: /atribuir|conclu|criar|nova|editar|rejeitar|devolver/i })).toBeNull();
   });
 
-  it("devolver para retrabalho pede confirmação antes de penalizar", async () => {
+  it("mostra ao gestor os pontos por tarefa concluída, com o nome da pessoa", () => {
     renderizar();
-
-    await abrirConclusao("Relatório semanal", usuario);
-    await usuario.click(await screen.findByText("Devolver para retrabalho"));
-
-    expect(concluirSpy).not.toHaveBeenCalled();
-    expect(screen.getByText(/para retrabalho\?/i)).toBeInTheDocument();
-
-    await usuario.click(screen.getByRole("button", { name: /^Devolver$/i }));
-    await waitFor(() => expect(concluirSpy).toHaveBeenCalledWith({ id: "t1", status: "rework" }));
-  });
-
-  it("atribuir tarefa envia colaborador, título e prazo", async () => {
-    renderizar();
-
-    fireEvent.click(screen.getByRole("button", { name: /Atribuir tarefa/i }));
-    fireEvent.change(screen.getByLabelText("Título"), { target: { value: "Fechamento do mês" } });
-
-    fireEvent.click(screen.getByRole("button", { name: /^Atribuir$/i }));
-    expect(atribuirSpy).not.toHaveBeenCalled();
-
-    fireEvent.click(screen.getByRole("combobox", { name: /Colaborador/i }));
-    fireEvent.click(await screen.findByRole("option", { name: "Ana" }));
-    fireEvent.click(screen.getByRole("button", { name: /^Atribuir$/i }));
-
-    await waitFor(() => expect(atribuirSpy).toHaveBeenCalledWith({
-      user_id: "u1",
-      title: "Fechamento do mês",
-      task_template_id: undefined,
-      deadline_at: null,
-    }));
-  });
-
-  it("escolher template do cargo herda o prazo e o título", async () => {
-    renderizar();
-
-    fireEvent.click(screen.getByRole("button", { name: /Atribuir tarefa/i }));
-    fireEvent.click(screen.getByRole("combobox", { name: /Template do cargo/i }));
-    fireEvent.click(await screen.findByRole("option", { name: "Relatório semanal" }));
-
-    await waitFor(() => expect(screen.getByLabelText("Título")).toHaveValue("Relatório semanal"));
-    expect(screen.getByLabelText("Prazo")).not.toHaveValue("");
+    expect(screen.getByText("Ana · promo-tarefas")).toBeInTheDocument();
+    expect(screen.getByText("+55 XP · +25 moedas")).toBeInTheDocument();
   });
 });
 

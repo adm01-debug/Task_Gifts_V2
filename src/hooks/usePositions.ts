@@ -172,43 +172,6 @@ export function useMyTaskScores() {
   });
 }
 
-export function useCreateTaskScore() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (taskScore: Parameters<typeof positionsService.createTaskScore>[0]) =>
-      positionsService.createTaskScore(taskScore),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["task-scores"] });
-      toast.success("Tarefa atribuída");
-    },
-    onError: (error: Error) => {
-      showErrorToast(error, "atribuir tarefa");
-    },
-  });
-}
-
-export function useCompleteTaskScore() {
-  const queryClient = useQueryClient();
-  
-  return useMutation({
-    mutationFn: ({ taskScoreId, status }: { taskScoreId: string; status: 'on_time' | 'late' | 'rejected' | 'rework' }) => 
-      positionsService.completeTaskScore(taskScoreId, status),
-    onSuccess: (result) => {
-      queryClient.invalidateQueries({ queryKey: ["task-scores"] });
-      queryClient.invalidateQueries({ queryKey: ["profiles"] });
-      if (result.xp_earned && result.xp_earned > 0) {
-        toast.success(`Tarefa concluída! +${result.xp_earned} XP`);
-      } else if (result.xp_penalty && result.xp_penalty > 0) {
-        toast.warning(`Tarefa processada com penalidade de -${result.xp_penalty} XP`);
-      }
-    },
-    onError: (error: Error) => {
-      showErrorToast(error, "concluir tarefa");
-    },
-  });
-}
-
 // === PENALTIES ===
 export function useTaskPenalties(userId?: string) {
   return useQuery({

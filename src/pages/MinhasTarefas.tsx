@@ -1,29 +1,19 @@
 import { CheckCircle2, Clock, ListChecks, ListTodo } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { PageContainer } from "@/components/navigation/PageContainer";
 import { PageShell } from "@/components/navigation";
 import {
-  useCompleteTaskScore,
   useMyTaskScores,
   useTaskPenalties,
   useUserTaskStats,
 } from "@/hooks/usePositions";
 import { useAuth } from "@/hooks/useAuth";
 import type { TaskScore } from "@/services/positionsService";
-import { useMinhasTarefasDoKit } from "@/hooks/useExternalTasksBloco";
-
-type StatusConclusao = "on_time" | "late";
+import { useMinhasTarefasPontuadas } from "@/hooks/useTarefasPontuadas";
+import { PontosPorTarefa } from "@/components/tasks/PontosPorTarefa";
 
 type AparenciaDeSelo = { rotulo: string; variante: "success" | "warning" | "danger" | "neutral" };
 
@@ -41,12 +31,8 @@ function formatarPrazo(iso: string | null): string {
 }
 
 function CartaoDaTarefa({ tarefa }: { tarefa: TaskScore }) {
-  const concluir = useCompleteTaskScore();
   const aparencia = STATUS_APARENCIA[tarefa.status] ?? STATUS_APARENCIA.pending;
-  const pendente = tarefa.status === "pending";
   const atraso = tarefa.is_late && tarefa.late_hours ? `${tarefa.late_hours}h de atraso` : null;
-
-  const entregar = (status: StatusConclusao) => concluir.mutate({ taskScoreId: tarefa.id, status });
 
   return (
     <Card className="glass-card">
@@ -80,20 +66,7 @@ function CartaoDaTarefa({ tarefa }: { tarefa: TaskScore }) {
             .filter(Boolean)
             .join(" · ")}
         </span>
-        {pendente ? (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button size="sm" disabled={concluir.isPending}>
-                {concluir.isPending ? "Enviando…" : "Entregar tarefa"}
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Como você entregou</DropdownMenuLabel>
-              <DropdownMenuItem onClick={() => entregar("on_time")}>Entreguei no prazo</DropdownMenuItem>
-              <DropdownMenuItem onClick={() => entregar("late")}>Entreguei com atraso</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        ) : (
+        {tarefa.status !== "pending" && (
           <CheckCircle2 className="h-4 w-4 text-muted-foreground" aria-hidden />
         )}
       </CardContent>
@@ -153,7 +126,15 @@ export default function MinhasTarefas() {
   const { user } = useAuth();
   const { data: tarefas = [], isLoading, isError, refetch } = useMyTaskScores();
   const { data: resumo } = useUserTaskStats(user?.id ?? "");
-  const kit = useMinhasTarefasDoKit();
+  const pontos = useMinhasTarefasPontuadas();
+  const blocoDePontos = (
+    <PontosPorTarefa
+      itens={pontos.data ?? []}
+      carregando={pontos.isLoading}
+      erro={pontos.isError}
+      aoTentarDeNovo={() => void pontos.refetch()}
+    />
+  );
 
   const pendentes = tarefas.filter((t) => t.status === "pending");
   const concluidas = tarefas.filter((t) => t.status !== "pending");
@@ -181,18 +162,12 @@ export default function MinhasTarefas() {
         action={{ label: "Tentar novamente", onClick: () => void refetch() }}
       />
     </Card>
-  ) : tarefas.length === 0 && !kit.carregando && !kit.temTarefas ? (
-    <Card>
-      <EmptyState
-        icon={ListTodo}
-        title="Nenhuma tarefa atribuída"
-        description="Quando um gestor atribuir uma tarefa com prazo ao seu cargo, ela aparece aqui para você entregar."
-      />
-    </Card>
+  ) : tarefas.length === 0 ? (
+    blocoDePontos
   ) : (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Resumo rotulo="Pendentes" valor={String(resumo?.pending ?? pendentes.length)} detalhe="aguardando entrega" />
+        <Resumo rotulo="Pendentes" valor={String(resumo?.pending ?? pendentes.length)} detalhe="no sistema de origem" />
         <Resumo rotulo="No prazo" valor={String(resumo?.on_time ?? 0)} detalhe="entregues em dia" />
         <Resumo
           rotulo="Com atraso"
@@ -205,7 +180,7 @@ export default function MinhasTarefas() {
       {pendentes.length > 0 && (
         <section className="space-y-3">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-            Para entregar ({pendentes.length})
+            Pendentes ({pendentes.length})
           </h2>
           <div className="grid gap-4 md:grid-cols-2">
             {pendentes.map((tarefa) => (
@@ -215,7 +190,7 @@ export default function MinhasTarefas() {
         </section>
       )}
 
-      {kit.bloco}
+      {blocoDePontos}
 
       <SecaoPenalidades userId={user?.id} />
 
@@ -237,7 +212,7 @@ export default function MinhasTarefas() {
   return (
     <PageShell
       title="Minhas tarefas"
-      subtitle="Tarefas do seu cargo com prazo, entrega e pontuação"
+      subtitle="Pontos pelas tarefas concluídas nos sistemas de origem"
       icon={<ListChecks className="h-6 w-6" />}
     >
       <PageContainer largura="padrao">{conteudo}</PageContainer>

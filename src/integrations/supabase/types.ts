@@ -11984,6 +11984,23 @@ export type Database = {
         Args: { p_pair_id: string; p_mission_id: string }
         Returns: Json
       }
+      minhas_tarefas_pontuadas: {
+        Args: { p_limite?: number }
+        Returns: {
+          coins: number
+          concluida_em: string
+          criada_em: string
+          estornada: boolean
+          evento_id: string
+          id: string
+          motivo: string
+          origem: string
+          resultado: string
+          tarefa_dono_id: string
+          tarefa_id: string
+          xp: number
+        }[]
+      }
       minhas_tarefas_externas: {
         Args: never
         Returns: {
@@ -12011,6 +12028,23 @@ export type Database = {
           p_ganho_no_mes?: number
         }
         Returns: Json
+      }
+      tarefas_pontuadas_do_time: {
+        Args: { p_limite?: number }
+        Returns: {
+          coins: number
+          concluida_em: string
+          criada_em: string
+          estornada: boolean
+          evento_id: string
+          id: string
+          motivo: string
+          origem: string
+          resultado: string
+          tarefa_id: string
+          user_id: string
+          xp: number
+        }[]
       }
       unlock_achievement_secure: {
         Args: { p_key: string }

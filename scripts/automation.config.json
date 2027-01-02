@@ -325,6 +325,7 @@
       "kind": "legacy",
       "files": [
         "scripts/db-tests/rodar.sh",
+        "scripts/db-tests/e289-duas-sessoes.sh",
         "scripts/db-tests/.ler-sugestao.py"
       ],
       "manual": ["bash", "scripts/db-tests/rodar.sh"],
