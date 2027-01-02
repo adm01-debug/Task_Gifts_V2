@@ -6,6 +6,15 @@ Etapa: **E338** da fila do sistema.
 
 ## Como o Promo 360 chama
 
+Pela função de borda, que é o caminho do coletor:
+
+```
+GET https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/indicadores-360
+Authorization: Bearer <chave de leitura do Promo 360>
+```
+
+A RPC por trás dela também responde direto:
+
 ```
 POST  https://eidsaqymojyuhprobfpn.supabase.co/rest/v1/rpc/indicadores_360_gifts
 apikey: <chave publicável do projeto Gifts>
@@ -35,12 +44,12 @@ O Promo 360 marca a fonte como "credencial recusada" e não insiste com a mesma 
 
 | Código | Nome no catálogo | Recorte | Janela |
 |---|---|---|---|
-| `P10.F5.I01` | Tarefas concluídas | `pessoa` = `profiles.id` | mês corrente |
+| `P10.F5.I01` | Tarefas concluídas | total e `pessoa` = chave do DP | mês corrente |
 | `P10.F5.I01` | Reconhecimentos dados | `setor` = `reconhecimentos` | mês corrente |
 | `P10.F5.I01` | Certificados emitidos | `setor` = `certificacoes` | mês corrente |
 | `P10.F5.I01` | Trilhas concluídas | `setor` = `trilhas` | mês corrente |
-| `P10.F5.I03` | Tarefas abertas (hoje) | `pessoa` = `profiles.id` | desde a estreia |
-| `P10.F5.I03` | Tarefas atrasadas (hoje) | `pessoa` = `profiles.id` | desde a estreia |
+| `P10.F5.I03` | Tarefas abertas (hoje) | total e `pessoa` = chave do DP | desde a estreia |
+| `P10.F5.I03` | Tarefas atrasadas (hoje) | os mesmos, com `etapa` = `atrasadas` | desde a estreia |
 | `P10.F5.I04` | Tempo de conclusão (dias) | `setor` = id da missão | desde a estreia |
 
 Regras seguidas do modelo:
@@ -48,8 +57,11 @@ Regras seguidas do modelo:
 - **Sem dado, o item não vai na resposta.** Nunca zero no lugar de "sem dado".
 - Só conta o que aconteceu **a partir de `data_de_estreia` = 2027-01-05** (Q51, Q55).
 - `n_amostra` = quantos casos sustentam o número (o painel esconde média com amostra pequena).
-- `referencia_abrir` = rota no Gifts (`/quests`, `/kudos`, `/trilhas`).
-- Nenhum dado pessoal além do `profiles.id`: sem nome, e-mail, CPF ou texto de elogio.
+- `referencia_abrir` = endereço completo em `https://task-gifts-v2.vercel.app` (`/minhas-missoes`, `/feed`, `/trails`).
+- `gerado_em` e `sinal_de_vida` no fuso de São Paulo (`-03:00`).
+- `pessoa` = `colaborador_vinculo.dp_colaborador_id`. Quem não tem vínculo conta só no total.
+- A chave do Promo 360 é cadastrada sem empresa.
+- Nenhum dado pessoal além dessa chave: sem nome, e-mail, CPF ou texto de elogio.
 
 ## Cadastro da chave
 
