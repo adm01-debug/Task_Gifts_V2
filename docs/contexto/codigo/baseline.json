@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "01842c5998b7e69175bda2e68391111dd7c4afe2",
+  "commit": "f7e586d7d96132cf53a3ddde679164b5ffc95b42",
   "branch": "main",
-  "data_commit": "2027-01-01T13:46:47-03:00",
+  "data_commit": "2027-01-02T07:21:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f7e586d",
+    "data": "2027-01-02",
+    "assunto": "feat(e289): ponto por tarefa concluída em outro sistema, com telas só de leitura (#1327)"
+   },
    {
     "sha": "01842c5",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "3863cb9",
     "data": "2026-12-31",
     "assunto": "docs(garimpo): fecha o inventario do trabalho descartado e atualiza o mapa (#1300)"
-   },
-   {
-    "sha": "baa6b7f",
-    "data": "2026-12-31",
-    "assunto": "fix(e043): tira da home os dois enfeites que fingiam informacao (#1299)"
    }
   ],
-  "arquivos_mudados_7d": 986,
+  "arquivos_mudados_7d": 886,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 137
+    "mudancas": 139
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 80
+    "mudancas": 81
    },
    {
     "pasta": "src/components/engagement",
@@ -310,23 +310,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2732,
+  "arquivos_total": 2738,
   "arquivos_codigo": 2013,
-  "linhas_codigo": 339031,
+  "linhas_codigo": 338640,
   "rotas": 99,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 76,
   "componentes": 551,
-  "hooks": 190,
+  "hooks": 189,
   "edge_functions": 26,
-  "tabelas": 262,
-  "migrations": 431,
+  "tabelas": 263,
+  "migrations": 432,
   "cron_jobs": 49,
-  "testes": 796,
+  "testes": 797,
   "workflows": 8,
-  "scripts": 92,
+  "scripts": 96,
   "docs_md": 130
  },
  "por_pasta": {
@@ -392,15 +392,15 @@
   },
   "src/components": {
    "arquivos": 514,
-   "linhas": 91254
+   "linhas": 91089
   },
   "src/contexts": {
    "arquivos": 7,
    "linhas": 917
   },
   "src/hooks": {
-   "arquivos": 165,
-   "linhas": 18746
+   "arquivos": 164,
+   "linhas": 18641
   },
   "src/i18n": {
    "arquivos": 2,
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 14141
+   "linhas": 14175
   },
   "src/lib": {
    "arquivos": 141,
@@ -420,19 +420,19 @@
   },
   "src/pages": {
    "arquivos": 97,
-   "linhas": 30365
+   "linhas": 30340
   },
   "src/services": {
-   "arquivos": 122,
-   "linhas": 26304
+   "arquivos": 121,
+   "linhas": 26160
   },
   "src/stories": {
    "arquivos": 28,
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 759,
-   "linhas": 84758
+   "arquivos": 760,
+   "linhas": 84755
   },
   "src/types": {
    "arquivos": 2,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 122,
-   "linhas": 23079
+   "linhas": 23088
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -455,8 +455,8 @@
    "linhas": 63
   },
   "tests/e2e": {
-   "arquivos": 8,
-   "linhas": 1155
+   "arquivos": 9,
+   "linhas": 1163
   },
   "vite.config.ts": {
    "arquivos": 1,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 14084
+   "linhas": 14118
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -723,9 +723,12 @@
   ],
   "scripts_orfaos": [
    "scripts/db-tests/auditoria-lucky-wheel.sql",
+   "scripts/db-tests/e289-pontos.sql",
+   "scripts/db-tests/e289-sequencias.sql",
    "scripts/db-tests/esquema-auditoria-ator.sql",
    "scripts/db-tests/esquema-auditoria-lucky-wheel.sql",
    "scripts/db-tests/esquema-dois-fatores-admin.sql",
+   "scripts/db-tests/esquema-e289.sql",
    "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
    "scripts/db-tests/esquema-kit-legado.sql",
    "scripts/db-tests/esquema-kudos-rls.sql",

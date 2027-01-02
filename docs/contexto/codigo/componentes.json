@@ -948,9 +948,11 @@
     "TaskExecutionTab"
    ],
    "export_default": null,
-   "linhas": 469,
+   "linhas": 293,
    "dominio": "components/admin",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useTarefasPontuadasDoTime"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -962,16 +964,14 @@
     "PositionsManager"
    ],
    "export_default": null,
-   "linhas": 533,
+   "linhas": 517,
    "dominio": "components/admin",
    "hooks_locais": [
     "useActivePositions",
     "useApplyPenalty",
     "useAssignUserPosition",
     "useAuth",
-    "useCompleteTaskScore",
     "useCreatePosition",
-    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useDeletePosition",
     "useDeleteTaskTemplate",
@@ -2677,7 +2677,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 47,
+   "usado_por": 46,
    "orfao": false
   },
   {
@@ -6473,19 +6473,17 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/tasks/TarefasDoKit.tsx",
+   "arquivo": "src/components/tasks/PontosPorTarefa.tsx",
    "exports": [
-    "CartaoDoKit"
+    "PontosPorTarefa"
    ],
    "export_default": null,
-   "linhas": 61,
+   "linhas": 88,
    "dominio": "components/tasks",
-   "hooks_locais": [
-    "useConcluirTarefaExterna"
-   ],
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -6806,7 +6804,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 331,
+   "usado_por": 329,
    "orfao": false
   },
   {
@@ -7036,7 +7034,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 9,
+   "usado_por": 7,
    "orfao": false
   },
   {
@@ -7051,7 +7049,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 135,
+   "usado_por": 136,
    "orfao": false
   },
   {
@@ -8989,12 +8987,11 @@
     "MinhasTarefas"
    ],
    "export_default": "MinhasTarefas",
-   "linhas": 247,
+   "linhas": 222,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
-    "useCompleteTaskScore",
-    "useMinhasTarefasDoKit",
+    "useMinhasTarefasPontuadas",
     "useMyTaskScores",
     "useTaskPenalties",
     "useUserTaskStats"

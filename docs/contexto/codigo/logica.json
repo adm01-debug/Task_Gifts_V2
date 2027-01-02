@@ -351,7 +351,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 14084,
+   "linhas": 14118,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1952,7 +1952,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 79,
+   "usado_por": 78,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -5708,7 +5708,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 5,
    "usado_por_modulos": [
     "hooks",
     "pages",
@@ -6527,36 +6527,6 @@
    "papeis": [],
    "usado_por": 1,
    "usado_por_modulos": [
-    "hooks"
-   ],
-   "coberto_por_testes": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/services/externalTaskService.ts",
-   "camada": "services",
-   "exports": [
-    "ConclusaoExterna",
-    "ExternalTask",
-    "externalTaskService"
-   ],
-   "export_default": null,
-   "linhas": 73,
-   "tabelas": [],
-   "rpcs": [
-    "minhas_tarefas_externas"
-   ],
-   "edges": [
-    "tarefa-eventos"
-   ],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 2,
-   "usado_por_modulos": [
-    "components/tasks",
     "hooks"
    ],
    "coberto_por_testes": 1,
@@ -7694,7 +7664,7 @@
     "positionsService"
    ],
    "export_default": null,
-   "linhas": 459,
+   "linhas": 425,
    "tabelas": [
     "penalty_rules",
     "position_task_templates",
@@ -7704,8 +7674,7 @@
     "user_positions"
    ],
    "rpcs": [
-    "apply_task_penalty",
-    "complete_task_score"
+    "apply_task_penalty"
    ],
    "edges": [],
    "env": [],
@@ -8653,6 +8622,34 @@
     "components/admin"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/tarefaPontuadaService.ts",
+   "camada": "services",
+   "exports": [
+    "TarefaPontuada",
+    "tarefaPontuadaService"
+   ],
+   "export_default": null,
+   "linhas": 35,
+   "tabelas": [],
+   "rpcs": [
+    "minhas_tarefas_pontuadas",
+    "tarefas_pontuadas_do_time"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/tasks",
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {

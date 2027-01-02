@@ -4,12 +4,12 @@
  "stack": {
   "linguagens": [
    "TypeScript (1981)",
-   "SQL (528)",
+   "SQL (533)",
    "Markdown (130)",
    "JavaScript (28)",
    "JSON (19)",
    "YAML (12)",
-   "Shell (6)",
+   "Shell (7)",
    "Python (5)"
   ],
   "linguagem_principal": "TypeScript",
@@ -1259,7 +1259,7 @@
    "is_country_allowed",
    "is_ip_blocked",
    "is_ip_whitelisted",
-   "minhas_tarefas_externas",
+   "minhas_tarefas_pontuadas",
    "rbac_set_role_permissions",
    "rbac_set_user_roles",
    "user_has_passkeys"

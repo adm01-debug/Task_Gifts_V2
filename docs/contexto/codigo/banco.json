@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 431,
+ "migrations": 432,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -443,6 +443,7 @@
   "mark_mentorship_mission_part",
   "meu_extrato_de_pontos",
   "minhas_tarefas_externas",
+  "minhas_tarefas_pontuadas",
   "mission_period",
   "modelos_de_notificacao_com_emissor",
   "my_active_power_up",
@@ -547,6 +548,7 @@
   "sync_department_war_headcount",
   "sync_trail_progress",
   "tarefa_pontuacao_salvar",
+  "tarefas_pontuadas_do_time",
   "tg_desafio_feedback",
   "tg_desafio_semanal",
   "tg_kudos_apagado",
@@ -30647,6 +30649,132 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "tarefa_pontuada": {
+   "colunas": {
+    "coins": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "concluida_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criada_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "external_task_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "resultado": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tarefa_dono_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tarefa_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
+    "xp": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tarefa_pontuada_dono_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "tarefa_pontuada_gestor_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "tarefa_pontuada_user_idx",
+     "colunas": "user_id, concluida_em DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "user_id->profiles"
+   ],
+   "criada_em": "20261307000000_e289_tarefa_pontuada.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "task_penalties": {
    "colunas": {
     "applied_by": {
@@ -36492,11 +36620,6 @@
    "usada_em": 1
   },
   {
-   "nome": "complete_task_score",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
    "nome": "complete_trail_module",
    "definida": true,
    "usada_em": 1
@@ -37032,7 +37155,7 @@
    "usada_em": 1
   },
   {
-   "nome": "minhas_tarefas_externas",
+   "nome": "minhas_tarefas_pontuadas",
    "definida": true,
    "usada_em": 1
   },
@@ -37363,6 +37486,11 @@
   },
   {
    "nome": "tarefa_pontuacao_salvar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "tarefas_pontuadas_do_time",
    "definida": true,
    "usada_em": 1
   },

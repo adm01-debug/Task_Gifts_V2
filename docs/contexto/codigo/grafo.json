@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1221,
- "arestas": 6007,
+ "nos": 1220,
+ "arestas": 6001,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 334
+   "importado_por": 332
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 136
+   "importado_por": 137
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/lib/errorMessages.ts",
-   "importado_por": 81
+   "importado_por": 80
   },
   {
    "arquivo": "src/lib/format.ts",
@@ -98,7 +98,7 @@
   },
   {
    "arquivo": "src/components/ConfirmDialog.tsx",
-   "importado_por": 49
+   "importado_por": 48
   },
   {
    "arquivo": "src/components/SEOHead.tsx",
@@ -239,14 +239,14 @@
  ],
  "modulos_mais_acoplados": [
   {
-   "modulo": "hooks",
-   "depende_de": 13,
-   "importado_por": 52
-  },
-  {
    "modulo": "components/ui",
    "depende_de": 4,
    "importado_por": 59
+  },
+  {
+   "modulo": "hooks",
+   "depende_de": 12,
+   "importado_por": 51
   },
   {
    "modulo": "lib",
@@ -255,7 +255,7 @@
   },
   {
    "modulo": "pages",
-   "depende_de": 58,
+   "depende_de": 59,
    "importado_por": 2
   },
   {
@@ -280,7 +280,7 @@
   },
   {
    "modulo": "components/admin",
-   "depende_de": 9,
+   "depende_de": 10,
    "importado_por": 1
   },
   {

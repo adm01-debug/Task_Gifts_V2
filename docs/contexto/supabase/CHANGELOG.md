@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-02 10:22 UTC
+
+- **functions** alterado (6): `public.aplicar_evento_tarefa(p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`, `public.complete_task_score(p_task_score_id uuid, p_status task_completion_status)`, `public.economy_credit(p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer)`, `public.economy_reward_source(p_kind text, p_source_id text)`, `public.has_role(_user_id uuid, _role app_role)`, `public.minhas_tarefas_externas()`
+
 ## 2027-01-02 00:28 UTC
 
 - **colunas** adicionado (10): `public.liberacoes_de_banco.ambiente`, `public.liberacoes_de_banco.autor`, `public.liberacoes_de_banco.autor_id`, `public.liberacoes_de_banco.commit_sha`, `public.liberacoes_de_banco.criado_em`, `public.liberacoes_de_banco.evidencia`, `public.liberacoes_de_banco.id`, `public.liberacoes_de_banco.migrations_aplicadas`, `public.liberacoes_de_banco.motivo`, `public.liberacoes_de_banco.pr_numero`

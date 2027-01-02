@@ -12,7 +12,7 @@
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (163)",
+   "src/hooks (162)",
    "src/components (20)",
    "src/contexts (6)"
   ],
@@ -24,12 +24,12 @@
   "testes": [
    "co-localizado (*.test) (762)",
    "outro (14)",
-   "tests/ (9)"
+   "tests/ (10)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-tests (69)",
+   "scripts/db-tests (73)",
    "scripts/ci (7)",
    "scripts/db-audit (4)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(e289): ponto por tarefa concluída em outro sistema, com telas só de leitura (#1327)",
    "fix(banco): estorno tranca a origem e garante um so estorno por ganho (#1272) (#1318)",
    "fix(vazios): memoria e incidentes dizem o proximo passo sem mandar ampliar no limite (#1323)",
    "test(e513): compara o valor exibido em missoes, ponto, loja e painel com o banco (#1319)",
-   "chore: fecha #1315 e #1316 entregues juntas na #1321 (#1322)",
-   "chore: atualiza o grafo do Graphify [auto] (#1320)"
+   "chore: fecha #1315 e #1316 entregues juntas na #1321 (#1322)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

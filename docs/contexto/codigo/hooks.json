@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 190,
+ "total": 189,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -115,7 +115,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 47,
+   "usado_por": 46,
    "usado_por_arquivos": [
     "src/components/MobileDrawer.tsx",
     "src/components/ProfileKudosSection.tsx",
@@ -131,7 +131,6 @@
     "src/components/admin/SurveyCreator.tsx",
     "src/components/admin/enps/ENPSSubComponents.tsx",
     "src/components/admin/pdi/PlanDetailView.tsx",
-    "src/components/admin/positions/TaskExecutionTab.tsx",
     "src/components/admin/users/UserRow.tsx",
     "src/components/auth/TwoFactorSetup.tsx",
     "src/components/campaigns/CampaignImportHistory.tsx",
@@ -146,7 +145,8 @@
     "src/components/security/RateLimitRulesPanel.tsx",
     "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
     "src/components/trails/TrailModuleEditor.tsx",
-    "src/components/webhooks/EditWebhookDialog.tsx"
+    "src/components/webhooks/EditWebhookDialog.tsx",
+    "src/hooks/useGuardaDeSaida.tsx"
    ],
    "coberto_por_testes": 2
   },
@@ -2292,50 +2292,6 @@
    "coberto_por_testes": 1
   },
   {
-   "arquivo": "src/hooks/useExternalTasks.ts",
-   "hooks_exportados": [
-    "useConcluirTarefaExterna",
-    "useMinhasTarefasExternas"
-   ],
-   "linhas": 33,
-   "dominio": "hooks",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useMutation",
-    "useQuery",
-    "useQueryClient"
-   ],
-   "canais_realtime": [],
-   "usado_por": 2,
-   "usado_por_arquivos": [
-    "src/components/tasks/TarefasDoKit.tsx",
-    "src/hooks/useExternalTasksBloco.tsx"
-   ],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/hooks/useExternalTasksBloco.tsx",
-   "hooks_exportados": [
-    "useMinhasTarefasDoKit"
-   ],
-   "linhas": 52,
-   "dominio": "hooks",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useMinhasTarefasExternas"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/pages/MinhasTarefas.tsx"
-   ],
-   "coberto_por_testes": 0
-  },
-  {
    "arquivo": "src/hooks/useFeedback.ts",
    "hooks_exportados": [
     "useSoundFeedback"
@@ -3729,10 +3685,8 @@
     "useActivePositions",
     "useApplyPenalty",
     "useAssignUserPosition",
-    "useCompleteTaskScore",
     "useCreatePenaltyRule",
     "useCreatePosition",
-    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useDeletePosition",
     "useDeleteTaskTemplate",
@@ -3749,7 +3703,7 @@
     "useUserPositions",
     "useUserTaskStats"
    ],
-   "linhas": 291,
+   "linhas": 254,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4767,6 +4721,28 @@
     "src/App.tsx"
    ],
    "coberto_por_testes": 3
+  },
+  {
+   "arquivo": "src/hooks/useTarefasPontuadas.ts",
+   "hooks_exportados": [
+    "useMinhasTarefasPontuadas",
+    "useTarefasPontuadasDoTime"
+   ],
+   "linhas": 17,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/admin/positions/TaskExecutionTab.tsx",
+    "src/pages/MinhasTarefas.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useTempoEsgotado.ts",

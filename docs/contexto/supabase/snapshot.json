@@ -58179,11 +58179,19 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/e289-pontos.sql",
+              "hits": 39
+            },
+            {
+              "file": "scripts/db-tests/e289-sequencias.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/tarefa-eventos/index.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62160,13 +62168,8 @@
       {
         "args": "p_task_score_id uuid, p_status task_completion_status",
         "callers": {
-          "code": [
-            {
-              "file": "src/services/positionsService.ts",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
+          "code": [],
+          "code_total_files": 0,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62716,9 +62719,13 @@
             {
               "file": "supabase/migrations/20261301300000_missao_e_kudos_sem_forja.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 16,
+          "code_total_files": 17,
           "cron": [],
           "db": [
             "public.add_coins",
@@ -62815,9 +62822,13 @@
             {
               "file": "supabase/migrations/20261301300000_missao_e_kudos_sem_forja.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 14,
+          "code_total_files": 15,
           "cron": [],
           "db": [
             "public.aplicar_evento_tarefa",
@@ -67151,7 +67162,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 191,
+          "code_total_files": 192,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -68999,15 +69010,11 @@
         "callers": {
           "code": [
             {
-              "file": "src/services/externalTaskService.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "01842c5998b7e69175bda2e68391111dd7c4afe2",
+  "sha": "f7e586d7d96132cf53a3ddde679164b5ffc95b42",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2027-01-01 16:47 UTC",
-  "files_total": 2749,
-  "code_files": 2548,
-  "code_lines": 415945
+  "generated_at": "2027-01-02 10:22 UTC",
+  "files_total": 2755,
+  "code_files": 2553,
+  "code_lines": 418226
  },
  "version": "1.3.2",
- "facts_hash": "6f8df19893b4ce9a",
+ "facts_hash": "fd3612806d7c4054",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -212,7 +212,7 @@
   "languages": {
    ".ts": 1029,
    ".tsx": 954,
-   ".sql": 528,
+   ".sql": 533,
    ".mjs": 28,
    ".py": 6,
    ".js": 3
@@ -27765,6 +27765,26 @@
     "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
    },
    {
+    "name": "tarefa_pontuada_dono_le",
+    "table": "tarefa_pontuada",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid()",
+    "check": "",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "name": "tarefa_pontuada_gestor_le",
+    "table": "tarefa_pontuada",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
     "name": "Managers can view anonymous aggregated responses",
     "table": "pulse_responses",
     "cmd": "SELECT",
@@ -35463,7 +35483,7 @@
     "args": "p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamptz, p_ids jsonb, p_dados jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+    "src": "supabase/rollbacks/20261307000000_e289_tarefa_pontuada.down.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_dono uuid; v_versao integer; v_versao_aplicada integer; v_task public.external_tasks%ROWTYPE; v_cfg public.tarefa_pontuacao_config%ROWTYPE; v_origem_tarefa text; v_origem_efetiva text; v_sistema text; v_titulo text; v_prazo timestamptz; v_colab uuid; v_user uuid; v_horas numeric; v_dias integer; v_dia date; v_xp integer; v_coins integer; v_bonus integer; v_grant jsonb; v_ja bigint; v_efeito jsonb; v_estado text; BEGIN v_dono := NULLIF(p_ids ->> 'tarefa_dono_id', '')::uuid; v_versao := NULLIF(p_dados ->> 'versao_dono', '')::integer; INSERT INTO public.evento_inbox AS ei (evento_id, tipo, origem, ocorrido_em, ids, dados) VALUES (p_evento_id, p_tipo, p_origem, p_ocorrido_em, COALESCE( …",
@@ -35958,7 +35978,29 @@
     "raises": [],
     "tables": []
    },
+   "minhas_tarefas_pontuadas": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "simular_atraso_da_tarefa": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "tarefas_pontuadas_do_time": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -40998,6 +41040,14 @@
     "unique": true,
     "where": "WHERE estorna_id IS NOT NULL",
     "src": "supabase/migrations/20261306010000_estorno_tranca_origem_e_um_por_ganho.sql"
+   },
+   {
+    "name": "tarefa_pontuada_user_idx",
+    "table": "tarefa_pontuada",
+    "columns": "user_id, concluida_em DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
    }
   ],
   "cron_jobs": [
@@ -41694,6 +41744,7 @@
    "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql",
    "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql",
    "supabase/migrations/20261306010000_estorno_tranca_origem_e_um_por_ganho.sql",
+   "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql",
    "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql",
    "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql",
    "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql",
@@ -41710,6 +41761,7 @@
    "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql",
    "supabase/rollbacks/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.down.sql",
    "supabase/rollbacks/20261306010000_estorno_tranca_origem_e_um_por_ganho.down.sql",
+   "supabase/rollbacks/20261307000000_e289_tarefa_pontuada.down.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -41977,7 +42029,8 @@
    "indicadores_360_chaves": "enabled",
    "pesos_tarefa": "enabled",
    "atraso_pendente_do_gestor": "enabled",
-   "extrato_pontos": "enabled"
+   "extrato_pontos": "enabled",
+   "tarefa_pontuada": "enabled"
   },
   "grants": [
    {
@@ -55215,6 +55268,78 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "tarefa_pontuada",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "tarefa_pontuada",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "tarefa_pontuada",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_evento_tarefa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_evento_tarefa",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "minhas_tarefas_pontuadas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "minhas_tarefas_pontuadas",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pontuadas_do_time",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pontuadas_do_time",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "aplicar_trilha_exclusao",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -55267,6 +55392,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/rollbacks/20261306010000_estorno_tranca_origem_e_um_por_ganho.down.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_evento_tarefa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261307000000_e289_tarefa_pontuada.down.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_evento_tarefa",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261307000000_e289_tarefa_pontuada.down.sql"
    },
    {
     "kind": "grant",
@@ -56759,11 +56900,6 @@
     "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
    },
    {
-    "function": "aplicar_evento_tarefa",
-    "msg": "envelope sem ids.tarefa_dono_id ou dados.versao_dono",
-    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
-   },
-   {
     "function": "zapp_destinos_do_colaborador",
     "msg": "somente administracao consulta destinos de outro colaborador",
     "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
@@ -57044,6 +57180,16 @@
     "src": "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql"
    },
    {
+    "function": "tarefas_pontuadas_do_time",
+    "msg": "entre na sua conta para ver os pontos do time",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "function": "tarefas_pontuadas_do_time",
+    "msg": "somente admin ou gestor ve os pontos do time",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
     "function": "indicadores_360_gifts",
     "msg": "chave invalida para indicadores-360",
     "src": "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql"
@@ -57062,6 +57208,11 @@
     "function": "estornar_ganho_da_tarefa",
     "msg": "o estorno exige motivo escrito",
     "src": "supabase/rollbacks/20261306010000_estorno_tranca_origem_e_um_por_ganho.down.sql"
+   },
+   {
+    "function": "aplicar_evento_tarefa",
+    "msg": "envelope sem ids.tarefa_dono_id ou dados.versao_dono",
+    "src": "supabase/rollbacks/20261307000000_e289_tarefa_pontuada.down.sql"
    }
   ],
   "seed": [],
@@ -57131,7 +57282,10 @@
    "column:pesos_tarefa.codigo": "E456: codigo do gatilho no catalogo de tarefas (ex.: CH-01, FI-20).",
    "column:pesos_tarefa.cargo": "E456: cargo que responde pela tarefa (coluna Cargo da tabela inicial).",
    "column:pesos_tarefa.dano_tipico": "E456: dano usual quando a tarefa atrasa (0 a 4), sugestao no dossie do atraso.",
-   "column:pesos_tarefa.causa_externa": "E456: o sistema consegue provar causa de fora sozinho? sim, parcial ou nao."
+   "column:pesos_tarefa.causa_externa": "E456: o sistema consegue provar causa de fora sozinho? sim, parcial ou nao.",
+   "table:tarefa_pontuada": "E289: um registro por tarefa concluida em outro sistema. Guarda origem, identificador, colaborador, data da conclusao, pontos e resultado; nunca o conteudo da tarefa. Unico por origem + identificador: a mesma conclusao nao pontua duas vezes.",
+   "column:tarefa_pontuada.origem": "Sistema dono da tarefa (ex.: promo-tarefas, zapp). O mesmo identificador em outra origem e outra tarefa.",
+   "column:tarefa_pontuada.resultado": "pontuado = pontos lancados; nao_pontuado = conclusao registrada com motivo em `motivo` (sem_responsavel, sem_regra, fora_do_limite, origem_propria)."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -58701,8 +58855,6 @@
     "file": "src/pages/MinhasTarefas.tsx",
     "component": "MinhasTarefas",
     "tables_transitive": [
-     "boss_battle_damage",
-     "boss_battles",
      "new_device_alerts",
      "penalty_rules",
      "position_task_templates",
@@ -58714,19 +58866,14 @@
      "user_positions",
      "user_roles"
     ],
-    "invokes_transitive": [
-     "tarefa-eventos"
-    ],
+    "invokes_transitive": [],
     "rpc_transitive": [
      "apply_task_penalty",
-     "complete_task_score",
-     "deal_boss_damage",
-     "get_boss_battle_leaderboard",
-     "minhas_tarefas_externas",
+     "minhas_tarefas_pontuadas",
      "registrar_meu_acesso",
-     "settle_boss_battle"
+     "tarefas_pontuadas_do_time"
     ],
-    "deps_count": 101
+    "deps_count": 97
    },
    {
     "path": "",
@@ -63207,18 +63354,6 @@
     "file": "src/hooks/useExperiment.ts"
    },
    {
-    "name": "useMinhasTarefasExternas",
-    "file": "src/hooks/useExternalTasks.ts"
-   },
-   {
-    "name": "useConcluirTarefaExterna",
-    "file": "src/hooks/useExternalTasks.ts"
-   },
-   {
-    "name": "useMinhasTarefasDoKit",
-    "file": "src/hooks/useExternalTasksBloco.tsx"
-   },
-   {
     "name": "useSoundFeedback",
     "file": "src/hooks/useFeedback.ts"
    },
@@ -63831,14 +63966,6 @@
     "file": "src/hooks/usePositions.ts"
    },
    {
-    "name": "useCreateTaskScore",
-    "file": "src/hooks/usePositions.ts"
-   },
-   {
-    "name": "useCompleteTaskScore",
-    "file": "src/hooks/usePositions.ts"
-   },
-   {
     "name": "useTaskPenalties",
     "file": "src/hooks/usePositions.ts"
    },
@@ -64331,6 +64458,14 @@
     "file": "src/hooks/useSwipeNavigation.ts"
    },
    {
+    "name": "useMinhasTarefasPontuadas",
+    "file": "src/hooks/useTarefasPontuadas.ts"
+   },
+   {
+    "name": "useTarefasPontuadasDoTime",
+    "file": "src/hooks/useTarefasPontuadas.ts"
+   },
+   {
     "name": "useTempoEsgotado",
     "file": "src/hooks/useTempoEsgotado.ts"
    },
@@ -64772,8 +64907,8 @@
   },
   {
    "module": "scripts",
-   "files": 103,
-   "lines": 28220,
+   "files": 106,
+   "lines": 29656,
    "tables": [
     "a",
     "contacts",
@@ -64892,6 +65027,8 @@
     "scripts/db-tests/compra-da-loja.sql",
     "scripts/db-tests/dois-fatores-admin.sql",
     "scripts/db-tests/e041-xp-mensal.sql",
+    "scripts/db-tests/e289-pontos.sql",
+    "scripts/db-tests/e289-sequencias.sql",
     "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
     "scripts/db-tests/esquema-anonimato.sql",
     "scripts/db-tests/esquema-auditoria-ator.sql",
@@ -64902,6 +65039,7 @@
     "scripts/db-tests/esquema-combo-servidor.sql",
     "scripts/db-tests/esquema-dois-fatores-admin.sql",
     "scripts/db-tests/esquema-e041-xp-mensal.sql",
+    "scripts/db-tests/esquema-e289.sql",
     "scripts/db-tests/esquema-e456-pesos.sql",
     "scripts/db-tests/esquema-exclusao-logica.sql",
     "scripts/db-tests/esquema-fora-bitrix24.sql",
@@ -64932,10 +65070,7 @@
     "scripts/db-tests/funcoes-antigas-do-kit.sql",
     "scripts/db-tests/guarda-do-add-coins.sql",
     "scripts/db-tests/kudos-so-pela-rpc.sql",
-    "scripts/db-tests/leitura-de-dados-de-usuario.sql",
-    "scripts/db-tests/lembrete-pesquisa-rapida.sql",
-    "scripts/db-tests/liga-fechamento.sql",
-    "scripts/db-tests/liga-xp-no-servidor.sql"
+    "scripts/db-tests/leitura-de-dados-de-usuario.sql"
    ]
   },
   {
@@ -64975,7 +65110,7 @@
   {
    "module": "src/components",
    "files": 514,
-   "lines": 91254,
+   "lines": 91089,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -65199,8 +65334,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 165,
-   "lines": 18746,
+   "files": 164,
+   "lines": 18641,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -65339,8 +65474,6 @@
     "src/hooks/useEngagementReports.ts",
     "src/hooks/useExecutiveMetrics.ts",
     "src/hooks/useExperiment.ts",
-    "src/hooks/useExternalTasks.ts",
-    "src/hooks/useExternalTasksBloco.tsx",
     "src/hooks/useFeedback.ts",
     "src/hooks/useFeedback360.ts",
     "src/hooks/useFirstTimeIndicator.ts",
@@ -65363,7 +65496,9 @@
     "src/hooks/useKeyboardShortcuts.ts",
     "src/hooks/useKudos.ts",
     "src/hooks/useLeagues.ts",
-    "src/hooks/useLightningQuiz.ts"
+    "src/hooks/useLightningQuiz.ts",
+    "src/hooks/useListenToRankChanges.ts",
+    "src/hooks/useLoginLockout.ts"
    ]
   },
   {
@@ -65389,7 +65524,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 14141,
+   "lines": 14175,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -65574,7 +65709,7 @@
   {
    "module": "src/pages",
    "files": 97,
-   "lines": 30365,
+   "lines": 30340,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -65744,8 +65879,8 @@
   },
   {
    "module": "src/services",
-   "files": 122,
-   "lines": 26304,
+   "files": 121,
+   "lines": 26160,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -65979,8 +66114,7 @@
    "deps": [
     "@sentry/react",
     "date-fns",
-    "sonner",
-    "vitest"
+    "sonner"
    ],
    "imports_modules": [
     "src/hooks",
@@ -66031,8 +66165,6 @@
     "src/services/engagementReportsService.ts",
     "src/services/enpsService.ts",
     "src/services/executiveService.ts",
-    "src/services/externalTaskService.test.ts",
-    "src/services/externalTaskService.ts",
     "src/services/feedbackService.ts",
     "src/services/flowService.ts",
     "src/services/gamificationAppearanceService.ts",
@@ -66067,7 +66199,9 @@
     "src/services/positionsService.ts",
     "src/services/postmortemActionsService.ts",
     "src/services/powerUpService.ts",
-    "src/services/predictionMarketService.ts"
+    "src/services/predictionMarketService.ts",
+    "src/services/predictiveFeedbackService.ts",
+    "src/services/profilesService.ts"
    ]
   },
   {
@@ -66151,8 +66285,8 @@
   },
   {
    "module": "src/test",
-   "files": 759,
-   "lines": 84758,
+   "files": 760,
+   "lines": 84755,
    "tables": [
     "enps_responses",
     "kudos",
@@ -66203,7 +66337,8 @@
     "src/pages",
     "src/services",
     "src/utils",
-    "supabase/functions"
+    "supabase/functions",
+    "tests"
    ],
    "file_list": [
     "src/test/a11yHumorETabs.test.ts",
@@ -66345,7 +66480,7 @@
   {
    "module": "supabase/functions",
    "files": 122,
-   "lines": 23079,
+   "lines": 23088,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -66543,8 +66678,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 431,
-   "lines": 60990,
+   "files": 432,
+   "lines": 61771,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -66635,8 +66770,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 16,
-   "lines": 1127,
+   "files": 17,
+   "lines": 1582,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -66658,7 +66793,8 @@
     "supabase/rollbacks/20261304094000_aviso_de_clima_abre_a_pesquisa.down.sql",
     "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql",
     "supabase/rollbacks/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.down.sql",
-    "supabase/rollbacks/20261306010000_estorno_tranca_origem_e_um_por_ganho.down.sql"
+    "supabase/rollbacks/20261306010000_estorno_tranca_origem_e_um_por_ganho.down.sql",
+    "supabase/rollbacks/20261307000000_e289_tarefa_pontuada.down.sql"
    ]
   },
   {
@@ -66679,14 +66815,17 @@
   },
   {
    "module": "tests",
-   "files": 9,
-   "lines": 1218,
+   "files": 10,
+   "lines": 1226,
    "tables": [],
    "exports": [
+    "grafias.ts: grafiasDoNumero, cartaoMostraMoedas",
     "leitura-do-banco.ts: chamarLeitura, entrarPorSenha, sair",
     "sessao.ts: E2E_EMAIL, E2E_PASSWORD, HAS_CREDENTIALS, entrar, CredenciaisDaSessao, credenciaisDaSessao"
    ],
-   "docs": [],
+   "docs": [
+    "grafias.ts: Numero inteiro i grafado como a tela mostra no pt-BR: 1.234 ou 1234. O texto do Locator escapa cada digito e ponto (\"2\\\\.345\"): por isso a fronteira so olha o que nao e digito, ponto ou virgula, e `0*` deixa passar um zero a esquerda do numero (nunca dois, que ja seria outro valor)."
+   ],
    "deps": [
     "@playwright/test"
    ],
@@ -66701,6 +66840,7 @@
     "tests/e2e/happy-paths.spec.ts",
     "tests/e2e/larguras.spec.ts",
     "tests/e2e/smoke.spec.ts",
+    "tests/e2e/_apoio/grafias.ts",
     "tests/e2e/_apoio/leitura-do-banco.ts",
     "tests/e2e/_apoio/sessao.ts"
    ]
@@ -68553,9 +68693,6 @@
    "task_scores": {
     "select": [
      "src/services/highPotentialService.ts",
-     "src/services/positionsService.ts"
-    ],
-    "insert": [
      "src/services/positionsService.ts"
     ]
    },
@@ -70777,9 +70914,6 @@
    "complete_quest_assignment": [
     "src/services/profilesService.ts"
    ],
-   "complete_task_score": [
-    "src/services/positionsService.ts"
-   ],
    "complete_trail_module": [
     "src/services/trailsService.ts"
    ],
@@ -71133,8 +71267,8 @@
    "mark_mentorship_mission_part": [
     "src/services/mentorshipService.ts"
    ],
-   "minhas_tarefas_externas": [
-    "src/services/externalTaskService.ts"
+   "minhas_tarefas_pontuadas": [
+    "src/services/tarefaPontuadaService.ts"
    ],
    "my_active_power_up": [
     "src/services/powerUpService.ts"
@@ -71345,6 +71479,9 @@
    "tarefa_pontuacao_salvar": [
     "src/services/tarefaPontuacaoService.ts"
    ],
+   "tarefas_pontuadas_do_time": [
+    "src/services/tarefaPontuadaService.ts"
+   ],
    "toggle_opinion_support": [
     "src/services/opinionsService.ts"
    ],
@@ -71434,9 +71571,6 @@
    ],
    "send-email": [
     "scripts/ai-context/gerar.unit.mjs"
-   ],
-   "tarefa-eventos": [
-    "src/services/externalTaskService.ts"
    ],
    "tools-edge": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -72671,7 +72805,7 @@
     "file": "supabase/functions/_shared/contracts/tarefa-eventos.ts",
     "name": "TarefaEventoResponseSchema",
     "kind": "object",
-    "body": "{ ok: z.literal(true), aplicado: z.boolean(), motivo: z.enum([\"aplicado\", \"repetido\", \"fora_de_ordem\", \"ignorado\"]), tipo: TarefaEventoTipoSchema, tarefa_dono_id: uuid.optional(), versao_dono: z.number().int().min(1).optional(), versao_aplicada: z.number().int().min(1).optional(), external_task_id: uuid.optional(), user_id: uuid.nullable().optional(), pontuou: z.boolean().optional(), xp_earned: z.number().int().nonnegative().optional(), early_bonus: z.number().int().nonnegative().optional(), coins_earned: z.number().int().nonnegative().optional(), xp_penalty: z.number().int().nonnegative().optional(), late_hours: z.number().nonnegative().optional(), is_late: z.boolean().optional(), dia: z.string().optional(), already: z.boolean().optional(), desfez_pontuacao: z.boolean().optional(), evento …",
+    "body": "{ ok: z.literal(true), aplicado: z.boolean(), motivo: z.enum([ \"aplicado\", \"repetido\", \"fora_de_ordem\", \"ignorado\", \"origem_propria\", \"sem_responsavel\", \"sem_regra\", \"fora_do_limite\", ]), tipo: TarefaEventoTipoSchema, tarefa_dono_id: uuid.optional(), versao_dono: z.number().int().min(1).optional(), versao_aplicada: z.number().int().min(1).optional(), external_task_id: uuid.optional(), user_id: uuid.nullable().optional(), pontuou: z.boolean().optional(), xp_earned: z.number().int().nonnegative().optional(), early_bonus: z.number().int().nonnegative().optional(), coins_earned: z.number().int().nonnegative().optional(), xp_penalty: z.number().int().nonnegative().optional(), late_hours: z.number().nonnegative().optional(), is_late: z.boolean().optional(), dia: z.string().optional(), already: z …",
     "refines": [],
     "chain": []
    },
@@ -73041,11 +73175,6 @@
     "file": "src/components/admin/pdi/CreatePlanForm.tsx",
     "field": "create-plan-form-4",
     "rules": "type=date"
-   },
-   {
-    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
-    "field": "tarefa-prazo",
-    "rules": "type=datetime-local"
    },
    {
     "file": "src/components/admin/positions/TaskExecutionTab.tsx",
@@ -75815,10 +75944,6 @@
     "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
-    "file": "src/hooks/usePositions.ts",
-    "msg": "Tarefa processada com penalidade de -${result.xp_penalty} XP"
-   },
-   {
     "file": "src/hooks/usePulseSurveys.ts",
     "msg": "Erro ao criar pesquisa"
    },
@@ -76461,10 +76586,6 @@
    {
     "file": "src/services/enpsService.ts",
     "msg": "Pesquisa não encontrada."
-   },
-   {
-    "file": "src/services/externalTaskService.ts",
-    "msg": "Esta tarefa não veio do kit de tarefas e não pode ser entregue por aqui."
    },
    {
     "file": "src/services/feedbackService.ts",
@@ -78731,10 +78852,6 @@
     "text": "O banco já aplica o mínimo de respondentes por período."
    },
    {
-    "file": "src/services/externalTaskService.ts",
-    "text": "regra e da pontuacao); este servico so' le a lista e dispara a conclusao, e"
-   },
-   {
     "file": "src/services/feedbackService.ts",
     "text": "(policy \"Admins can view all responses\"), mas o resumo dele não pode desfazer"
    },
@@ -79865,6 +79982,10 @@
    {
     "file": "supabase/migrations/20261304092000_lembrete_da_pesquisa_rapida.sql",
     "text": "no maximo um aviso por pessoa, por pesquisa, por dia;"
+   },
+   {
+    "file": "supabase/rollbacks/20261307000000_e289_tarefa_pontuada.down.sql",
+    "text": "do kit promo-tarefas: inbox por evento_id, ordem por versao_dono, penalidade diaria de atraso e estorno por lancamento. Unica porta de escrita dos eventos do kit.';"
    }
   ],
   "db_constraints": [
@@ -94412,30 +94533,6 @@
    {
     "file": "src/components/admin/positions/TaskExecutionTab.tsx",
     "field": "status",
-    "value": "on_time",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
-    "field": "status",
-    "value": "late",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
-    "field": "status",
-    "value": "rework",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
-    "field": "status",
-    "value": "rejected",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
-    "field": "status",
     "value": "pending",
     "kind": "compara"
    },
@@ -94455,24 +94552,6 @@
     "file": "src/components/admin/positions/TaskExecutionTab.tsx",
     "field": "status",
     "value": "pending",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
-    "field": "status",
-    "value": "pending",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
-    "field": "status",
-    "value": "rejected",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
-    "field": "status",
-    "value": "rejected",
     "kind": "compara"
    },
    {
@@ -95796,12 +95875,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/components/tasks/TarefasDoKit.tsx",
-    "field": "status",
-    "value": "pending",
-    "kind": "compara"
-   },
-   {
     "file": "src/components/tournament/TournamentBracketView.tsx",
     "field": "status",
     "value": "ready",
@@ -96210,18 +96283,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/hooks/useExternalTasksBloco.tsx",
-    "field": "status",
-    "value": "pending",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useExternalTasksBloco.tsx",
-    "field": "status",
-    "value": "pending",
-    "kind": "compara"
-   },
-   {
     "file": "src/hooks/useFeedback.ts",
     "field": "type",
     "value": "success",
@@ -96363,12 +96424,6 @@
     "file": "src/hooks/usePDIAlerts.ts",
     "field": "type",
     "value": "certification_expiring",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/usePositions.ts",
-    "field": "status",
-    "value": "on_time",
     "kind": "escreve"
    },
    {
@@ -98871,24 +98926,6 @@
     "file": "src/services/positionsService.ts",
     "field": "status",
     "value": "on_time",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/services/positionsService.ts",
-    "field": "status",
-    "value": "on_time",
-    "kind": "compara"
-   },
-   {
-    "file": "src/services/positionsService.ts",
-    "field": "status",
-    "value": "late",
-    "kind": "compara"
-   },
-   {
-    "file": "src/services/positionsService.ts",
-    "field": "status",
-    "value": "on_time",
     "kind": "compara"
    },
    {
@@ -101064,12 +101101,6 @@
     "name": "valoresDeExemplo",
     "params": "template: NotificationTemplate",
     "body": "const vars = template.variables ?? []; const exemplo: Record<string, string> = {}; vars.forEach((v) => { if (/level|amount|xp|days|rank|position/i.test(v)) exemplo[v] = \"3\"; else if (/date|due/i.test(v)) exemplo[v] = \"15/01/2027\"; else if (/name/i.test(v)) exemplo[v] = \"Ana\"; else exemplo[v] = \"exemplo\"; }); return exemplo;"
-   },
-   {
-    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
-    "name": "valorParaInputLocal",
-    "params": "data: Date",
-    "body": "const local = new Date(data.getTime() - data.getTimezoneOffset() * 60000); return local.toISOString().slice(0, 16);"
    },
    {
     "file": "src/components/campaigns/CampaignReconciliationPanel.tsx",
@@ -104100,26 +104131,6 @@
    {
     "file": "src/pages/__tests__/Auth.test.tsx",
     "name": "abrir a aba Cadastro e enviar usa o signUp do hook"
-   },
-   {
-    "file": "src/services/externalTaskService.test.ts",
-    "name": "externalTaskService"
-   },
-   {
-    "file": "src/services/externalTaskService.test.ts",
-    "name": "lê a lista pela RPC do proprio usuario"
-   },
-   {
-    "file": "src/services/externalTaskService.test.ts",
-    "name": "entrega pelo evento do dono da tarefa, nao pelo complete_external_task"
-   },
-   {
-    "file": "src/services/externalTaskService.test.ts",
-    "name": "recusa entregar tarefa sem dono no kit"
-   },
-   {
-    "file": "src/services/externalTaskService.test.ts",
-    "name": "transforma recusa do servidor em erro com o motivo"
    },
    {
     "file": "src/test/a11yHumorETabs.test.ts",
@@ -112358,6 +112369,22 @@
     "name": "getPotentialOpponents devolve [] sem dado e propaga erro"
    },
    {
+    "file": "src/test/e513GrafiasDoPainel.test.tsx",
+    "name": "E513: conta zerada no painel"
+   },
+   {
+    "file": "src/test/e513GrafiasDoPainel.test.tsx",
+    "name": "o cartao carregado mostra o zero e passa na conferencia"
+   },
+   {
+    "file": "src/test/e513GrafiasDoPainel.test.tsx",
+    "name": "o cartao ainda carregando nao passa como zero"
+   },
+   {
+    "file": "src/test/e513GrafiasDoPainel.test.tsx",
+    "name": "saldo diferente de zero nao se confunde com zero"
+   },
+   {
     "file": "src/test/edgeAvailability.test.ts",
     "name": "isFunctionDeployed — allowlist compilada"
    },
@@ -117715,19 +117742,19 @@
    },
    {
     "file": "src/test/minhasTarefasEntrega.test.tsx",
-    "name": "Minhas tarefas — entrega pelo colaborador"
+    "name": "Minhas tarefas — só pontos (E289)"
    },
    {
     "file": "src/test/minhasTarefasEntrega.test.tsx",
-    "name": "entrega a tarefa pendente informando o status escolhido"
+    "name": "não oferece criar, editar nem concluir tarefa, mesmo com tarefa pendente"
    },
    {
     "file": "src/test/minhasTarefasEntrega.test.tsx",
-    "name": "mostra o estado vazio quando não há tarefa atribuída"
+    "name": "mostra os pontos por tarefa concluída, o estorno e o motivo de não pontuar"
    },
    {
     "file": "src/test/minhasTarefasEntrega.test.tsx",
-    "name": "não oferece entrega para tarefa já concluída"
+    "name": "mostra o estado vazio quando nada foi concluído"
    },
    {
     "file": "src/test/missionClaimRpc.test.ts",
@@ -121243,11 +121270,7 @@
    },
    {
     "file": "src/test/positionsService.test.ts",
-    "name": "concluir tarefa usa a RPC com o id e a situação"
-   },
-   {
-    "file": "src/test/positionsService.test.ts",
-    "name": "erro na RPC de conclusão propaga"
+    "name": "o serviço não cria nem conclui tarefa (E289)"
    },
    {
     "file": "src/test/positionsService.test.ts",
@@ -126571,19 +126594,11 @@
    },
    {
     "file": "src/test/tarefasDoCargoTela.test.tsx",
-    "name": "concluir no prazo registra a entrega sem pedir confirmação"
+    "name": "não oferece criar, editar nem concluir tarefa"
    },
    {
     "file": "src/test/tarefasDoCargoTela.test.tsx",
-    "name": "devolver para retrabalho pede confirmação antes de penalizar"
-   },
-   {
-    "file": "src/test/tarefasDoCargoTela.test.tsx",
-    "name": "atribuir tarefa envia colaborador, título e prazo"
-   },
-   {
-    "file": "src/test/tarefasDoCargoTela.test.tsx",
-    "name": "escolher template do cargo herda o prazo e o título"
+    "name": "mostra ao gestor os pontos por tarefa concluída, com o nome da pessoa"
    },
    {
     "file": "src/test/tarefasDoCargoTela.test.tsx",
@@ -131248,10 +131263,6 @@
    {
     "file": "src/services/certificationsService.ts",
     "call": "notify"
-   },
-   {
-    "file": "src/services/externalTaskService.ts",
-    "call": "invoke("
    },
    {
     "file": "src/services/notificationsService.ts",
@@ -136840,6 +136851,26 @@
     "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')",
     "check": "",
     "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "name": "tarefa_pontuada_dono_le",
+    "table": "tarefa_pontuada",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid()",
+    "check": "",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "name": "tarefa_pontuada_gestor_le",
+    "table": "tarefa_pontuada",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
    },
    {
     "name": "Managers can view anonymous aggregated responses",
@@ -144540,7 +144571,7 @@
     "args": "p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamptz, p_ids jsonb, p_dados jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+    "src": "supabase/rollbacks/20261307000000_e289_tarefa_pontuada.down.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_dono uuid; v_versao integer; v_versao_aplicada integer; v_task public.external_tasks%ROWTYPE; v_cfg public.tarefa_pontuacao_config%ROWTYPE; v_origem_tarefa text; v_origem_efetiva text; v_sistema text; v_titulo text; v_prazo timestamptz; v_colab uuid; v_user uuid; v_horas numeric; v_dias integer; v_dia date; v_xp integer; v_coins integer; v_bonus integer; v_grant jsonb; v_ja bigint; v_efeito jsonb; v_estado text; BEGIN v_dono := NULLIF(p_ids ->> 'tarefa_dono_id', '')::uuid; v_versao := NULLIF(p_dados ->> 'versao_dono', '')::integer; INSERT INTO public.evento_inbox AS ei (evento_id, tipo, origem, ocorrido_em, ids, dados) VALUES (p_evento_id, p_tipo, p_origem, p_ocorrido_em, COALESCE( …",
@@ -145035,7 +145066,29 @@
     "raises": [],
     "tables": []
    },
+   "minhas_tarefas_pontuadas": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "simular_atraso_da_tarefa": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "tarefas_pontuadas_do_time": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -146877,11 +146930,6 @@
     "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
    },
    {
-    "function": "aplicar_evento_tarefa",
-    "msg": "envelope sem ids.tarefa_dono_id ou dados.versao_dono",
-    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
-   },
-   {
     "function": "zapp_destinos_do_colaborador",
     "msg": "somente administracao consulta destinos de outro colaborador",
     "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
@@ -147162,6 +147210,16 @@
     "src": "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql"
    },
    {
+    "function": "tarefas_pontuadas_do_time",
+    "msg": "entre na sua conta para ver os pontos do time",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "function": "tarefas_pontuadas_do_time",
+    "msg": "somente admin ou gestor ve os pontos do time",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
     "function": "indicadores_360_gifts",
     "msg": "chave invalida para indicadores-360",
     "src": "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql"
@@ -147180,6 +147238,11 @@
     "function": "estornar_ganho_da_tarefa",
     "msg": "o estorno exige motivo escrito",
     "src": "supabase/rollbacks/20261306010000_estorno_tranca_origem_e_um_por_ganho.down.sql"
+   },
+   {
+    "function": "aplicar_evento_tarefa",
+    "msg": "envelope sem ids.tarefa_dono_id ou dados.versao_dono",
+    "src": "supabase/rollbacks/20261307000000_e289_tarefa_pontuada.down.sql"
    }
   ],
   "db_generated": [
@@ -148897,8 +148960,7 @@
      ],
      "late": [
       "compara:src/components/AttendanceCalendar.tsx",
-      "compara:src/services/positionsService.ts",
-      "escreve:src/components/admin/positions/TaskExecutionTab.tsx"
+      "compara:src/services/positionsService.ts"
      ],
      "completed": [
       "compara:src/components/GoalsWidget.tsx",
@@ -149010,9 +149072,7 @@
       "compara:src/components/shop-admin/PurchaseGovernanceDialog.tsx",
       "compara:src/components/shop-admin/PurchasesManager.tsx",
       "compara:src/components/shop/PurchaseHistory.tsx",
-      "compara:src/components/tasks/TarefasDoKit.tsx",
       "compara:src/components/trails/AICourseBuilderDialog.tsx",
-      "compara:src/hooks/useExternalTasksBloco.tsx",
       "compara:src/hooks/useShop.ts",
       "compara:src/pages/CardAlbumPage.tsx",
       "compara:src/pages/Mentoria.tsx",
@@ -149054,23 +149114,6 @@
       "compara:src/components/admin/enps/ENPSSubComponents.tsx",
       "compara:src/components/manager/QuestCard.tsx",
       "escreve:src/services/questsService.ts"
-     ],
-     "on_time": [
-      "compara:src/services/positionsService.ts",
-      "escreve:src/components/admin/positions/TaskExecutionTab.tsx",
-      "escreve:src/hooks/usePositions.ts",
-      "escreve:src/services/positionsService.ts",
-      "filtra:src/services/highPotentialService.ts"
-     ],
-     "rework": [
-      "compara:src/services/positionsService.ts",
-      "escreve:src/components/admin/positions/TaskExecutionTab.tsx"
-     ],
-     "rejected": [
-      "compara:src/components/admin/positions/TaskExecutionTab.tsx",
-      "compara:src/hooks/useAdminUsers.utils.ts",
-      "escreve:src/components/admin/positions/TaskExecutionTab.tsx",
-      "escreve:src/services/mentorshipService.ts"
      ],
      "refunded": [
       "compara:src/components/auction/AuctionCard.tsx"
@@ -149218,6 +149261,10 @@
       "compara:src/contexts/OnboardingTourContext.tsx",
       "compara:src/lib/progressoDoTour.ts"
      ],
+     "rejected": [
+      "compara:src/hooks/useAdminUsers.utils.ts",
+      "escreve:src/services/mentorshipService.ts"
+     ],
      "fulfilled": [
       "compara:src/hooks/useAdminUsers.utils.ts"
      ],
@@ -149330,6 +149377,13 @@
       "escreve:src/services/feedbackService.ts",
       "filtra:src/services/feedbackService.ts",
       "filtra:src/services/highPotentialService.ts"
+     ],
+     "on_time": [
+      "compara:src/services/positionsService.ts",
+      "filtra:src/services/highPotentialService.ts"
+     ],
+     "rework": [
+      "compara:src/services/positionsService.ts"
      ],
      "investigating": [
       "escreve:src/services/wagerIntegrityReviewService.ts"
@@ -153505,10 +153559,12 @@
    "scripts/ai-context/cenarios.mjs",
    "scripts/ai-context/gerar.unit.mjs",
    "scripts/db-tests/dois-fatores-admin.sql",
+   "scripts/db-tests/e289-pontos.sql",
    "scripts/db-tests/esquema-anonimato.sql",
    "scripts/db-tests/esquema-aviso-de-clima.sql",
    "scripts/db-tests/esquema-campanha-e-mentoria.sql",
    "scripts/db-tests/esquema-e041-xp-mensal.sql",
+   "scripts/db-tests/esquema-e289.sql",
    "scripts/db-tests/esquema-e456-pesos.sql",
    "scripts/db-tests/esquema-exclusao-logica.sql",
    "scripts/db-tests/esquema-forjas-criticas.sql",
@@ -153748,7 +153804,9 @@
    "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql",
    "supabase/migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql",
    "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql",
-   "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql"
+   "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql",
+   "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql",
+   "supabase/rollbacks/20261307000000_e289_tarefa_pontuada.down.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -167358,6 +167416,78 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "tarefa_pontuada",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "tarefa_pontuada",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "tarefa_pontuada",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_evento_tarefa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_evento_tarefa",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "minhas_tarefas_pontuadas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "minhas_tarefas_pontuadas",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pontuadas_do_time",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pontuadas_do_time",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "aplicar_trilha_exclusao",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -167410,6 +167540,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/rollbacks/20261306010000_estorno_tranca_origem_e_um_por_ganho.down.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_evento_tarefa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261307000000_e289_tarefa_pontuada.down.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_evento_tarefa",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261307000000_e289_tarefa_pontuada.down.sql"
    },
    {
     "kind": "grant",
@@ -170756,6 +170902,21 @@
     "v_mes_passado text := to_char((now() at time zone 'America/Sao_Paulo')::date - interval '1 month', 'YYYY-MM');"
    ]
   },
+  "scripts/db-tests/e289-pontos.sql": {
+   "path": "scripts/db-tests/e289-pontos.sql",
+   "lines": 957,
+   "temporal": [
+    "'prazo', now() + interval '1 day', 'concluida_em', now()));",
+    "'tipo', 'regra', 'origem', 'regra', 'concluida_em', now() - interval '2 minutes'));",
+    "'tipo', 'regra', 'origem', 'regra', 'prazo', now() + interval '2 days'));",
+    "v_ev, 'tarefa.concluida', 'promo-tarefas', now() - interval '1 minute',"
+   ],
+   "uses_service_role": true
+  },
+  "scripts/db-tests/e289-sequencias.sql": {
+   "path": "scripts/db-tests/e289-sequencias.sql",
+   "lines": 201
+  },
   "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql": {
    "path": "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
    "lines": 245
@@ -170809,6 +170970,11 @@
   "scripts/db-tests/esquema-e041-xp-mensal.sql": {
    "path": "scripts/db-tests/esquema-e041-xp-mensal.sql",
    "lines": 106,
+   "uses_service_role": true
+  },
+  "scripts/db-tests/esquema-e289.sql": {
+   "path": "scripts/db-tests/esquema-e289.sql",
+   "lines": 278,
    "uses_service_role": true
   },
   "scripts/db-tests/esquema-e456-pesos.sql": {
@@ -174748,7 +174914,7 @@
   },
   "src/components/admin/PositionsManager.tsx": {
    "path": "src/components/admin/PositionsManager.tsx",
-   "lines": 533,
+   "lines": 517,
    "exports": [
     "const PositionsManager"
    ],
@@ -175128,15 +175294,11 @@
   },
   "src/components/admin/positions/TaskExecutionTab.tsx": {
    "path": "src/components/admin/positions/TaskExecutionTab.tsx",
-   "lines": 469,
+   "lines": 293,
    "exports": [
     "function TaskExecutionTab"
    ],
    "html_constraints": [
-    {
-     "field": "tarefa-prazo",
-     "rules": "type=datetime-local"
-    },
     {
      "field": "penalidade-xp",
      "rules": "type=number, min=0"
@@ -175149,26 +175311,6 @@
    "status_values": [
     {
      "field": "status",
-     "value": "on_time",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "late",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "rework",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "rejected",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
      "value": "pending",
      "kind": "compara"
     },
@@ -175186,28 +175328,6 @@
      "field": "status",
      "value": "pending",
      "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "rejected",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "rejected",
-     "kind": "compara"
-    }
-   ],
-   "calc_fns": [
-    {
-     "name": "valorParaInputLocal",
-     "params": "data: Date",
-     "body": "const local = new Date(data.getTime() - data.getTimezoneOffset() * 60000); return local.toISOString().slice(0, 16);"
     }
    ],
    "percents": [
@@ -179946,18 +180066,11 @@
     "function SuccessionPlanDetails"
    ]
   },
-  "src/components/tasks/TarefasDoKit.tsx": {
-   "path": "src/components/tasks/TarefasDoKit.tsx",
-   "lines": 61,
+  "src/components/tasks/PontosPorTarefa.tsx": {
+   "path": "src/components/tasks/PontosPorTarefa.tsx",
+   "lines": 88,
    "exports": [
-    "function CartaoDoKit"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "compara"
-    }
+    "function PontosPorTarefa"
    ]
   },
   "src/components/theme/ThemeInjector.tsx": {
@@ -182637,40 +182750,6 @@
     }
    ]
   },
-  "src/hooks/useExternalTasks.ts": {
-   "path": "src/hooks/useExternalTasks.ts",
-   "lines": 33,
-   "exports": [
-    "function useMinhasTarefasExternas",
-    "function useConcluirTarefaExterna"
-   ],
-   "hooks": [
-    "useMinhasTarefasExternas",
-    "useConcluirTarefaExterna"
-   ]
-  },
-  "src/hooks/useExternalTasksBloco.tsx": {
-   "path": "src/hooks/useExternalTasksBloco.tsx",
-   "lines": 52,
-   "exports": [
-    "function useMinhasTarefasDoKit"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "compara"
-    }
-   ],
-   "hooks": [
-    "useMinhasTarefasDoKit"
-   ]
-  },
   "src/hooks/useFeedback.ts": {
    "path": "src/hooks/useFeedback.ts",
    "lines": 86,
@@ -183815,7 +183894,7 @@
   },
   "src/hooks/usePositions.ts": {
    "path": "src/hooks/usePositions.ts",
-   "lines": 291,
+   "lines": 254,
    "exports": [
     "function usePositions",
     "function useActivePositions",
@@ -183831,24 +183910,12 @@
     "function useRemoveUserPosition",
     "function useTaskScores",
     "function useMyTaskScores",
-    "function useCreateTaskScore",
-    "function useCompleteTaskScore",
     "function useTaskPenalties",
     "function useApplyPenalty",
     "function usePenaltyRules",
     "function useUpdatePenaltyRule",
     "function useCreatePenaltyRule",
     "function useUserTaskStats"
-   ],
-   "errors": [
-    "Tarefa processada com penalidade de -${result.xp_penalty} XP"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "on_time",
-     "kind": "escreve"
-    }
    ],
    "hooks": [
     "usePositions",
@@ -183865,8 +183932,6 @@
     "useRemoveUserPosition",
     "useTaskScores",
     "useMyTaskScores",
-    "useCreateTaskScore",
-    "useCompleteTaskScore",
     "useTaskPenalties",
     "useApplyPenalty",
     "usePenaltyRules",
@@ -184594,6 +184659,18 @@
     "useSwipeNavigation"
    ]
   },
+  "src/hooks/useTarefasPontuadas.ts": {
+   "path": "src/hooks/useTarefasPontuadas.ts",
+   "lines": 17,
+   "exports": [
+    "function useMinhasTarefasPontuadas",
+    "function useTarefasPontuadasDoTime"
+   ],
+   "hooks": [
+    "useMinhasTarefasPontuadas",
+    "useTarefasPontuadasDoTime"
+   ]
+  },
   "src/hooks/useTempoEsgotado.ts": {
    "path": "src/hooks/useTempoEsgotado.ts",
    "lines": 23,
@@ -185086,7 +185163,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 14084,
+   "lines": 14118,
    "exports": [
     "type Json",
     "type Database",
@@ -191821,7 +191898,7 @@
   },
   "src/pages/MinhasTarefas.tsx": {
    "path": "src/pages/MinhasTarefas.tsx",
-   "lines": 247,
+   "lines": 222,
    "exports": [
     "function MinhasTarefas"
    ],
@@ -196127,45 +196204,6 @@
     "get_monthly_trends"
    ]
   },
-  "src/services/externalTaskService.test.ts": {
-   "path": "src/services/externalTaskService.test.ts",
-   "lines": 72,
-   "is_test": true,
-   "tests": [
-    "externalTaskService",
-    "lê a lista pela RPC do proprio usuario",
-    "entrega pelo evento do dono da tarefa, nao pelo complete_external_task",
-    "recusa entregar tarefa sem dono no kit",
-    "transforma recusa do servidor em erro com o motivo"
-   ],
-   "side_effects": [
-    "invoke("
-   ]
-  },
-  "src/services/externalTaskService.ts": {
-   "path": "src/services/externalTaskService.ts",
-   "lines": 73,
-   "exports": [
-    "interface ExternalTask",
-    "interface ConclusaoExterna",
-    "const externalTaskService"
-   ],
-   "rpc": [
-    "minhas_tarefas_externas"
-   ],
-   "invokes": [
-    "tarefa-eventos"
-   ],
-   "errors": [
-    "Esta tarefa não veio do kit de tarefas e não pode ser entregue por aqui."
-   ],
-   "rule_comments": [
-    "regra e da pontuacao); este servico so' le a lista e dispara a conclusao, e"
-   ],
-   "side_effects": [
-    "invoke("
-   ]
-  },
   "src/services/feedbackService.ts": {
    "path": "src/services/feedbackService.ts",
    "lines": 509,
@@ -198841,7 +198879,7 @@
   },
   "src/services/positionsService.ts": {
    "path": "src/services/positionsService.ts",
-   "lines": 459,
+   "lines": 425,
    "exports": [
     "interface Position",
     "interface PositionTaskTemplate",
@@ -198909,10 +198947,6 @@
      "op": "select"
     },
     {
-     "table": "task_scores",
-     "op": "insert,select"
-    },
-    {
      "table": "task_penalties",
      "op": "select"
     },
@@ -198958,29 +198992,13 @@
     ]
    },
    "rpc": [
-    "apply_task_penalty",
-    "complete_task_score"
+    "apply_task_penalty"
    ],
    "status_values": [
     {
      "field": "status",
      "value": "pending",
      "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "on_time",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "on_time",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "late",
-     "kind": "compara"
     },
     {
      "field": "status",
@@ -200852,6 +200870,18 @@
    ],
    "percents": [
     "* Antes os valores eram cravados no codigo do receptor (100% do XP e 50% das"
+   ]
+  },
+  "src/services/tarefaPontuadaService.ts": {
+   "path": "src/services/tarefaPontuadaService.ts",
+   "lines": 35,
+   "exports": [
+    "interface TarefaPontuada",
+    "const tarefaPontuadaService"
+   ],
+   "rpc": [
+    "minhas_tarefas_pontuadas",
+    "tarefas_pontuadas_do_time"
    ]
   },
   "src/services/teamChallengesService.ts": {
@@ -206540,6 +206570,17 @@
     "getPotentialOpponents devolve [] sem dado e propaga erro"
    ]
   },
+  "src/test/e513GrafiasDoPainel.test.tsx": {
+   "path": "src/test/e513GrafiasDoPainel.test.tsx",
+   "lines": 49,
+   "is_test": true,
+   "tests": [
+    "E513: conta zerada no painel",
+    "o cartao carregado mostra o zero e passa na conferencia",
+    "o cartao ainda carregando nao passa como zero",
+    "saldo diferente de zero nao se confunde com zero"
+   ]
+  },
   "src/test/edgeAvailability.test.ts": {
    "path": "src/test/edgeAvailability.test.ts",
    "lines": 33,
@@ -209191,13 +209232,13 @@
   },
   "src/test/minhasTarefasEntrega.test.tsx": {
    "path": "src/test/minhasTarefasEntrega.test.tsx",
-   "lines": 97,
+   "lines": 104,
    "is_test": true,
    "tests": [
-    "Minhas tarefas — entrega pelo colaborador",
-    "entrega a tarefa pendente informando o status escolhido",
-    "mostra o estado vazio quando não há tarefa atribuída",
-    "não oferece entrega para tarefa já concluída"
+    "Minhas tarefas — só pontos (E289)",
+    "não oferece criar, editar nem concluir tarefa, mesmo com tarefa pendente",
+    "mostra os pontos por tarefa concluída, o estorno e o motivo de não pontuar",
+    "mostra o estado vazio quando nada foi concluído"
    ]
   },
   "src/test/missionClaimRpc.test.ts": {
@@ -211032,7 +211073,7 @@
   },
   "src/test/positionsService.test.ts": {
    "path": "src/test/positionsService.test.ts",
-   "lines": 345,
+   "lines": 335,
    "is_test": true,
    "tests": [
     "positionsService — cargos",
@@ -211059,8 +211100,7 @@
     "sem usuário logado, minhas tarefas é vazio",
     "minhas tarefas usa o usuário da sessão",
     "filtra tarefas por usuário e situação",
-    "concluir tarefa usa a RPC com o id e a situação",
-    "erro na RPC de conclusão propaga",
+    "o serviço não cria nem conclui tarefa (E289)",
     "positionsService — penalidades",
     "lista penalidades mais recentes primeiro",
     "aplica penalidade registrando quem aplicou",
@@ -211368,7 +211408,7 @@
   },
   "src/test/primeiraTarefa93.test.tsx": {
    "path": "src/test/primeiraTarefa93.test.tsx",
-   "lines": 107,
+   "lines": 105,
    "is_test": true,
    "rule_comments": [
     "de resumo, o relogio do prazo caia sozinho em uma linha e \"+250 XP -250 XP\""
@@ -213129,7 +213169,7 @@
   },
   "src/test/selosEstado86.test.tsx": {
    "path": "src/test/selosEstado86.test.tsx",
-   "lines": 81,
+   "lines": 80,
    "is_test": true,
    "tests": [
     "E086 selos de estado",
@@ -213882,15 +213922,13 @@
   },
   "src/test/tarefasDoCargoTela.test.tsx": {
    "path": "src/test/tarefasDoCargoTela.test.tsx",
-   "lines": 189,
+   "lines": 143,
    "is_test": true,
    "tests": [
     "execução das tarefas do cargo",
     "mostra o resumo, o atraso e o XP já creditado",
-    "concluir no prazo registra a entrega sem pedir confirmação",
-    "devolver para retrabalho pede confirmação antes de penalizar",
-    "atribuir tarefa envia colaborador, título e prazo",
-    "escolher template do cargo herda o prazo e o título",
+    "não oferece criar, editar nem concluir tarefa",
+    "mostra ao gestor os pontos por tarefa concluída, com o nome da pessoa",
     "penalidade manual na tarefa",
     "aplica penalidade informando valores e motivo",
     "sem permissao de penalidade o botao nao aparece"
@@ -217384,7 +217422,7 @@
   },
   "supabase/functions/_shared/contracts/tarefa-eventos.ts": {
    "path": "supabase/functions/_shared/contracts/tarefa-eventos.ts",
-   "lines": 88,
+   "lines": 97,
    "exports": [
     "const TarefaEventoTipoSchema",
     "const TarefaEventoIdsSchema",
@@ -217434,7 +217472,7 @@
     {
      "name": "TarefaEventoResponseSchema",
      "kind": "object",
-     "body": "{ ok: z.literal(true), aplicado: z.boolean(), motivo: z.enum([\"aplicado\", \"repetido\", \"fora_de_ordem\", \"ignorado\"]), tipo: TarefaEventoTipoSchema, tarefa_dono_id: uuid.optional(), versao_dono: z.number().int().min(1).optional(), versao_aplicada: z.number().int().min(1).optional(), external_task_id: uuid.optional(), user_id: uuid.nullable().optional(), pontuou: z.boolean().optional(), xp_earned: z.number().int().nonnegative().optional(), early_bonus: z.number().int().nonnegative().optional(), coins_earned: z.number().int().nonnegative().optional(), xp_penalty: z.number().int().nonnegative().optional(), late_hours: z.number().nonnegative().optional(), is_late: z.boolean().optional(), dia: z.string().optional(), already: z.boolean().optional(), desfez_pontuacao: z.boolean().optional(), evento …",
+     "body": "{ ok: z.literal(true), aplicado: z.boolean(), motivo: z.enum([ \"aplicado\", \"repetido\", \"fora_de_ordem\", \"ignorado\", \"origem_propria\", \"sem_responsavel\", \"sem_regra\", \"fora_do_limite\", ]), tipo: TarefaEventoTipoSchema, tarefa_dono_id: uuid.optional(), versao_dono: z.number().int().min(1).optional(), versao_aplicada: z.number().int().min(1).optional(), external_task_id: uuid.optional(), user_id: uuid.nullable().optional(), pontuou: z.boolean().optional(), xp_earned: z.number().int().nonnegative().optional(), early_bonus: z.number().int().nonnegative().optional(), coins_earned: z.number().int().nonnegative().optional(), xp_penalty: z.number().int().nonnegative().optional(), late_hours: z.number().nonnegative().optional(), is_late: z.boolean().optional(), dia: z.string().optional(), already: z …",
      "refines": [],
      "chain": []
     }
@@ -224257,6 +224295,11 @@
     "manager"
    ]
   },
+  "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql": {
+   "path": "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql",
+   "lines": 781,
+   "uses_service_role": true
+  },
   "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql": {
    "path": "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql",
    "lines": 43
@@ -224324,6 +224367,14 @@
     "admin",
     "manager"
    ]
+  },
+  "supabase/rollbacks/20261307000000_e289_tarefa_pontuada.down.sql": {
+   "path": "supabase/rollbacks/20261307000000_e289_tarefa_pontuada.down.sql",
+   "lines": 455,
+   "rule_comments": [
+    "do kit promo-tarefas: inbox por evento_id, ordem por versao_dono, penalidade diaria de atraso e estorno por lancamento. Unica porta de escrita dos eventos do kit.';"
+   ],
+   "uses_service_role": true
   },
   "supabase/tests/e338-porta-360-consumidor.sql": {
    "path": "supabase/tests/e338-porta-360-consumidor.sql",
@@ -224426,7 +224477,7 @@
   },
   "tests/e2e/e513-valores.spec.ts": {
    "path": "tests/e2e/e513-valores.spec.ts",
-   "lines": 316,
+   "lines": 307,
    "is_test": true,
    "rule_comments": [
     "um prazo curto depois de `goto`.",
@@ -224513,6 +224564,16 @@
     "/auth tem landmark e labels"
    ]
   },
+  "tests/e2e/_apoio/grafias.ts": {
+   "path": "tests/e2e/_apoio/grafias.ts",
+   "lines": 17,
+   "is_test": true,
+   "exports": [
+    "function grafiasDoNumero",
+    "function cartaoMostraMoedas"
+   ],
+   "doc": "Numero inteiro i grafado como a tela mostra no pt-BR: 1.234 ou 1234. O texto do Locator escapa cada digito e ponto (\"2\\\\.345\"): por isso a fronteira so olha o que nao e digito, ponto ou virgula, e `0*` deixa passar um zero a esquerda do numero (nunca dois, que ja seria outro valor)."
+  },
   "tests/e2e/_apoio/leitura-do-banco.ts": {
    "path": "tests/e2e/_apoio/leitura-do-banco.ts",
    "lines": 75,
@@ -224579,10 +224640,50 @@
   }
  },
  "git": {
-  "sha": "01842c5998b7e69175bda2e68391111dd7c4afe2",
+  "sha": "f7e586d7d96132cf53a3ddde679164b5ffc95b42",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "f7e586d",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "feat(e289): ponto por tarefa concluída em outro sistema, com telas só de leitura (#1327)",
+    "files": [
+     "docs/agentes/regras-dominio.md",
+     "scripts/automation.config.json",
+     "scripts/db-audit/migration-pendentes.json",
+     "scripts/db-tests/e289-duas-sessoes.sh",
+     "scripts/db-tests/e289-pontos.sql",
+     "scripts/db-tests/e289-sequencias.sql",
+     "scripts/db-tests/esquema-e289.sql",
+     "src/components/admin/PositionsManager.tsx",
+     "src/components/admin/positions/TaskExecutionTab.tsx",
+     "src/components/tasks/PontosPorTarefa.tsx",
+     "src/components/tasks/TarefasDoKit.tsx",
+     "src/hooks/useExternalTasks.ts",
+     "src/hooks/useExternalTasksBloco.tsx",
+     "src/hooks/usePositions.ts",
+     "src/hooks/useTarefasPontuadas.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/MinhasTarefas.tsx",
+     "src/services/externalTaskService.test.ts",
+     "src/services/externalTaskService.ts",
+     "src/services/positionsService.ts",
+     "src/services/tarefaPontuadaService.ts",
+     "src/test/e513GrafiasDoPainel.test.tsx",
+     "src/test/minhasTarefasEntrega.test.tsx",
+     "src/test/positionsService.test.ts",
+     "src/test/primeiraTarefa93.test.tsx",
+     "src/test/selosEstado86.test.tsx",
+     "src/test/tarefasDoCargoTela.test.tsx",
+     "supabase/functions/_shared/contracts/tarefa-eventos.ts",
+     "supabase/migrations/20261307000000_e289_tarefa_pontuada.sql",
+     "supabase/rollbacks/20261307000000_e289_tarefa_pontuada.down.sql",
+     "tests/e2e/_apoio/grafias.ts",
+     "tests/e2e/e513-valores.spec.ts"
+    ]
+   },
    {
     "sha": "01842c5",
     "date": "2027-01-01",
@@ -224983,23 +225084,6 @@
      "src/test/notificationUrl.test.ts",
      "src/test/surveyNotificationPreferences.test.tsx"
     ]
-   },
-   {
-    "sha": "9110ebc",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(design): textos com acento quebrado e ajustes desfeitos por engano (#1289)",
-    "files": [
-     "src/components/MyDevelopmentPlanWidget.tsx",
-     "src/components/auction/AuctionAdminForm.tsx",
-     "src/index.css",
-     "src/lib/modeloImportacao.ts",
-     "src/pages/AuctionsPage.tsx",
-     "src/pages/LuckyWheelAdmin.tsx",
-     "src/pages/Shop.tsx",
-     "src/test/semExportacaoDeRelatorio.test.ts",
-     "src/test/textosDeTelaEtapas85e93.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -225020,6 +225104,18 @@
     3
    ],
    [
+    "scripts/db-audit/migration-pendentes.json",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "tests/e2e/e513-valores.spec.ts",
+    2
+   ],
+   [
     "graphify-out/GRAPH_REPORT.md",
     2
    ],
@@ -225036,51 +225132,39 @@
     2
    ],
    [
-    "src/test/semExportacaoDeRelatorio.test.ts",
-    2
-   ],
-   [
     "docs/garimpo/INVENTARIO.md",
     2
    ],
    [
-    "scripts/db-tests/estorno-tranca-origem-e-um-por-ganho.sql",
+    "docs/agentes/regras-dominio.md",
     1
    ],
    [
-    "supabase/migrations/20261306010000_estorno_tranca_origem_e_um_por_ganho.sql",
+    "scripts/automation.config.json",
     1
    ],
    [
-    "supabase/rollbacks/20261306010000_estorno_tranca_origem_e_um_por_ganho.down.sql",
+    "scripts/db-tests/e289-duas-sessoes.sh",
     1
    ],
    [
-    "src/components/luckywheel/LuckyWheelPayoutPanel.tsx",
+    "scripts/db-tests/e289-pontos.sql",
     1
    ],
    [
-    "src/pages/IncidentMetrics.tsx",
+    "scripts/db-tests/e289-sequencias.sql",
     1
    ],
    [
-    "src/pages/MemoryGamePage.tsx",
+    "scripts/db-tests/esquema-e289.sql",
     1
    ],
    [
-    "src/test/incidentesComSaidaDeErro.test.tsx",
+    "src/components/admin/PositionsManager.tsx",
     1
    ],
    [
-    "src/test/vaziosVerdadeirosEFalhas.test.tsx",
-    1
-   ],
-   [
-    ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    "tests/e2e/_apoio/leitura-do-banco.ts",
+    "src/components/admin/positions/TaskExecutionTab.tsx",
     1
    ]
   ]

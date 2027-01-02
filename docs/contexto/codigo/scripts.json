@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 92,
+ "total": 96,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -264,6 +264,33 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-tests/e289-duas-sessoes.sh",
+   "descricao": "E289: duas sessoes reais ao mesmo tempo na mesma tarefa. Grava no banco: usar SOMENTE em banco descartavel. Uso: e289-duas-sessoes.sh <URL>",
+   "linhas": 65,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/e289-pontos.sql",
+   "descricao": null,
+   "linhas": 957,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/db-tests/e289-sequencias.sql",
+   "descricao": null,
+   "linhas": 201,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
    "descricao": null,
    "linhas": 245,
@@ -352,6 +379,15 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/esquema-e289.sql",
+   "descricao": null,
+   "linhas": 278,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/db-tests/esquema-e456-pesos.sql",

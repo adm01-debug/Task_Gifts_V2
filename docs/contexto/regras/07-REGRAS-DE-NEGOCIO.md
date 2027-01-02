@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `01842c5998` · branch `main` · 2027-01-01 16:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f7e586d7d9` · branch `main` · 2027-01-02 10:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `notifications` | Users can delete their own notifications | DELETE | authenticated | permissive | `(auth.uid() = user_id)` |  |
 | `notifications` | Users can update their own notifications | UPDATE | authenticated | permissive | `(auth.uid() = user_id)` |  |
 | `notifications` | Users can view their own notifications | SELECT | authenticated | permissive | `(auth.uid() = user_id)` |  |
-| … +271 linhas — lista completa em `context.json` | | | | | | |
+| … +273 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -1069,11 +1069,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tarefa_pontuacao_salvar` | somente admin ou manager altera a pontuacao de tarefas | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | `colaborador_vinculo_salvar` | somente admin ou manager vincula colaborador | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | `colaborador_vinculo_salvar` | nenhum perfil com o e-mail % | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
-| `aplicar_evento_tarefa` | envelope sem ids.tarefa_dono_id ou dados.versao_dono | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | `zapp_destinos_do_colaborador` | somente administracao consulta destinos de outro colaborador | `supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql` |
 | `zapp_destinos_do_sem_conta` | somente administracao consulta destinos | `supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql` |
 | `zapp_definir_opt_out_sem_conta` | sem e-mail na sessao | `supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql` |
-| … +57 linhas — lista completa em `context.json` | | |
+| `zapp_definir_opt_out_sem_conta` | nenhum colaborador sem conta com o e-mail da sessao | `supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql` |
+| … +59 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1350,20 +1350,20 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `investigating` | escreve | `src/services/wagerIntegrityReviewService.ts` |
 | `status` | `ja_creditado` | compara | `src/hooks/useCelebrations.ts` |
 | `status` | `ja_tentado` | compara | `supabase/functions/zapp-mensagens/index.ts` |
-| `status` | `late` | compara, escreve | `src/components/AttendanceCalendar.tsx`<br>`src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/services/positionsService.ts` |
+| `status` | `late` | compara | `src/components/AttendanceCalendar.tsx`<br>`src/services/positionsService.ts` |
 | `status` | `locked` | compara | `src/components/trails/TrailCard.tsx`<br>`src/lib/predictionAdmin.ts`<br>`src/stories/gamification/Quests.stories.tsx` |
 | `status` | `network_error` | escreve | `supabase/functions/webhook-dispatcher/index.ts` |
 | `status` | `no_data` | compara | `src/lib/bossExecutiveSummary.ts` |
 | `status` | `number` | compara | `src/lib/edgeErrors.ts` |
 | `status` | `offline` | escreve | `src/stories/data-display/StatsAndTables.stories.tsx` |
 | `status` | `ok` | escreve | `supabase/functions/_shared/sentry.ts` |
-| `status` | `on_time` | compara, escreve, filtra | `src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/hooks/usePositions.ts`<br>`src/services/highPotentialService.ts`<br>`src/services/positionsService.ts` |
+| `status` | `on_time` | compara, filtra | `src/services/highPotentialService.ts`<br>`src/services/positionsService.ts` |
 | `status` | `on_track` | compara | `src/components/boss/BossExecutiveSummaryCard.tsx`<br>`src/lib/bossExecutiveSummary.ts`<br>`src/services/behavioralBadges/index.ts` |
 | `status` | `online` | escreve | `src/stories/data-display/StatsAndTables.stories.tsx` |
 | `status` | `open` | compara, escreve | `src/components/prediction/PredictionAdminRow.tsx`<br>`src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/goalBetCountdown.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetStakePreview.ts`<br>… +4 |
 | `status` | `opened` | compara | `src/components/cards/PackList.tsx` |
 | `status` | `pendente` | escreve | `supabase/functions/zapp-mensagens/index.ts`<br>`supabase/functions/zapp-mensagens/index_test.ts` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>… +30 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>… +28 |
 | `status` | `processing` | compara, escreve, filtra | `src/components/trails/AICourseBuilderDialog.tsx`<br>`supabase/functions/_shared/webhookSecurity.ts`<br>`supabase/functions/ai-course-builder/index.ts` |
 | `status` | `published` | compara, filtra | `src/pages/Postmortems.tsx`<br>`src/services/adminContadoresService.ts`<br>`src/services/trailsService.ts`<br>`supabase/functions/trail-recommendations/index.ts` |
 | `status` | `punctual` | compara | `src/components/AttendanceCalendar.tsx` |
@@ -1371,10 +1371,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `ready` | compara | `src/components/tournament/TournamentBracketView.tsx` |
 | `status` | `refunded` | compara | `src/components/auction/AuctionCard.tsx` |
 | `status` | `registration` | compara | `src/pages/TournamentsPage.tsx` |
-| `status` | `rejected` | compara, escreve | `src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/hooks/useAdminUsers.utils.ts`<br>`src/services/mentorshipService.ts` |
+| `status` | `rejected` | compara, escreve | `src/hooks/useAdminUsers.utils.ts`<br>`src/services/mentorshipService.ts` |
 | `status` | `revealed` | compara | `src/pages/ScratchCardPage.tsx` |
 | `status` | `revoked` | compara | `src/components/push/PushDeviceList.tsx`<br>`src/lib/pushDevices.ts`<br>`supabase/migrations/20251213164818_77e12a61-a727-4556-b33b-03828d080ab1.sql` |
-| `status` | `rework` | compara, escreve | `src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/services/positionsService.ts` |
+| `status` | `rework` | compara | `src/services/positionsService.ts` |
 | `status` | `running` | compara, escreve, filtra | `src/hooks/useBossBattles.ts`<br>`src/hooks/useDepartmentWars.ts`<br>`src/lib/bossExecutiveSummary.ts`<br>`src/pages/BossBattlePage.tsx`<br>`src/pages/DepartmentWarPage.tsx`<br>… +2 |
 | `status` | `scheduled` | escreve, filtra | `src/services/checkinsService.ts`<br>`src/services/continuousEngagementService.ts` |
 | `status` | `sealed` | compara, escreve | `src/components/cards/PackList.tsx`<br>`src/pages/CardAlbumPage.tsx`<br>`src/services/tradingCardsService.ts` |
@@ -1999,7 +1999,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **TarefaEventoResponseSchema** (`supabase/functions/_shared/contracts/tarefa-eventos.ts`, z.object):
   ```ts
-  { ok: z.literal(true), aplicado: z.boolean(), motivo: z.enum(["aplicado", "repetido", "fora_de_ordem", "ignorado"]), tipo: TarefaEventoTipoSchema, tarefa_dono_id: uuid.optional(), versao_dono: z.number().int().min(1).optional(), versao_aplicada: z.number().int().min(1).optional(), external_task_id: uuid.optional(), user_id: uuid.nullable().optional(), pontuou: z.boolean().optional(), xp_earned: z.number().int().nonnegative().optional(), early_bonus: z.number().int().nonnegative().optional(), coins_earned: z.number().int().nonnegative().optional(), xp_penalty: z.number().int().nonnegative().optional(), late_hours: z.number().nonnegative().optional(), is_late: z.boolean().optional(), dia: z.string().optional(), already: z.boolean().optional(), desfez_pontuacao: z.boolean().optional(), evento …
+  { ok: z.literal(true), aplicado: z.boolean(), motivo: z.enum([ "aplicado", "repetido", "fora_de_ordem", "ignorado", "origem_propria", "sem_responsavel", "sem_regra", "fora_do_limite", ]), tipo: TarefaEventoTipoSchema, tarefa_dono_id: uuid.optional(), versao_dono: z.number().int().min(1).optional(), versao_aplicada: z.number().int().min(1).optional(), external_task_id: uuid.optional(), user_id: uuid.nullable().optional(), pontuou: z.boolean().optional(), xp_earned: z.number().int().nonnegative().optional(), early_bonus: z.number().int().nonnegative().optional(), coins_earned: z.number().int().nonnegative().optional(), xp_penalty: z.number().int().nonnegative().optional(), late_hours: z.number().nonnegative().optional(), is_late: z.boolean().optional(), dia: z.string().optional(), already: z …
   ```
 - **TrailRecommendationsRequestSchema** (`supabase/functions/_shared/contracts/trail-recommendations.ts`, z.object):
   ```ts
@@ -2126,7 +2126,6 @@ _nenhum item encontrado_
 | `vinculo-email` | type=email | `src/components/admin/TarefaPontuacaoManager.tsx` |
 | `e-n-p-s-sub-components-4` | type=date | `src/components/admin/enps/ENPSSubComponents.tsx` |
 | `create-plan-form-4` | type=date | `src/components/admin/pdi/CreatePlanForm.tsx` |
-| `tarefa-prazo` | type=datetime-local | `src/components/admin/positions/TaskExecutionTab.tsx` |
 | `penalidade-xp` | type=number, min=0 | `src/components/admin/positions/TaskExecutionTab.tsx` |
 | `penalidade-moedas` | type=number, min=0 | `src/components/admin/positions/TaskExecutionTab.tsx` |
 | `auction-starting-bid` | type=number, min=1, step=1 | `src/components/auction/AuctionAdminForm.tsx` |
@@ -2316,10 +2315,6 @@ _nenhum item encontrado_
 - **valoresDeExemplo(template: NotificationTemplate)** — `src/components/admin/NotificationTemplatesAdmin.tsx`
   ```
   const vars = template.variables ?? []; const exemplo: Record<string, string> = {}; vars.forEach((v) => { if (/level|amount|xp|days|rank|position/i.test(v)) exemplo[v] = "3"; else if (/date|due/i.test(v)) exemplo[v] = "15/01/2027"; else if (/name/i.test(v)) exemplo[v] = "Ana"; else exemplo[v] = "exemplo"; }); return exemplo;
-  ```
-- **valorParaInputLocal(data: Date)** — `src/components/admin/positions/TaskExecutionTab.tsx`
-  ```
-  const local = new Date(data.getTime() - data.getTimezoneOffset() * 60000); return local.toISOString().slice(0, 16);
   ```
 - **applyAutoSuggestions()** — `src/components/campaigns/CampaignReconciliationPanel.tsx`
   ```
@@ -4124,7 +4119,7 @@ _nenhum item encontrado_
 | Não foi possível alterar o modelo | `src/hooks/useNotificationTemplates.ts` |
 | Não foi possível salvar o modelo | `src/hooks/useNotificationTemplates.ts` |
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useNotifications.ts` |
-| … +289 linhas — lista completa em `context.json` | |
+| … +287 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4218,7 +4213,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/rollbacks/20261306010000_estorno_tranca_origem_e_um_por_ganho.down.sql` |
 | `manager` | `supabase/rollbacks/20261306010000_estorno_tranca_origem_e_um_por_ganho.down.sql` |
 
-## K. Testes como especificação (6805 testes em 776 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6801 testes em 776 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4237,8 +4232,8 @@ _nenhum item encontrado_
 | `src/test/highPotentialService.test.ts` | 40 | highPotentialService · nota geral · tudo zero dá nota zero · tudo 100 dá nota 100 (os pesos somam 1) … |
 | `src/test/loggingService.test.ts` | 40 | buffer de logs · começa vazio · registra entrada com nível, mensagem, contexto e carimbo · getRecentLogs limita pela quantidade pedida e devolve os mais novos … |
 | `src/test/opinionsService.test.ts` | 40 | opinionsService.listFeed · chama a RPC com escopo, status e limite 100 · status padrão é nulo · descarta linhas que a guarda de anonimato rejeita … |
-| `src/test/positionsService.test.ts` | 39 | positionsService — cargos · lista cargos ordenados por nome · lista vazia vira [] · cargos ativos filtram por is_active … |
 | `src/test/avatarService.test.ts` | 38 | avatarService.getAllItems · lista só itens ativos, por categoria e raridade · sem itens devolve [] · erro propaga … |
+| `src/test/positionsService.test.ts` | 38 | positionsService — cargos · lista cargos ordenados por nome · lista vazia vira [] · cargos ativos filtram por is_active … |
 | `src/test/actionPlansService.test.ts` | 37 | actionPlansService.list · ordena do mais recente e não filtra quando o status é  · sem argumento também não filtra · filtra pelo status informado … |
 | `src/test/feedbackService.test.ts` | 37 | aggregateFeedbackSummary · média arredondada em uma casa · sem respostas devolve zero e listas vazias · respostas sem nota não entram na média nem na contagem … |
 | `src/test/behavioralBadgesService.test.ts` | 36 | behavioralBadgesService.getUserMetrics · conta feedbacks dados e recebidos · kudos consulta from_user_id e to_user_id separadamente · semanas consecutivas de check-in param na primeira falha … |
@@ -4445,7 +4440,6 @@ _nenhum item encontrado_
 | `src/test/segundoFatorGate.test.tsx` | 9 | SegundoFatorGate · enquanto a consulta carrega a tela protegida nao renderiza · %s: falha fechado com  · refetch que falha com resposta em cache nao bloqueia a tela … |
 | `src/test/sequenceProcedureStats.test.ts` | 9 | parseSequenceProcedureStats · devolve estrutura vazia para payloads inválidos · sanea números negativos, NaN e acertos maiores que a amostra · ordena a série diária e descarta linhas sem chave … |
 | `src/test/sessaoExpirada.test.ts` | 9 | 401 de edge function · renova o token e reexecuta uma vez · 401 persistente encerra só a sessão deste aparelho · 401 persistente com %s não desloga (senão login vira laço) … |
-| `src/test/tarefasDoCargoTela.test.tsx` | 9 | execução das tarefas do cargo · mostra o resumo, o atraso e o XP já creditado · concluir no prazo registra a entrega sem pedir confirmação · devolver para retrabalho pede confirmação antes de penalizar … |
 | `src/test/telemetriaDeRota193.test.tsx` | 9 | etapa 193 - page_view por rota · padraoDaRota troca id por :id e descarta query e hash · sem sessao nao enfileira page_view · com sessao registra page_view com rota em padrao, papel e release … |
 | `src/test/textosDeTelaEtapas85e93.test.tsx` | 9 | codificação · os atalhos da busca mostram emojis de verdade · nenhum arquivo de src tem UTF-8 gravado duas vezes · nenhum texto de src tem acento trocado por interrogação … |
 | `src/test/useTypePreferences.test.tsx` | 9 | useTypePreferences · aplica defaults quando o banco esta vazio · hidrata valores existentes do banco · escreve de forma aditiva, preservando tipos de outros modulos … |
@@ -4515,6 +4509,7 @@ _nenhum item encontrado_
 | `src/test/rotulosFormularios131.test.tsx` | 7 | Rótulo visível nos formulários (etapa 131) · os quatro arquivos do aceite têm Label ou aria-label(ledby) · o formulário de meta não deixa nenhum campo sem nome · o anúncio novo pede título, categoria e conteúdo por rótulo … |
 | `src/test/scratchCardOdds.simulation.test.ts` | 7 | Raspadinha — grade semeada · soma 100% de probabilidade e não tem prêmio inalcançável · não produz problemas bloqueantes de configuração · mapeia todos os rolls possíveis para um prêmio válido e contíguo … |
 | `src/test/storybookAutodocs.test.ts` | 7 | catalogo visual do Storybook · encontra as stories no disco · a configuracao liga a documentacao por tag · a guarda acusa uma story sem a tag … |
+| `src/test/tarefasDoCargoTela.test.tsx` | 7 | execução das tarefas do cargo · mostra o resumo, o atraso e o XP já creditado · não oferece criar, editar nem concluir tarefa · mostra ao gestor os pontos por tarefa concluída, com o nome da pessoa … |
 | `src/test/telasDiarias177.test.tsx` | 7 | Telas diárias renderizam com dados vazios (etapa 177) · Checkins renderiza as seções de check-in mesmo sem dados · Leagues renderiza a página de ligas · Attendance renderiza registro de hoje e recentes … |
 | `src/test/toastSemErroCru.test.tsx` | 7 | getErrorMessage · lê o  · preserva mensagem longa escrita em português de propósito · aviso do hook … |
 | `src/test/useUnsavedChanges.test.tsx` | 7 | useUnsavedChanges · bloqueia beforeunload quando ha alteracoes nao salvas · nao bloqueia beforeunload quando o formulario esta limpo · remove o listener ao desmontar … |
@@ -4559,7 +4554,6 @@ _nenhum item encontrado_
 | `publish(` | `src/services/auctionService.ts` |
 | `publish(` | `src/services/bossBattleService.ts` |
 | `notify` | `src/services/certificationsService.ts` |
-| `invoke(` | `src/services/externalTaskService.ts` |
 | `notifyAchievement` | `src/services/notificationsService.ts` |
 | `notifyCompetencyGap` | `src/services/notificationsService.ts` |
 | `notifyDevelopmentTip` | `src/services/notificationsService.ts` |
