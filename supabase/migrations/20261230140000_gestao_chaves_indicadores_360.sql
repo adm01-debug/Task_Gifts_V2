@@ -84,6 +84,13 @@ REVOKE ALL ON FUNCTION public.aplicar_trilha_exclusao() FROM PUBLIC, anon, authe
 ALTER TABLE public.indicadores_360_chaves
   ADD COLUMN IF NOT EXISTS revogada_em timestamptz;
 
+-- `ultimo_acesso_em` alimenta a coluna "ultimo acesso" da tela: e como o
+-- administrador sabe se o Promo 360 esta mesmo lendo. Entra antes de
+-- `indicadores_360_listar_chaves`, que devolve a coluna: criada depois, a
+-- funcao nao aplicava (ERROR: column "ultimo_acesso_em" does not exist).
+ALTER TABLE public.indicadores_360_chaves
+  ADD COLUMN IF NOT EXISTS ultimo_acesso_em timestamptz;
+
 -- ---- leitura e manutencao da chave, so para administrador -----------------
 -- Devolve o cadastro SEM o hash: nem o administrador precisa ver o segredo.
 CREATE OR REPLACE FUNCTION public.indicadores_360_listar_chaves()
@@ -156,10 +163,6 @@ REVOKE ALL ON FUNCTION public.indicadores_360_revogar_chave(uuid) FROM PUBLIC, a
 GRANT EXECUTE ON FUNCTION public.indicadores_360_revogar_chave(uuid) TO authenticated;
 
 -- ---- a porta passa a marcar o uso ----------------------------------------
--- `ultimo_acesso_em` alimenta a coluna "ultimo acesso" da tela: e como o
--- administrador sabe se o Promo 360 esta mesmo lendo.
-ALTER TABLE public.indicadores_360_chaves
-  ADD COLUMN IF NOT EXISTS ultimo_acesso_em timestamptz;
 
 COMMENT ON COLUMN public.indicadores_360_chaves.ultimo_acesso_em IS
   'Ultima chamada aceita da porta indicadores-360 com esta chave (E338).';
