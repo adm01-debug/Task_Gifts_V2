@@ -56,7 +56,9 @@ async function esperarHome(page: import("@playwright/test").Page): Promise<void>
  * um zero a esquerda do numero (nunca dois, que ja seria outro valor).
  */
 function grafiasDoNumero(i: number): RegExp {
-  if (i <= 0) return /$^/;
+  // Zero na tela aparece como "0" (formatNumber(0)): o `0*` do regex de baixo nunca casa,
+  // porque exige um digito depois. Aceita "0" ou "00" no lugar do zero.
+  if (i <= 0) return /(^|[^0-9])0+(?=$|[^0-9])/;
   const inteiro = String(i);
   const comMilhar = inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, "[.\u00a0\u202f]?");
   return new RegExp(`(^|[^0-9.,])0*(?:${comMilhar})(?=$|[^0-9.,])`);
