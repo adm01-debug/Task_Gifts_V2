@@ -280,7 +280,7 @@
   },
   "src/components/admin/DepartmentsManager.tsx": {
     "no-restricted-syntax": {
-      "count": 5
+      "count": 3
     }
   },
   "src/components/admin/DevelopmentPlanManager.tsx": {
