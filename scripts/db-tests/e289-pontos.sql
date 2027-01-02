@@ -430,9 +430,8 @@ BEGIN
 END
 $semregra$;
 -- 11) fora_do_limite: a config recusa valor acima do teto; nada paga acima de 10000.
--- (a config tem check proprio: xp_padrao e coins_padrao entre 1 e 10000; o chamador
---  nunca consegue gravar valor que force o ramo fora_do_limite - a garantia fica na
---  constraint, nao no codigo da funcao)
+-- (a config tem check proprio em xp_padrao e coins_padrao; o bonus de antecipacao
+--  ainda pode passar do teto - ver o caso 21)
 DO $foralimite$
 DECLARE
   v_ok int;

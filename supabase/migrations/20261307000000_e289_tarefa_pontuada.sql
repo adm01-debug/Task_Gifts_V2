@@ -409,11 +409,13 @@ BEGIN
 
       -- O valor pago fica na linha: `economy_reward_source('external_task')`
       -- le daqui, entao o cliente nunca decide quanto entra.
+      -- E289: a coluna tem teto proprio; acima dele quem responde e o ramo
+      -- `fora_do_limite` abaixo, que zera e nao paga.
       UPDATE public.external_tasks et
          SET status = 'done',
              completed_at = COALESCE(NULLIF(p_dados ->> 'concluida_em', '')::timestamptz, now()),
-             xp_reward = v_xp,
-             coin_reward = v_coins,
+             xp_reward = LEAST(v_xp, 10000),
+             coin_reward = LEAST(v_coins, 10000),
              user_id = v_user,
              assignee_user_id = COALESCE(et.assignee_user_id, v_user),
              tarefa_dono_id = v_dono,

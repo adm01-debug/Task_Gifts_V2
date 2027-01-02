@@ -58,7 +58,16 @@ export const TarefaEventoRequestSchema = z.object({
 export const TarefaEventoResponseSchema = z.object({
   ok: z.literal(true),
   aplicado: z.boolean(),
-  motivo: z.enum(["aplicado", "repetido", "fora_de_ordem", "ignorado"]),
+  motivo: z.enum([
+    "aplicado",
+    "repetido",
+    "fora_de_ordem",
+    "ignorado",
+    "origem_propria",
+    "sem_responsavel",
+    "sem_regra",
+    "fora_do_limite",
+  ]),
   tipo: TarefaEventoTipoSchema,
   tarefa_dono_id: uuid.optional(),
   versao_dono: z.number().int().min(1).optional(),
