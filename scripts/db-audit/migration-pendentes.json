@@ -3,7 +3,6 @@
   "_quando_adicionar": "Ao abrir PR com CREATE TABLE nova (DDL de producao, regra 8) cujo merge ainda depende de autorizacao do dono. A tabela entra aqui para o CI medir o resto do drift, e sai na mesma PR que aplica a migration.",
   "_formato": "chave = schema.tabela (minusculo, como no catalogo); valor = motivo legivel + referencia da branch/PR",
   "tabelas": {
-    "public.liberacoes_de_banco": "trilha permanente de liberacoes de banco; migration 20261302100000_registro_liberacoes_de_banco.sql; PR #1242",
     "public.tarefa_pontuada": "registro de ponto por tarefa concluida em outro sistema (E289); migration 20261307000000_e289_tarefa_pontuada.sql; PR #1326"
   }
 }

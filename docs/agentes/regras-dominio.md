@@ -10,6 +10,7 @@ percorra o caminho inteiro: rota em `src/App.tsx` → entrada na UI → hook/ser
 deployada → tabela existente com RLS. Casos já confirmados:
 
 - **Bitrix24 não existe mais (removido em 2026-12-21, RB-190).** As edges `bitrix24-oauth`/`bitrix24-api`/`bitrix24-webhook` saíram na PR #54; o resíduo que sobrava — `createBitrixTaskScore`/`getBitrixTaskScore` em `src/services/positionsService.ts`, os tipos `Bitrix*` de `src/types/charts.ts`, as colunas `bitrix_task_id`/`bitrix_metadata` de `task_scores` e as três tabelas `bitrix24_*` vazias — saiu pela migration `20261300700000`. Tarefa externa pontuada = kit `promo-tarefas` (`tarefa-eventos` → `aplicar_evento_tarefa` → `external_tasks` com `external_system`/`tarefa_dono_id`); mensagem entre sistemas = `zapp-mensagens-canal`. Não reconstrua nada de Bitrix; qualquer coisa de Bitrix aqui é regressão.
+- **Tarefa é do sistema de origem (E289).** O Task Gifts só mostra e soma pontos: nenhuma tela cria, edita ou conclui tarefa. `tarefa_pontuada` guarda a referência do ponto (sem título, descrição ou prazo); leitura por `minhas_tarefas_pontuadas` / `tarefas_pontuadas_do_time`. Conclusão sem vínculo paga na reemissão depois do vínculo; conclusão sem regra não paga retroativo.
 - **Allowlist/kill-switch de edge.** `VITE_DEPLOYED_EDGE_FUNCTIONS` e
   `localStorage["edge-skills:disabled"]` desligam chamadas **sem nenhum sinal** — nem request, nem log.
   Detalhe em `docs/agentes/edge-functions.md`.

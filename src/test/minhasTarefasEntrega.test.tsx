@@ -1,19 +1,11 @@
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import MinhasTarefas from "@/pages/MinhasTarefas";
 
-beforeAll(() => {
-  Element.prototype.hasPointerCapture = () => false;
-  Element.prototype.setPointerCapture = () => undefined;
-  Element.prototype.releasePointerCapture = () => undefined;
-  Element.prototype.scrollIntoView = () => undefined;
-});
-
-const entregar = vi.hoisted(() => vi.fn());
 const tarefas = vi.hoisted(() => ({ lista: [] as Record<string, unknown>[] }));
+const pontos = vi.hoisted(() => ({ lista: [] as Record<string, unknown>[] }));
 
 vi.mock("@/components/navigation", () => ({
   PageShell: ({ children, title }: { children: ReactNode; title: string }) => (
@@ -28,14 +20,12 @@ vi.mock("@/hooks/useAuth", () => ({
   useAuth: () => ({ user: { id: "u1" } }),
 }));
 
-vi.mock("@/hooks/useExternalTasks", () => ({
-  useMinhasTarefasExternas: () => ({ data: [], isLoading: false, isError: false, refetch: vi.fn() }),
-  useConcluirTarefaExterna: () => ({ mutate: vi.fn(), isPending: false }),
+vi.mock("@/hooks/useTarefasPontuadas", () => ({
+  useMinhasTarefasPontuadas: () => ({ data: pontos.lista, isLoading: false, isError: false, refetch: vi.fn() }),
 }));
 
 vi.mock("@/hooks/usePositions", () => ({
   useMyTaskScores: () => ({ data: tarefas.lista, isLoading: false, isError: false, refetch: vi.fn() }),
-  useCompleteTaskScore: () => ({ mutate: entregar, isPending: false }),
   useTaskPenalties: () => ({ data: [] }),
   useUserTaskStats: () => ({
     data: { total: 1, completed: 0, on_time: 0, late: 0, rework: 0, pending: 1, total_xp_earned: 0, total_xp_penalty: 0, total_coins: 0 },
@@ -68,29 +58,46 @@ function montar() {
   );
 }
 
-describe("Minhas tarefas — entrega pelo colaborador", () => {
-  it("entrega a tarefa pendente informando o status escolhido", async () => {
+const ponto = (overrides: Record<string, unknown> = {}) => ({
+  id: "p1",
+  origem: "promo-tarefas",
+  tarefa_id: "x1",
+  concluida_em: "2026-12-20T18:00:00.000Z",
+  xp: 55,
+  coins: 25,
+  resultado: "pontuado",
+  motivo: null,
+  estornada: false,
+  ...overrides,
+});
+
+describe("Minhas tarefas — só pontos (E289)", () => {
+  it("não oferece criar, editar nem concluir tarefa, mesmo com tarefa pendente", () => {
     tarefas.lista = [tarefa()];
-    const user = userEvent.setup();
+    pontos.lista = [];
     montar();
-
-    expect(screen.getByText("Fechar relatório mensal")).toBeTruthy();
-    await user.click(screen.getByRole("button", { name: "Entregar tarefa" }));
-    await user.click(await screen.findByRole("menuitem", { name: "Entreguei no prazo" }));
-
-    expect(entregar).toHaveBeenCalledWith({ taskScoreId: "t1", status: "on_time" });
+    expect(screen.getByText("Fechar relatório mensal")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /entreg|conclu|criar|nova|atribuir|editar/i })).toBeNull();
   });
 
-  it("mostra o estado vazio quando não há tarefa atribuída", () => {
+  it("mostra os pontos por tarefa concluída, o estorno e o motivo de não pontuar", () => {
     tarefas.lista = [];
+    pontos.lista = [
+      ponto(),
+      ponto({ id: "p2", estornada: true }),
+      ponto({ id: "p3", resultado: "nao_pontuado", motivo: "sem_regra", xp: 0, coins: 0 }),
+    ];
     montar();
-    expect(screen.getByText("Nenhuma tarefa atribuída")).toBeTruthy();
+    expect(screen.getAllByText("+55 XP · +25 moedas")).toHaveLength(2);
+    expect(screen.getByText("Pontuado")).toBeInTheDocument();
+    expect(screen.getByText("Estornado")).toBeInTheDocument();
+    expect(screen.getByText("Sem regra de pontuação")).toBeInTheDocument();
   });
 
-  it("não oferece entrega para tarefa já concluída", () => {
-    tarefas.lista = [tarefa({ status: "late", is_late: true, late_hours: 5, xp_penalty: 10 })];
+  it("mostra o estado vazio quando nada foi concluído", () => {
+    tarefas.lista = [];
+    pontos.lista = [];
     montar();
-    expect(screen.queryByRole("button", { name: "Entregar tarefa" })).toBeNull();
-    expect(screen.getAllByText("Com atraso").length).toBeGreaterThan(0);
+    expect(screen.getByText("Nenhuma tarefa pontuada ainda")).toBeInTheDocument();
   });
 });

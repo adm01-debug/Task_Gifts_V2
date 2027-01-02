@@ -36,14 +36,12 @@ vi.mock("@/components/navigation/PageContainer", () => ({
 
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: "u1" } }) }));
 
-vi.mock("@/hooks/useExternalTasks", () => ({
-  useMinhasTarefasExternas: () => ({ data: [], isLoading: false, isError: false, refetch: vi.fn() }),
-  useConcluirTarefaExterna: () => ({ mutate: vi.fn(), isPending: false }),
+vi.mock("@/hooks/useTarefasPontuadas", () => ({
+  useMinhasTarefasPontuadas: () => ({ data: [], isLoading: false, isError: false, refetch: vi.fn() }),
 }));
 
 vi.mock("@/hooks/usePositions", () => ({
   useMyTaskScores: () => ({ data: tarefas.lista, isLoading: false, isError: false, refetch: vi.fn() }),
-  useCompleteTaskScore: () => ({ mutate: vi.fn(), isPending: false }),
   useTaskPenalties: () => ({ data: [] }),
   useUserTaskStats: () => ({
     data: { total: 1, completed: 0, on_time: 0, late: 0, rework: 0, pending: 1, total_xp_earned: 0, total_xp_penalty: 0, total_coins: 0 },

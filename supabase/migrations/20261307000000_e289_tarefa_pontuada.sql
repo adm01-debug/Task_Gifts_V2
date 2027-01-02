@@ -148,7 +148,14 @@ BEGIN
   -- Trava 1: reentrega do mesmo evento nao aplica nada.
   INSERT INTO public.evento_inbox AS ei (evento_id, tipo, origem, ocorrido_em, ids, dados)
   VALUES (p_evento_id, p_tipo, p_origem, p_ocorrido_em,
-          COALESCE(p_ids, '{}'::jsonb), COALESCE(p_dados, '{}'::jsonb))
+          COALESCE(p_ids, '{}'::jsonb),
+          -- E289: so os campos que pontuam. Titulo, descricao, prazo e qualquer
+          -- outro conteudo da tarefa nao sao guardados.
+          (SELECT COALESCE(jsonb_object_agg(d.key, d.value), '{}'::jsonb)
+             FROM jsonb_each(COALESCE(p_dados, '{}'::jsonb)) d
+            WHERE d.key IN ('versao_dono', 'sistema_dono', 'origem', 'tipo', 'concluida_em',
+                            'atraso_horas_uteis', 'dias_uteis_atraso', 'dia',
+                            'responsavel_colaborador_id')))
   ON CONFLICT (evento_id) DO NOTHING;
   GET DIAGNOSTICS v_ja = ROW_COUNT;
   IF v_ja = 0 THEN
@@ -207,8 +214,9 @@ BEGIN
 
   v_origem_tarefa := NULLIF(p_dados ->> 'origem', '');
   v_sistema := COALESCE(NULLIF(p_dados ->> 'sistema_dono', ''), NULLIF(p_origem, ''), 'promo-tarefas');
-  v_titulo := COALESCE(NULLIF(p_dados ->> 'titulo', ''), 'Tarefa');
-  v_prazo := NULLIF(p_dados ->> 'prazo', '')::timestamptz;
+  -- E289: a tarefa e do sistema dono; aqui fica um rotulo neutro e sem prazo.
+  v_titulo := 'Tarefa';
+  v_prazo := NULL;
   v_colab := NULLIF(COALESCE(p_ids ->> 'dp_colaborador_id',
                              p_dados ->> 'responsavel_colaborador_id'), '')::uuid;
   v_horas := NULLIF(p_dados ->> 'atraso_horas_uteis', '')::numeric;
@@ -343,10 +351,9 @@ BEGIN
     END IF;
 
     v_pontuada_anterior := NULL;
-    SELECT tp.resultado INTO v_pontuada_anterior
+    SELECT tp.resultado, tp.motivo INTO v_pontuada_resultado_antes, v_pontuada_anterior
       FROM public.tarefa_pontuada tp
      WHERE tp.origem = v_sistema AND tp.tarefa_id = v_task.id::text;
-    v_pontuada_resultado_antes := COALESCE(v_pontuada_anterior, v_pontuada_resultado_antes);
     IF v_origem_efetiva = 'propria' THEN
       UPDATE public.external_tasks et
          SET status = 'done',
@@ -427,7 +434,7 @@ BEGIN
 
       -- E289: dados registrados deste ponto (conclusao, pontos, resultado).
       v_conclusao := COALESCE(NULLIF(p_dados ->> 'concluida_em', '')::timestamptz,
-                              NULLIF(p_dados ->> 'prazo', '')::timestamptz, now());
+                              p_ocorrido_em, now());
 
       -- E289: "sem regra" e nao ter pontuacao definida. Regra = config da
       -- tarefa com pelo menos um valor positivo, e nunca acima do teto de
@@ -472,10 +479,12 @@ BEGIN
         v_grant := NULL;
         v_pontuada_resultado := 'nao_pontuado';
         v_pontuada_motivo := 'fora_do_limite';
-      ELSIF v_pontuada_anterior IS NOT NULL THEN
-        -- E289: ja existe registro do ponto para esta tarefa (ex.: recusa
-        -- anterior por sem_regra/sem_responsavel). Nao credita de novo nem
-        -- apaga o ponto: devolve o registro guardado.
+      ELSIF v_pontuada_anterior IN ('sem_regra', 'fora_do_limite') THEN
+        -- E289: conclusao ja registrada como nao pontuada por falta de regra.
+        -- A reemissao nao paga retroativo: devolve o registro guardado.
+        -- `sem_responsavel` segue adiante (o vinculo feito depois paga) e a
+        -- tarefa reaberta e refeita tambem: `economy_credit` impede pagar duas
+        -- vezes e reativa o lancamento estornado.
         v_grant := NULL;
         v_pontuada_resultado := 'nao_pontuado';
       ELSE
@@ -589,7 +598,15 @@ BEGIN
       COALESCE(v_conclusao, now()), v_pontuada_xp, v_pontuada_coins,
       v_pontuada_resultado, v_pontuada_motivo
     )
-    ON CONFLICT DO NOTHING
+    ON CONFLICT (origem, tarefa_id) DO UPDATE
+      SET evento_id = EXCLUDED.evento_id, user_id = EXCLUDED.user_id,
+          concluida_em = EXCLUDED.concluida_em, xp = EXCLUDED.xp,
+          coins = EXCLUDED.coins, resultado = EXCLUDED.resultado,
+          motivo = EXCLUDED.motivo
+      -- So troca o registro que esperava vinculo, ou o ponto que voltou a valer.
+      WHERE (public.tarefa_pontuada.motivo = 'sem_responsavel' AND EXCLUDED.user_id IS NOT NULL)
+         OR (public.tarefa_pontuada.resultado = 'pontuado' AND EXCLUDED.resultado = 'pontuado'
+             AND NOT COALESCE((v_grant ->> 'already')::boolean, false))
     RETURNING id INTO v_pontuada_id;
     IF v_pontuada_id IS NOT NULL THEN
       v_pontuada_registrou := true;
@@ -706,7 +723,8 @@ RETURNS TABLE (
   coins integer,
   resultado text,
   motivo text,
-  criada_em timestamptz
+  criada_em timestamptz,
+  estornada boolean
 )
 LANGUAGE sql
 STABLE
@@ -714,7 +732,11 @@ SECURITY DEFINER
 SET search_path TO 'public'
 AS $fn$
   SELECT tp.id, tp.evento_id, tp.origem, tp.tarefa_id, tp.tarefa_dono_id,
-         tp.concluida_em, tp.xp, tp.coins, tp.resultado, tp.motivo, tp.criada_em
+         tp.concluida_em, tp.xp, tp.coins, tp.resultado, tp.motivo, tp.criada_em,
+         tp.resultado = 'pontuado' AND NOT EXISTS (
+           SELECT 1 FROM public.economy_grants g
+            WHERE g.user_id = tp.user_id AND g.kind = 'external_task'
+              AND g.source_id = tp.tarefa_id AND g.revoked_at IS NULL AND g.amount > 0)
     FROM public.tarefa_pontuada tp
    WHERE auth.uid() IS NOT NULL
      AND tp.user_id = auth.uid()
@@ -737,7 +759,8 @@ RETURNS TABLE (
   coins integer,
   resultado text,
   motivo text,
-  criada_em timestamptz
+  criada_em timestamptz,
+  estornada boolean
 )
 LANGUAGE plpgsql
 STABLE
@@ -753,7 +776,11 @@ BEGIN
   END IF;
   RETURN QUERY
     SELECT tp.id, tp.evento_id, tp.origem, tp.tarefa_id, tp.user_id,
-           tp.concluida_em, tp.xp, tp.coins, tp.resultado, tp.motivo, tp.criada_em
+           tp.concluida_em, tp.xp, tp.coins, tp.resultado, tp.motivo, tp.criada_em,
+           tp.resultado = 'pontuado' AND NOT EXISTS (
+             SELECT 1 FROM public.economy_grants g
+              WHERE g.user_id = tp.user_id AND g.kind = 'external_task'
+                AND g.source_id = tp.tarefa_id AND g.revoked_at IS NULL AND g.amount > 0)
       FROM public.tarefa_pontuada tp
      ORDER BY tp.concluida_em DESC
      LIMIT LEAST(GREATEST(COALESCE(p_limite, 100), 1), 500);
