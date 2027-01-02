@@ -4,6 +4,10 @@
 \set QUIET on
 \set ON_ERROR_STOP on
 BEGIN;
+-- so para o ensaio nao ficar lento (a transacao e longa); desfeito no ROLLBACK.
+CREATE INDEX ON public.economy_grants (source_id);
+CREATE INDEX ON public.tarefa_pontuada (tarefa_dono_id);
+CREATE INDEX ON public.evento_inbox ((ids ->> 'tarefa_dono_id'));
 DO $prepara$
 BEGIN
   IF to_regclass('auth.users') IS NOT NULL THEN
@@ -49,6 +53,7 @@ DECLARE
   ant_g uuid[]; ant_p uuid[]; ant_t uuid[]; ant_i uuid[]; e text;
 BEGIN
   FOR len IN 1..4 LOOP
+    RAISE NOTICE 'rodando sequencias de % aviso(s)', len;
     FOR n IN 0..(k ^ len)::int - 1 LOOP
       seq := ARRAY[]::text[]; x := n;
       FOR i IN 1..len LOOP seq := seq || s_todos[(x % k) + 1]; x := x / k; END LOOP;
