@@ -407,34 +407,26 @@ BEGIN
     RAISE EXCEPTION 'sem_regra: a tarefa conclui mesmo sem ponto';
   END IF;
 
-  -- E289: reemissao com evento novo depois que a config voltou. O registro ja
-  -- existe (nao_pontuado/sem_regra): a resposta NAO pode vir vazia como antes.
-  -- Nao paga de novo (o registro continua nao_pontuado) e diz que ja pontuou.
+  -- Ponto 1: reemissao com evento novo depois do acerto da regra paga uma vez
+  -- e o registro passa a pontuado.
   UPDATE public.tarefa_pontuacao_config SET xp_padrao = 50, coins_padrao = 25 WHERE id;
-  SELECT xp INTO v_xp_antes FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111';
   v_r := public.aplicar_evento_tarefa(
     'c0000010-0000-0000-0000-000000000002', 'tarefa.concluida', 'promo-tarefas', now(),
     jsonb_build_object('tarefa_dono_id', v_dono, 'dp_colaborador_id', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
     jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 1, 'titulo', 'Sem regra',
                        'tipo', 'regra', 'origem', 'regra', 'concluida_em', now()));
-  IF v_r IS NULL THEN RAISE EXCEPTION 'sem_regra: reemissao devolveu nulo'; END IF;
-  IF (v_r ->> 'pontuada_agora')::boolean IS NOT FALSE THEN RAISE EXCEPTION 'sem_regra: reemissao nao pode gravar de novo: %', v_r; END IF;
-  IF v_r ->> 'resultado' <> 'nao_pontuado' OR v_r ->> 'motivo_pontuacao' <> 'sem_regra' THEN
-    RAISE EXCEPTION 'sem_regra: reemissao mudou o resultado guardado: %', v_r;
+  IF (v_r ->> 'aplicado')::boolean IS NOT TRUE OR (v_r ->> 'pontuou')::boolean IS NOT TRUE
+     OR (v_r ->> 'pontuada_agora')::boolean IS NOT TRUE THEN
+    RAISE EXCEPTION 'sem_regra: reemissao depois do acerto nao pagou: %', v_r;
   END IF;
-  IF (SELECT count(*) FROM public.tarefa_pontuada WHERE tarefa_dono_id = v_dono) <> 1 THEN
-    RAISE EXCEPTION 'sem_regra: reemissao duplicou o registro';
+  IF (SELECT xp FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111') <> v_xp_antes + 55 THEN
+    RAISE EXCEPTION 'sem_regra: saldo errado depois do acerto: %', v_r;
   END IF;
-  -- A reemissao nao credita nem apaga o ponto: o saldo fica igual e a
-  -- resposta diz que nao pontuou, diferente de antes, quando vinha nula.
-  IF (SELECT xp FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111') <> v_xp_antes THEN
-    RAISE EXCEPTION 'sem_regra: reemissao mudou o saldo: %', v_r;
+  SELECT * INTO v_tp FROM public.tarefa_pontuada WHERE tarefa_dono_id = v_dono;
+  IF v_tp.resultado <> 'pontuado' OR v_tp.motivo IS NOT NULL OR v_tp.xp <> 55 OR v_tp.coins <> 25 THEN
+    RAISE EXCEPTION 'sem_regra: registro depois do acerto %', row_to_json(v_tp);
   END IF;
-  IF (v_r ->> 'pontuou')::boolean IS NOT FALSE THEN RAISE EXCEPTION 'sem_regra: reemissao disse que pontuou: %', v_r; END IF;
-  IF (v_r ->> 'xp_earned')::int <> 0 OR (v_r ->> 'coins_earned')::int <> 0 THEN
-    RAISE EXCEPTION 'sem_regra: reemissao nao pontuou mas disse que ganhou pontos: %', v_r;
-  END IF;
-  RAISE NOTICE 'CASO 10 sem_regra OK: nao_pontuado/sem_regra, sem credito, estado e inbox limpos, reemissao responde sem pagar';
+  RAISE NOTICE 'CASO 10 sem_regra OK: sem credito e sem avancar estado; reemissao depois do acerto paga e registra';
 END
 $semregra$;
 -- 11) fora_do_limite: a config recusa valor acima do teto; nada paga acima de 10000.
@@ -795,3 +787,106 @@ BEGIN
   RAISE NOTICE 'CASO 20 refeita OK: saldo apos concluida/reaberta/concluida/repetida = %', v_xp;
 END
 $refeita$;
+
+-- 21) Ponto 1, fora_do_limite (teto de 10000 mais o bonus): nao avanca estado e
+-- a reemissao da mesma versao, depois do acerto, paga.
+DO $acimadoteto$
+DECLARE
+  v_dono uuid := 'd0000021-0000-0000-0000-000000000001';
+  v_ids jsonb := jsonb_build_object('tarefa_dono_id', v_dono, 'dp_colaborador_id', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa');
+  v_dados jsonb := jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 1, 'origem', 'regra');
+  v_r jsonb;
+  v_base int;
+BEGIN
+  SELECT xp INTO v_base FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111';
+  UPDATE public.tarefa_pontuacao_config SET xp_padrao = 10000 WHERE id;
+  v_r := public.aplicar_evento_tarefa('c0000021-0000-0000-0000-000000000001', 'tarefa.concluida',
+    'promo-tarefas', now(), v_ids, v_dados);
+  IF (v_r ->> 'aplicado')::boolean IS NOT FALSE OR v_r ->> 'motivo' <> 'fora_do_limite' THEN
+    RAISE EXCEPTION 'acima do teto: %', v_r;
+  END IF;
+  IF EXISTS (SELECT 1 FROM public.tarefa_evento_estado WHERE tarefa_dono_id = v_dono) THEN
+    RAISE EXCEPTION 'acima do teto: estado nao deveria avancar';
+  END IF;
+  UPDATE public.tarefa_pontuacao_config SET xp_padrao = 50 WHERE id;
+  v_r := public.aplicar_evento_tarefa('c0000021-0000-0000-0000-000000000002', 'tarefa.concluida',
+    'promo-tarefas', now(), v_ids, v_dados);
+  IF (v_r ->> 'pontuou')::boolean IS NOT TRUE OR v_r ->> 'resultado' <> 'pontuado' THEN
+    RAISE EXCEPTION 'acima do teto: reemissao nao pagou: %', v_r;
+  END IF;
+  IF (SELECT xp FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111') <> v_base + 55 THEN
+    RAISE EXCEPTION 'acima do teto: saldo errado: %', v_r;
+  END IF;
+  RAISE NOTICE 'CASO 21 fora_do_limite OK: sem estado; reemissao depois do acerto paga 55';
+END
+$acimadoteto$;
+
+-- 22) Ponto 2: registro nao_pontuado/origem_propria e trocado quando a tarefa e
+-- reaberta e concluida com origem que pontua.
+DO $trocaorigem$
+DECLARE
+  v_dono uuid := 'd0000022-0000-0000-0000-000000000001';
+  v_ids jsonb := jsonb_build_object('tarefa_dono_id', v_dono, 'dp_colaborador_id', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa');
+  v_r jsonb;
+BEGIN
+  PERFORM public.aplicar_evento_tarefa('c0000022-0000-0000-0000-000000000001', 'tarefa.concluida',
+    'promo-tarefas', now(), v_ids, jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 1));
+  IF (SELECT motivo FROM public.tarefa_pontuada WHERE tarefa_dono_id = v_dono) IS DISTINCT FROM 'origem_propria' THEN
+    RAISE EXCEPTION 'troca origem: registro inicial errado';
+  END IF;
+  PERFORM public.aplicar_evento_tarefa('c0000022-0000-0000-0000-000000000002', 'tarefa.reaberta',
+    'promo-tarefas', now(), v_ids, jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 2));
+  v_r := public.aplicar_evento_tarefa('c0000022-0000-0000-0000-000000000003', 'tarefa.concluida',
+    'promo-tarefas', now(), v_ids,
+    jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 3, 'origem', 'regra'));
+  IF (v_r ->> 'pontuou')::boolean IS NOT TRUE OR (v_r ->> 'pontuada_agora')::boolean IS NOT TRUE THEN
+    RAISE EXCEPTION 'troca origem: resposta %', v_r;
+  END IF;
+  IF (SELECT count(*) FROM public.tarefa_pontuada
+       WHERE tarefa_dono_id = v_dono AND resultado = 'pontuado' AND motivo IS NULL AND xp = 55 AND coins = 25) <> 1 THEN
+    RAISE EXCEPTION 'troca origem: registro continua nao pontuado';
+  END IF;
+  RAISE NOTICE 'CASO 22 troca de registro OK: origem_propria -> pontuado 55/25';
+END
+$trocaorigem$;
+
+-- 23) Ponto 3: tarefa.criada em linha que ja existe nao apaga o titulo.
+DO $titulo$
+DECLARE
+  v_dono uuid := 'd0000023-0000-0000-0000-000000000001';
+  v_ids jsonb := jsonb_build_object('tarefa_dono_id', v_dono, 'dp_colaborador_id', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa');
+BEGIN
+  PERFORM public.aplicar_evento_tarefa('c0000023-0000-0000-0000-000000000001', 'tarefa.criada',
+    'promo-tarefas', now(), v_ids, jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 1));
+  UPDATE public.external_tasks SET title = 'Titulo real' WHERE tarefa_dono_id = v_dono;
+  PERFORM public.aplicar_evento_tarefa('c0000023-0000-0000-0000-000000000002', 'tarefa.criada',
+    'promo-tarefas', now(), v_ids, jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 2));
+  IF (SELECT title FROM public.external_tasks WHERE tarefa_dono_id = v_dono) <> 'Titulo real' THEN
+    RAISE EXCEPTION 'titulo: tarefa.criada apagou o titulo';
+  END IF;
+  RAISE NOTICE 'CASO 23 titulo preservado OK';
+END
+$titulo$;
+
+-- 24) Ponto 4: o desfazer aborta com registro so nao_pontuado e sem lancamento.
+-- Tudo dentro de uma transacao que volta atras.
+BEGIN;
+DELETE FROM public.economy_grants WHERE kind = 'external_task';
+DELETE FROM public.tarefa_pontuada WHERE resultado = 'pontuado';
+SELECT count(*) > 0 AS ha_registro FROM public.tarefa_pontuada \gset
+SAVEPOINT antes_do_desfazer;
+\set ON_ERROR_STOP off
+\ir ../../supabase/rollbacks/20261307000000_e289_tarefa_pontuada.down.sql
+\set desfazer_abortou :ERROR
+ROLLBACK TO SAVEPOINT antes_do_desfazer;
+ROLLBACK;
+\set ON_ERROR_STOP on
+\if :ha_registro
+\else
+  DO $$ BEGIN RAISE EXCEPTION 'desfazer: sem registro nao_pontuado para provar a guarda'; END $$;
+\endif
+\if :desfazer_abortou
+  \echo 'CASO 24 desfazer OK: abortou e preservou os registros nao pontuados'
+\else
+  DO $$ BEGIN RAISE EXCEPTION 'desfazer: apagou registros nao pontuados'; END $$;
+\endif

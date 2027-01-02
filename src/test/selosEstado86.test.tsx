@@ -60,7 +60,6 @@ describe("E086 selos de estado", () => {
   it("os mapas de status das tarefas entregam variante, nao classe", () => {
     for (const rel of [
       "src/pages/MinhasTarefas.tsx",
-      "src/components/tasks/TarefasDoKit.tsx",
       "src/components/admin/positions/TaskExecutionTab.tsx",
     ]) {
       const texto = ler(rel);

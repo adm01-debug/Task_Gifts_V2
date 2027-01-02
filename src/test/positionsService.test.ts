@@ -215,19 +215,9 @@ describe("positionsService — pontuações de tarefa", () => {
     expect(h.ops("task_scores", "eq").map((x: any) => x.args)).toEqual([["user_id", "u1"], ["status", "late"]]);
   });
 
-  it("concluir tarefa usa a RPC com o id e a situação", async () => {
-    h.ler("rpc:complete_task_score", { data: { success: true, xp_earned: 50 } });
-
-    const r = await positionsService.completeTaskScore("ts1", "on_time");
-
-    expect(h.state.rpc[0]).toEqual({ nome: "complete_task_score", args: { p_task_score_id: "ts1", p_status: "on_time" } });
-    expect(r).toMatchObject({ success: true, xp_earned: 50 });
-  });
-
-  it("erro na RPC de conclusão propaga", async () => {
-    h.ler("rpc:complete_task_score", { error: { message: "x" } });
-
-    await expect(positionsService.completeTaskScore("ts1", "late")).rejects.toEqual({ message: "x" });
+  it("o serviço não cria nem conclui tarefa (E289)", () => {
+    expect(positionsService).not.toHaveProperty("createTaskScore");
+    expect(positionsService).not.toHaveProperty("completeTaskScore");
   });
 });
 

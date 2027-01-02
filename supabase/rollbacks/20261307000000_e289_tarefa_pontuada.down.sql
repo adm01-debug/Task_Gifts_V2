@@ -6,7 +6,7 @@
 --
 -- Os pontos JA lancados ficam como estao: sao `economy_grants` + `profiles`,
 -- e nenhum ponto foi apagado nem recalculado aqui. A tabela de registro e
--- removida; se ela estiver desligada e houver ponto lancado, a guarda abaixo
+-- removida; se ela tiver qualquer registro, pontuado ou nao, a guarda abaixo
 -- aborta e pede decisao em vez de apagar a trilha.
 --
 -- Idempotente. Quem executa usa:
@@ -24,7 +24,7 @@ BEGIN
   SELECT count(*) INTO v_pontos
     FROM public.economy_grants g
    WHERE g.kind = 'external_task';
-  IF v_registros > 0 AND v_pontos > 0 THEN
+  IF v_registros > 0 THEN
     RAISE EXCEPTION 'tarefa_pontuada tem % registro(s) e ha % ponto(s) de tarefa lancado(s): exporte o registro antes de desfazer (nenhum ponto e apagado por esta rotina).', v_registros, v_pontos;
   END IF;
 END;
