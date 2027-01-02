@@ -110,3 +110,15 @@
   teste: aviso-de-clima.sql
   migrations:
     - 20261304094000_aviso_de_clima_abre_a_pesquisa.sql
+
+# E338 pela ordem real de producao: a da porta cria tabela e funcao; a de gestao
+# acrescenta `ultimo_acesso_em` e regrava a funcao para marcar o uso. Sem a
+# segunda, a prova do `ultimo_acesso_em` nao fecha.
+- esquema: esquema-porta-360.sql
+  teste: porta-indicadores-360.sql
+  antes:
+    - 20261301100000_exclusao_logica_com_trilha.sql
+    - 20261303090000_trilha_nas_tabelas_tecnicas.sql
+  migrations:
+    - 20261302110000_porta_indicadores_360_gifts.sql
+    - 20261230140000_gestao_chaves_indicadores_360.sql
