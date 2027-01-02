@@ -52,6 +52,7 @@ vi.mock("@/hooks/usePositions", () => ({
 }));
 
 import { DepartmentsManager } from "@/components/admin/DepartmentsManager";
+import { formatDate } from "@/lib/format";
 
 describe("etapa E237: departamentos são espelho do Departamento Pessoal", () => {
   it("mostra a origem e a última atualização vindas do DP", () => {
@@ -63,7 +64,9 @@ describe("etapa E237: departamentos são espelho do Departamento Pessoal", () =>
     );
 
     expect(screen.getByText("Origem: Departamento Pessoal")).toBeInTheDocument();
-    expect(screen.getByText(/^Última atualização: 04\/12\/2026, 0[78]:00$/)).toBeInTheDocument();
+    // formatDate formata no fuso local (como a tela); o CI roda em UTC, então a expectativa
+    // deriva do mesmo formatador em vez de fixar o horário de Brasília.
+    expect(screen.getByText(`Última atualização: ${formatDate("2026-12-04T10:00:00.000Z", "datetime")}`)).toBeInTheDocument();
   });
 
   it("não oferece criar, editar nem excluir departamento", () => {
