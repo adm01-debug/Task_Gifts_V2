@@ -1,35 +1,25 @@
 import { useState, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Building2, Plus, Pencil, Trash2, Users, ChevronDown, ChevronUp, Crown } from "lucide-react";
+import { Building2, Users, ChevronDown, ChevronUp, Crown, RefreshCcw, Database } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { toast } from "sonner";
-import { useDepartments, useCreateDepartment, useUpdateDepartment, useDeleteDepartment } from "@/hooks/useDepartments";
+import { useDepartments } from "@/hooks/useDepartments";
 import { useProfiles } from "@/hooks/useProfiles";
 import { useAllTeamMembers, useAssignDepartment, useRemoveDepartmentMember, useSetDepartmentManager } from "@/hooks/useAdminUsers";
-import type { Department } from "@/services/departmentsService";
+import { useDpEspelhoRetrato } from "@/hooks/useDpEspelhoRetrato";
 import { DepartmentMembersList } from "./departments/DepartmentMembersList";
-import { DepartmentFormDialog, DeleteConfirmDialog, AddMemberDialog } from "./departments/DepartmentDialogs";
+import { AddMemberDialog } from "./departments/DepartmentDialogs";
 import { EmptyState } from "@/components/ui/empty-state";
-import { departmentSchema } from "@/lib/validations";
+import { formatDate } from "@/lib/format";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 
-interface DepartmentFormData {
-  name: string;
-  description: string;
-  color: string;
-}
-
-const emptyForm: DepartmentFormData = { name: "", description: "", color: "#6366f1" };
 
 export function DepartmentsManager() {
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [editingDept, setEditingDept] = useState<Department | null>(null);
-  const [deleteConfirm, setDeleteConfirm] = useState<Department | null>(null);
-  const [formData, setFormData] = useState<DepartmentFormData>(emptyForm);
+
   const [expandedDepts, setExpandedDepts] = useState<Set<string>>(new Set());
   const [addMemberDialog, setAddMemberDialog] = useState<string | null>(null);
   const [selectedUserId, setSelectedUserId] = useState<string>("");
@@ -37,12 +27,12 @@ export function DepartmentsManager() {
   const [membroARemover, setMembroARemover] = useState<{ memberId: string; descricao: string } | null>(null);
   const [togglingManagerIds, setTogglingManagerIds] = useState<Set<string>>(new Set());
 
+  const { data: espelho, isLoading: carregandoEspelho } = useDpEspelhoRetrato();
+
   const { data: departments, isLoading } = useDepartments();
   const { data: profiles } = useProfiles();
   const { data: allTeamMembers } = useAllTeamMembers();
-  const createDept = useCreateDepartment();
-  const updateDept = useUpdateDepartment();
-  const deleteDept = useDeleteDepartment();
+
   const assignDepartment = useAssignDepartment();
   const removeMember = useRemoveDepartmentMember();
   const setManager = useSetDepartmentManager();
@@ -58,28 +48,6 @@ export function DepartmentsManager() {
     return map;
   }, [allTeamMembers, profiles]);
 
-  const handleCreate = () => { setEditingDept(null); setFormData(emptyForm); setDialogOpen(true); };
-  const handleEdit = (dept: Department) => { setEditingDept(dept); setFormData({ name: dept.name, description: dept.description || "", color: dept.color || "#6366f1" }); setDialogOpen(true); };
-
-  const handleSave = async () => {
-    const parsed = departmentSchema.safeParse(formData);
-    if (!parsed.success) {
-      toast.error(parsed.error.issues[0]?.message ?? "Dados inválidos");
-      return;
-    }
-    const dados = parsed.data;
-    try {
-      if (editingDept) { await updateDept.mutateAsync({ id: editingDept.id, updates: dados }); toast.success("Departamento atualizado"); }
-      else { await createDept.mutateAsync(dados); toast.success("Departamento criado"); }
-      setDialogOpen(false);
-    } catch { toast.error("Erro ao salvar departamento"); }
-  };
-
-  const handleDelete = async () => {
-    if (!deleteConfirm) return;
-    try { await deleteDept.mutateAsync(deleteConfirm.id); toast.success("Departamento excluído"); setDeleteConfirm(null); }
-    catch { toast.error("Erro ao excluir departamento"); }
-  };
 
   const toggleExpanded = (deptId: string) => {
     setExpandedDepts((prev) => { const next = new Set(prev); if (next.has(deptId)) next.delete(deptId); else next.add(deptId); return next; });
@@ -117,13 +85,26 @@ export function DepartmentsManager() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3">
           <Building2 className="w-5 h-5 text-primary" />
           <h2 className="text-lg font-semibold">Departamentos</h2>
           <Badge variant="secondary">{departments?.length || 0}</Badge>
         </div>
-        <Button onClick={handleCreate} className="gap-2"><Plus className="w-4 h-4" />Novo departamento</Button>
+        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+          <Badge variant="outline" className="gap-1 font-normal">
+            <Database className="w-3 h-3" />
+            Origem: Departamento Pessoal
+          </Badge>
+          <span className="inline-flex items-center gap-1">
+            <RefreshCcw className="w-3 h-3" />
+            {carregandoEspelho
+              ? "Verificando última atualização..."
+              : espelho?.atualizado_em
+                ? `Última atualização: ${formatDate(espelho.atualizado_em, "datetime")}`
+                : "Aguardando a primeira atualização do Departamento Pessoal"}
+          </span>
+        </div>
       </div>
 
       <div className="space-y-3">
@@ -153,8 +134,7 @@ export function DepartmentsManager() {
                             <div className="flex items-center gap-2"><Users className="w-4 h-4 text-muted-foreground" /><span className="text-sm text-muted-foreground">{members.length}</span></div>
                             {managers.length > 0 && <Badge variant="outline" className="text-xs gap-1"><Crown className="w-3 h-3 text-warning-strong" />{managers.length} gestor{managers.length > 1 ? "es" : ""}</Badge>}
                             <div className="flex items-center gap-1">
-                              <Button variant="ghost" size="icon" aria-label={`Editar departamento ${dept.name}`} onClick={(e) => { e.stopPropagation(); handleEdit(dept); }}><Pencil className="w-4 h-4" /></Button>
-                              <Button variant="ghost" size="icon" aria-label={`Excluir departamento ${dept.name}`} onClick={(e) => { e.stopPropagation(); setDeleteConfirm(dept); }} className="text-destructive hover:text-destructive"><Trash2 className="w-4 h-4" /></Button>
+
                               {isExpanded ? <ChevronUp className="w-5 h-5 text-muted-foreground" /> : <ChevronDown className="w-5 h-5 text-muted-foreground" />}
                             </div>
                           </div>
@@ -189,16 +169,14 @@ export function DepartmentsManager() {
               <EmptyState
                 icon={Building2}
                 title="Nenhum departamento ainda"
-                description="Crie o primeiro departamento para organizar as equipes e os rankings."
-                action={{ label: "Criar primeiro departamento", onClick: handleCreate }}
+                description="Os departamentos são cadastrados pelo Departamento Pessoal e aparecem aqui assim que a rotina rodar."
               />
             </CardContent>
           </Card>
         )}
       </div>
 
-      <DepartmentFormDialog open={dialogOpen} onOpenChange={setDialogOpen} editingDept={editingDept} formData={formData} setFormData={setFormData} onSave={handleSave} isSaving={createDept.isPending || updateDept.isPending} />
-      <DeleteConfirmDialog department={deleteConfirm} onClose={() => setDeleteConfirm(null)} onDelete={handleDelete} />
+
       <ConfirmDialog
         open={!!membroARemover}
         onOpenChange={(aberto) => { if (!aberto) setMembroARemover(null); }}

@@ -11884,6 +11884,24 @@ export type Database = {
         Args: { p_atraso_id: string; p_grau: string; p_motivo?: string | null }
         Returns: Json
       }
+      dp_espelho_retrato: {
+        Args: Record<string, never>
+        Returns: {
+          origem: string
+          departamentos: number
+          cargos: number
+          cargos_ativos: number
+          colaboradores: number
+          colaboradores_ativos: number
+          atualizado_em: string | null
+          ultima_execucao: {
+            id: number
+            resultado: string
+            concluido_em: string | null
+            erro: string | null
+          } | null
+        }
+      }
       listar_pesos_tarefa: {
         Args: { p_sistema?: string | null }
         Returns: {
