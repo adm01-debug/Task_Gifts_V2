@@ -15,6 +15,7 @@ BEGIN
   DELETE FROM public.user_combos;
   DELETE FROM public.user_power_ups;
   DELETE FROM public.profiles;
+  INSERT INTO public.tarefa_pontuacao_config (id) VALUES (true) ON CONFLICT (id) DO NOTHING;
   UPDATE public.tarefa_pontuacao_config
      SET xp_padrao = 50, coins_padrao = 25, xp_por_hora_util_atraso = 10,
          bonus_antecipacao_percent = 10, percentual_xp_em_atraso = 100,
@@ -23,10 +24,25 @@ BEGIN
 END
 $limpa$;
 
+-- Na estrutura real `profiles.id` aponta para `auth.users` e o cadastro cria o
+-- perfil sozinho: semeia o usuario antes e atualiza o perfil criado.
+DO $usuarios$
+BEGIN
+  IF to_regclass('auth.users') IS NOT NULL THEN
+    INSERT INTO auth.users (id, email) VALUES
+      ('11111111-1111-1111-1111-111111111111', 'ana@promo.test'),
+      ('22222222-2222-2222-2222-222222222222', 'bia@promo.test'),
+      ('33333333-3333-3333-3333-333333333333', 'gestor@promo.test')
+    ON CONFLICT (id) DO NOTHING;
+  END IF;
+END
+$usuarios$;
+
 INSERT INTO public.profiles (id, email, display_name) VALUES
   ('11111111-1111-1111-1111-111111111111', 'ana@promo.test', 'Ana'),
   ('22222222-2222-2222-2222-222222222222', 'bia@promo.test', 'Bia'),
-  ('33333333-3333-3333-3333-333333333333', 'gestor@promo.test', 'Gestor');
+  ('33333333-3333-3333-3333-333333333333', 'gestor@promo.test', 'Gestor')
+ON CONFLICT (id) DO UPDATE SET email = EXCLUDED.email, display_name = EXCLUDED.display_name, xp = 0, coins = 0, quests_completed = 0;
 
 INSERT INTO public.user_roles (user_id, role) VALUES
   ('33333333-3333-3333-3333-333333333333', 'manager');
@@ -653,3 +669,129 @@ BEGIN
   RAISE NOTICE 'CASO 16 limites OK: 1..200 e 1..500, NULL usa padrao, sem sessao nega o time';
 END
 $ciclo$;
+-- 17) conclusao sem vinculo: depois de vincular o colaborador, a reemissao paga
+-- uma vez; a reemissao seguinte nao paga de novo.
+DO $vinculo_depois$
+DECLARE
+  v_dono uuid := 'd0000017-0000-0000-0000-000000000001';
+  v_ids jsonb := jsonb_build_object('tarefa_dono_id', v_dono, 'dp_colaborador_id', 'cccccccc-cccc-cccc-cccc-cccccccccccc');
+  v_dados jsonb := jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 1,
+                                      'origem', 'regra', 'concluida_em', now());
+  v_r jsonb;
+  v_tp public.tarefa_pontuada%ROWTYPE;
+  v_antes int;
+  v_depois int;
+BEGIN
+  v_r := public.aplicar_evento_tarefa('c0000017-0000-0000-0000-000000000001', 'tarefa.concluida',
+                                      'promo-tarefas', now(), v_ids, v_dados);
+  IF v_r ->> 'motivo' <> 'sem_responsavel' THEN RAISE EXCEPTION 'vinculo depois: preparo %', v_r; END IF;
+
+  INSERT INTO public.colaborador_vinculo (dp_colaborador_id, user_id, email, vinculado_por)
+  VALUES ('cccccccc-cccc-cccc-cccc-cccccccccccc', '22222222-2222-2222-2222-222222222222',
+          'bia@promo.test', '33333333-3333-3333-3333-333333333333')
+  ON CONFLICT DO NOTHING;
+  DELETE FROM public.colaborador_vinculo
+   WHERE user_id = '22222222-2222-2222-2222-222222222222'
+     AND dp_colaborador_id <> 'cccccccc-cccc-cccc-cccc-cccccccccccc';
+  INSERT INTO public.colaborador_vinculo (dp_colaborador_id, user_id, email, vinculado_por)
+  VALUES ('cccccccc-cccc-cccc-cccc-cccccccccccc', '22222222-2222-2222-2222-222222222222',
+          'bia@promo.test', '33333333-3333-3333-3333-333333333333')
+  ON CONFLICT DO NOTHING;
+
+  SELECT xp INTO v_antes FROM public.profiles WHERE id = '22222222-2222-2222-2222-222222222222';
+  v_r := public.aplicar_evento_tarefa('c0000017-0000-0000-0000-000000000002', 'tarefa.concluida',
+                                      'promo-tarefas', now(), v_ids, v_dados);
+  SELECT xp INTO v_depois FROM public.profiles WHERE id = '22222222-2222-2222-2222-222222222222';
+  IF v_depois - v_antes <> 55 THEN
+    RAISE EXCEPTION 'vinculo depois: deveria pagar 55, xp %->% resposta %', v_antes, v_depois, v_r;
+  END IF;
+  SELECT * INTO v_tp FROM public.tarefa_pontuada WHERE tarefa_dono_id = v_dono;
+  IF v_tp.resultado <> 'pontuado' OR v_tp.motivo IS NOT NULL OR v_tp.xp <> 55
+     OR v_tp.user_id <> '22222222-2222-2222-2222-222222222222' THEN
+    RAISE EXCEPTION 'vinculo depois: registro %', row_to_json(v_tp);
+  END IF;
+  PERFORM public.aplicar_evento_tarefa('c0000017-0000-0000-0000-000000000003', 'tarefa.concluida',
+                                       'promo-tarefas', now(), v_ids, v_dados);
+  IF (SELECT xp FROM public.profiles WHERE id = '22222222-2222-2222-2222-222222222222') <> v_depois
+     OR (SELECT count(*) FROM public.tarefa_pontuada WHERE tarefa_dono_id = v_dono) <> 1 THEN
+    RAISE EXCEPTION 'vinculo depois: pagou ou registrou duas vezes';
+  END IF;
+  RAISE NOTICE 'CASO 17 vinculo depois OK: Bia xp %->%, um registro, terceira reemissao nao paga', v_antes, v_depois;
+END
+$vinculo_depois$;
+
+-- 18) o conteudo da tarefa nao fica guardado, mesmo que o aviso o traga.
+DO $sem_conteudo$
+DECLARE
+  v_dono uuid := 'd0000018-0000-0000-0000-000000000001';
+  v_ev uuid := 'c0000018-0000-0000-0000-000000000001';
+  v_achado int;
+BEGIN
+  PERFORM public.aplicar_evento_tarefa(v_ev, 'tarefa.concluida', 'promo-tarefas', now(),
+    jsonb_build_object('tarefa_dono_id', v_dono, 'dp_colaborador_id', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
+    jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 1, 'origem', 'regra',
+                       'titulo', 'CONTEUDO-TITULO', 'descricao', 'CONTEUDO-DESCRICAO',
+                       'prazo', now() + interval '1 day', 'concluida_em', now()));
+  SELECT count(*) INTO v_achado FROM (
+    SELECT to_jsonb(t)::text AS linha FROM public.external_tasks t WHERE t.tarefa_dono_id = v_dono
+    UNION ALL SELECT to_jsonb(i)::text FROM public.evento_inbox i WHERE i.evento_id = v_ev
+    UNION ALL SELECT to_jsonb(p)::text FROM public.tarefa_pontuada p WHERE p.tarefa_dono_id = v_dono
+  ) x WHERE x.linha LIKE '%CONTEUDO-%';
+  IF v_achado <> 0 THEN RAISE EXCEPTION 'sem conteudo: % linha(s) guardaram titulo ou descricao', v_achado; END IF;
+  IF (SELECT deadline_at FROM public.external_tasks WHERE tarefa_dono_id = v_dono) IS NOT NULL THEN
+    RAISE EXCEPTION 'sem conteudo: prazo guardado';
+  END IF;
+  RAISE NOTICE 'CASO 18 sem conteudo OK: titulo, descricao e prazo nao ficam no banco';
+END
+$sem_conteudo$;
+
+-- 19) ponto estornado (tarefa reaberta) aparece como estornado na leitura.
+DO $estornada$
+DECLARE
+  v_dono uuid := 'd0000019-0000-0000-0000-000000000001';
+  v_ids jsonb := jsonb_build_object('tarefa_dono_id', v_dono, 'dp_colaborador_id', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa');
+  v_antes boolean;
+  v_depois boolean;
+BEGIN
+  PERFORM public.aplicar_evento_tarefa('c0000019-0000-0000-0000-000000000001', 'tarefa.concluida',
+    'promo-tarefas', now(), v_ids,
+    jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 1, 'origem', 'regra'));
+  PERFORM set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+  PERFORM set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', true);
+  SELECT estornada INTO v_antes FROM public.minhas_tarefas_pontuadas(200) WHERE tarefa_dono_id = v_dono;
+  PERFORM public.aplicar_evento_tarefa('c0000019-0000-0000-0000-000000000002', 'tarefa.reaberta',
+    'promo-tarefas', now(), v_ids,
+    jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', 2, 'origem', 'regra'));
+  SELECT estornada INTO v_depois FROM public.minhas_tarefas_pontuadas(200) WHERE tarefa_dono_id = v_dono;
+  IF v_antes IS NOT FALSE OR v_depois IS NOT TRUE THEN
+    RAISE EXCEPTION 'estornada: antes=% depois=%', v_antes, v_depois;
+  END IF;
+  RAISE NOTICE 'CASO 19 estornada OK: antes=% depois=%', v_antes, v_depois;
+END
+$estornada$;
+
+-- 20) tarefa reaberta e concluida de novo: o ponto volta a valer uma vez so.
+DO $refeita$
+DECLARE
+  v_dono uuid := 'd0000020-0000-0000-0000-000000000001';
+  v_ids jsonb := jsonb_build_object('tarefa_dono_id', v_dono, 'dp_colaborador_id', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa');
+  v_tipo text[] := ARRAY['tarefa.concluida', 'tarefa.reaberta', 'tarefa.concluida', 'tarefa.concluida'];
+  v_versao int[] := ARRAY[1, 2, 3, 3];
+  v_xp int[] := ARRAY[]::int[];
+  v_base int;
+  i int;
+BEGIN
+  SELECT xp INTO v_base FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111';
+  FOR i IN 1..4 LOOP
+    PERFORM public.aplicar_evento_tarefa(('c0000020-0000-0000-0000-00000000000' || i)::uuid,
+      v_tipo[i], 'promo-tarefas', now(), v_ids,
+      jsonb_build_object('sistema_dono', 'promo-tarefas', 'versao_dono', v_versao[i], 'origem', 'regra'));
+    v_xp := v_xp || (SELECT xp - v_base FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111');
+  END LOOP;
+  IF v_xp <> ARRAY[55, 0, 55, 55] THEN RAISE EXCEPTION 'refeita: saldo apos cada evento %', v_xp; END IF;
+  IF (SELECT count(*) FROM public.tarefa_pontuada WHERE tarefa_dono_id = v_dono AND resultado = 'pontuado' AND xp = 55) <> 1 THEN
+    RAISE EXCEPTION 'refeita: registro errado';
+  END IF;
+  RAISE NOTICE 'CASO 20 refeita OK: saldo apos concluida/reaberta/concluida/repetida = %', v_xp;
+END
+$refeita$;

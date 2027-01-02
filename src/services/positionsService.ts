@@ -1,7 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { usuarioDaSessao } from "@/lib/authSessao";
-import { registrarDanoNoChefao } from "./bossBattleService";
 
 type PositionInsert = Database["public"]["Tables"]["positions"]["Insert"];
 type TaskTemplateInsert = Database["public"]["Tables"]["position_task_templates"]["Insert"];
@@ -300,39 +299,6 @@ export const positionsService = {
     if (!user) return [];
     
     return this.getTaskScores(user.id);
-  },
-
-  async createTaskScore(taskScore: Partial<TaskScore>): Promise<TaskScore> {
-    const insertData: TaskScoreInsert = {
-      user_id: taskScore.user_id || "",
-      task_template_id: taskScore.task_template_id,
-      title: taskScore.title || "",
-      description: taskScore.description,
-      deadline_at: taskScore.deadline_at,
-      source: taskScore.source,
-    };
-    const { data, error } = await supabase
-      .from("task_scores")
-      .insert(insertData)
-      .select()
-      .single();
-    if (error) throw error;
-    return data as TaskScore;
-  },
-
-  async completeTaskScore(taskScoreId: string, status: 'on_time' | 'late' | 'rejected' | 'rework'): Promise<{ success: boolean; xp_earned?: number; coins_earned?: number; xp_penalty?: number }> {
-    const { data, error } = await supabase.rpc("complete_task_score", {
-      p_task_score_id: taskScoreId, 
-      p_status: status 
-    });
-    
-    if (error) throw error;
-    // Chefao departamental: tarefa entregue e uma das fontes de dano; recusa
-    // e retrabalho nao golpeiam o chefe.
-    if (status === 'on_time' || status === 'late') {
-      void registrarDanoNoChefao({ source: 'task_score', sourceId: taskScoreId });
-    }
-     return data as unknown as { success: boolean; xp_earned?: number; coins_earned?: number; xp_penalty?: number };
   },
 
   // === PENALTIES ===
