@@ -867,6 +867,71 @@ BEGIN
 END
 $titulo$;
 
+-- 25) Ponto ja estornado e nova conclusao recusada: responde sem_regra, nao diz
+-- que pontuou, e a reemissao depois do acerto paga. Aviso antigo segue recusado.
+DO $estornada_recusada$
+DECLARE
+  v_dono uuid := 'd0000025-0000-0000-0000-000000000001';
+  v_ids jsonb := jsonb_build_object('tarefa_dono_id', v_dono, 'dp_colaborador_id', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa');
+  v_dados jsonb := jsonb_build_object('sistema_dono', 'promo-tarefas', 'origem', 'regra');
+  v_r jsonb;
+  v_base int;
+BEGIN
+  SELECT xp INTO v_base FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111';
+  PERFORM public.aplicar_evento_tarefa('c0000025-0000-0000-0000-000000000001', 'tarefa.concluida',
+    'promo-tarefas', now(), v_ids, v_dados || '{"versao_dono":1}');
+  PERFORM public.aplicar_evento_tarefa('c0000025-0000-0000-0000-000000000002', 'tarefa.reaberta',
+    'promo-tarefas', now(), v_ids, v_dados || '{"versao_dono":2}');
+  UPDATE public.tarefa_pontuacao_config SET xp_padrao = 0, coins_padrao = 0 WHERE id;
+  v_r := public.aplicar_evento_tarefa('c0000025-0000-0000-0000-000000000003', 'tarefa.concluida',
+    'promo-tarefas', now(), v_ids, v_dados || '{"versao_dono":3}');
+  IF (v_r ->> 'aplicado')::boolean IS NOT FALSE OR v_r ->> 'motivo' <> 'sem_regra'
+     OR (v_r ->> 'pontuou')::boolean IS NOT FALSE THEN
+    RAISE EXCEPTION 'estornada e recusada: %', v_r;
+  END IF;
+  IF (SELECT count(*) FROM public.tarefa_pontuada
+       WHERE tarefa_dono_id = v_dono AND resultado = 'nao_pontuado' AND motivo = 'sem_regra') <> 1 THEN
+    RAISE EXCEPTION 'estornada e recusada: registro continua pontuado';
+  END IF;
+  UPDATE public.tarefa_pontuacao_config SET xp_padrao = 50, coins_padrao = 25 WHERE id;
+  v_r := public.aplicar_evento_tarefa('c0000025-0000-0000-0000-000000000004', 'tarefa.concluida',
+    'promo-tarefas', now(), v_ids, v_dados || '{"versao_dono":1}');
+  IF v_r ->> 'motivo' <> 'fora_de_ordem' THEN
+    RAISE EXCEPTION 'estornada e recusada: aviso antigo aceito: %', v_r;
+  END IF;
+  v_r := public.aplicar_evento_tarefa('c0000025-0000-0000-0000-000000000005', 'tarefa.concluida',
+    'promo-tarefas', now(), v_ids, v_dados || '{"versao_dono":3}');
+  IF (v_r ->> 'pontuou')::boolean IS NOT TRUE OR (v_r ->> 'xp_earned')::int <> 55
+     OR (SELECT xp FROM public.profiles WHERE id = '11111111-1111-1111-1111-111111111111') <> v_base + 55 THEN
+    RAISE EXCEPTION 'estornada e recusada: reemissao nao pagou: %', v_r;
+  END IF;
+  RAISE NOTICE 'CASO 25 estornada e recusada OK: sem_regra, aviso antigo recusado, reemissao paga 55';
+END
+$estornada_recusada$;
+
+-- 26) Atraso com percentuais zerados nao paga: nao pode ficar como pontuado.
+DO $atraso_zerado$
+DECLARE
+  v_dono uuid := 'd0000026-0000-0000-0000-000000000001';
+  v_r jsonb;
+BEGIN
+  UPDATE public.tarefa_pontuacao_config
+     SET percentual_xp_em_atraso = 0, percentual_moedas_em_atraso = 0 WHERE id;
+  v_r := public.aplicar_evento_tarefa('c0000026-0000-0000-0000-000000000001', 'tarefa.concluida',
+    'promo-tarefas', now(),
+    jsonb_build_object('tarefa_dono_id', v_dono, 'dp_colaborador_id', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
+    jsonb_build_object('sistema_dono', 'promo-tarefas', 'origem', 'regra', 'versao_dono', 1,
+                       'atraso_horas_uteis', 3));
+  UPDATE public.tarefa_pontuacao_config
+     SET percentual_xp_em_atraso = 100, percentual_moedas_em_atraso = 50 WHERE id;
+  IF v_r ->> 'motivo' <> 'sem_regra' OR (v_r ->> 'pontuou')::boolean IS NOT FALSE
+     OR EXISTS (SELECT 1 FROM public.tarefa_pontuada WHERE tarefa_dono_id = v_dono AND resultado = 'pontuado') THEN
+    RAISE EXCEPTION 'atraso zerado: %', v_r;
+  END IF;
+  RAISE NOTICE 'CASO 26 atraso zerado OK: nao_pontuado/sem_regra';
+END
+$atraso_zerado$;
+
 -- 24) Ponto 4: o desfazer aborta com registro so nao_pontuado e sem lancamento.
 -- Tudo dentro de uma transacao que volta atras.
 BEGIN;
